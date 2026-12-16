@@ -1,0 +1,196 @@
+{
+  "extName": {
+    "message": "YouTube Video Downloader",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "YouTube વીડિયો અને ચેનલો એક ક્લિકથી Windows એપ \"YouTube Video Downloader\"ને મોકલો.",
+    "description": "Extension description"
+  },
+  "popup_status_checking": {
+    "message": "જોડાણ સ્થિતિ તપાસાઈ રહી છે…",
+    "description": "Popup initial status text"
+  },
+  "popup_page_checking": {
+    "message": "વર્તમાન ટૅબ તપાસાઈ રહી છે…",
+    "description": "Popup initial page info text"
+  },
+  "popup_help_summary": {
+    "message": "કેવી રીતે વાપરવું / જોડાણ ન થાય તો",
+    "description": "Popup help section title"
+  },
+  "popup_help_step1": {
+    "message": "Windows એપ \"YouTube Video Downloader\" શરૂ કરો",
+    "description": "Help step 1"
+  },
+  "popup_help_step2": {
+    "message": "એપની \"બ્રાઉઝર એકીકરણ\" સ્ક્રીનમાં \"Native Messaging Host નોંધો\" પર ક્લિક કરો",
+    "description": "Help step 2"
+  },
+  "popup_help_step3": {
+    "message": "YouTube વીડિયો, ચેનલ કે ફીડ પર ડાઉનલોડ બટન ક્લિક કરો",
+    "description": "Help step 3"
+  },
+  "popup_note": {
+    "message": "માત્ર જે સામગ્રીના હક કે પરવાનગી તમારી પાસે હોય તે જ, કાયદેસર મર્યાદામાં ડાઉનલોડ કરો. કૂકી કે ઓળખપત્રો એકત્ર થતાં નથી.",
+    "description": "Legal/privacy note"
+  },
+  "social_github": {
+    "message": "GitHub રિપોઝિટરી",
+    "description": "Social link tooltip: GitHub"
+  },
+  "social_huggingface": {
+    "message": "Hugging Face પેજ",
+    "description": "Social link tooltip: Hugging Face"
+  },
+  "social_kofi": {
+    "message": "Ko-fi પર સહાય કરો",
+    "description": "Social link tooltip: Ko-fi"
+  },
+  "no_response": {
+    "message": "કોઈ જવાબ મળ્યો નહીં.",
+    "description": "No response from background/app"
+  },
+  "response_timeout": {
+    "message": "જવાબનો સમય પૂરો થયો. એપ ચાલે છે કે નહીં તપાસો.",
+    "description": "Response timeout"
+  },
+  "sending_to_app": {
+    "message": "Windows એપને મોકલાઈ રહ્યું છે…",
+    "description": "Sending request"
+  },
+  "generic_error": {
+    "message": "ભૂલ થઈ.",
+    "description": "Generic error fallback"
+  },
+  "popup_status_connected": {
+    "message": "Windows એપ સાથે જોડાયેલ$QUEUE$",
+    "description": "Popup status connected; $QUEUE$ is an optional queue suffix",
+    "placeholders": {
+      "queue": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "popup_queue_active": {
+    "message": " ($COUNT$ ચાલુ/કતારમાં)",
+    "description": "Queue count suffix",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "popup_status_not_running": {
+    "message": "એપ ચાલતી નથી (ડાઉનલોડ પર આપમેળે શરૂ થાય છે)",
+    "description": "Popup status: app not running"
+  },
+  "popup_status_cannot_connect": {
+    "message": "એપ સાથે જોડાઈ શકાતું નથી (Host નોંધાયેલ ન હોય શકે)",
+    "description": "Popup status: cannot connect"
+  },
+  "popup_page_video": {
+    "message": "આ ટૅબ વીડિયો પેજ છે.",
+    "description": "Popup page info: video"
+  },
+  "popup_page_channel": {
+    "message": "આ ટૅબ ચેનલ પેજ છે.",
+    "description": "Popup page info: channel"
+  },
+  "popup_page_youtube": {
+    "message": "YouTube વીડિયો/ચેનલ પેજ કે ફીડમાં ડાઉનલોડ બટન વાપરો.",
+    "description": "Popup page info: YouTube"
+  },
+  "popup_page_other": {
+    "message": "અહીંથી ચલાવવા YouTube પેજ ખોલો.",
+    "description": "Popup page info: other"
+  },
+  "popup_download_video": {
+    "message": "આ વીડિયો ડાઉનલોડ કરો",
+    "description": "Popup action: download video"
+  },
+  "download_channel": {
+    "message": "ચેનલ ડાઉનલોડ કરો",
+    "description": "Download channel button"
+  },
+  "popup_register_channel": {
+    "message": "નોંધો અને ડાઉનલોડ કરો (સમયાંતરે મેળવવું)",
+    "description": "Popup action: register channel"
+  },
+  "content_download": {
+    "message": "ડાઉનલોડ",
+    "description": "In-page download button label"
+  },
+  "content_download_video_tooltip": {
+    "message": "આ વીડિયો YouTube Video Downloaderથી ડાઉનલોડ કરો",
+    "description": "Watch page button tooltip"
+  },
+  "content_download_channel_tooltip": {
+    "message": "આ ચેનલના વીડિયો જથ્થાબંધ ડાઉનલોડ કરો",
+    "description": "Channel download tooltip"
+  },
+  "content_register": {
+    "message": "નોંધો અને ડાઉનલોડ કરો",
+    "description": "Channel register button label"
+  },
+  "content_register_tooltip": {
+    "message": "સમયાંતરે મેળવવા નોંધો અને પહેલો ડાઉનલોડ શરૂ કરો",
+    "description": "Channel register tooltip"
+  },
+  "content_feed_tooltip": {
+    "message": "YouTube Video Downloaderથી ડાઉનલોડ કરો",
+    "description": "Feed button tooltip"
+  },
+  "content_sending_channel": {
+    "message": "ચેનલ મેળવવાનું Windows એપને મોકલાઈ રહ્યું છે…",
+    "description": "Sending channel request"
+  },
+  "content_sending_register": {
+    "message": "સમયાંતરે મેળવવાની નોંધણી Windows એપને મોકલાઈ રહી છે…",
+    "description": "Sending register request"
+  },
+  "queued_message": {
+    "message": "કતારમાં ઉમેર્યું.",
+    "description": "Queued fallback message"
+  },
+  "content_duplicate": {
+    "message": "પહેલેથી નોંધાયેલ છે.",
+    "description": "Duplicate fallback message"
+  },
+  "content_background_error": {
+    "message": "એક્સ્ટેન્શન બેકગ્રાઉન્ડ સાથે જોડાઈ શકાયું નહીં: $DETAIL$",
+    "description": "Background connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_app_not_connected": {
+    "message": "Windows એપ સાથે જોડાઈ શકાયું નહીં. એપની \"બ્રાઉઝર એકીકરણ\" સ્ક્રીનમાં Native Messaging Host નોંધો અને એપ શરૂ કરો. ($DETAIL$)",
+    "description": "Native host connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_native_send_failed": {
+    "message": "Native Messaging વિનંતી મોકલવી નિષ્ફળ: $DETAIL$",
+    "description": "Native send failure; $DETAIL$ is the error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_unknown_operation": {
+    "message": "અજ્ઞાત ક્રિયા.",
+    "description": "Unknown operation error"
+  }
+}

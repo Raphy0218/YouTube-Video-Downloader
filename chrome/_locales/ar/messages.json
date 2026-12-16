@@ -1,0 +1,196 @@
+{
+  "extName": {
+    "message": "YouTube Video Downloader",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "إرسال مقاطع فيديو وقنوات YouTube إلى تطبيق Windows \"YouTube Video Downloader\" بنقرة واحدة.",
+    "description": "Extension description"
+  },
+  "popup_status_checking": {
+    "message": "جارٍ التحقق من حالة الاتصال…",
+    "description": "Popup initial status text"
+  },
+  "popup_page_checking": {
+    "message": "جارٍ التحقق من علامة التبويب الحالية…",
+    "description": "Popup initial page info text"
+  },
+  "popup_help_summary": {
+    "message": "كيفية الاستخدام / إذا لم يتصل",
+    "description": "Popup help section title"
+  },
+  "popup_help_step1": {
+    "message": "ابدأ تطبيق Windows \"YouTube Video Downloader\"",
+    "description": "Help step 1"
+  },
+  "popup_help_step2": {
+    "message": "في شاشة \"ربط المتصفح\" في التطبيق، انقر على \"تسجيل مضيف Native Messaging\"",
+    "description": "Help step 2"
+  },
+  "popup_help_step3": {
+    "message": "انقر على زر تنزيل في فيديو أو قناة أو موجز YouTube",
+    "description": "Help step 3"
+  },
+  "popup_note": {
+    "message": "نزّل فقط المحتوى الذي تملك حقوقه أو إذنًا به، ضمن ما يسمح به القانون. لا تُجمع ملفات تعريف الارتباط أو بيانات الاعتماد.",
+    "description": "Legal/privacy note"
+  },
+  "social_github": {
+    "message": "مستودع GitHub",
+    "description": "Social link tooltip: GitHub"
+  },
+  "social_huggingface": {
+    "message": "صفحة Hugging Face",
+    "description": "Social link tooltip: Hugging Face"
+  },
+  "social_kofi": {
+    "message": "الدعم على Ko-fi",
+    "description": "Social link tooltip: Ko-fi"
+  },
+  "no_response": {
+    "message": "لم يتم تلقي رد.",
+    "description": "No response from background/app"
+  },
+  "response_timeout": {
+    "message": "انتهت مهلة الرد. تحقق من تشغيل التطبيق.",
+    "description": "Response timeout"
+  },
+  "sending_to_app": {
+    "message": "جارٍ الإرسال إلى تطبيق Windows…",
+    "description": "Sending request"
+  },
+  "generic_error": {
+    "message": "حدث خطأ.",
+    "description": "Generic error fallback"
+  },
+  "popup_status_connected": {
+    "message": "متصل بتطبيق Windows$QUEUE$",
+    "description": "Popup status connected; $QUEUE$ is an optional queue suffix",
+    "placeholders": {
+      "queue": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "popup_queue_active": {
+    "message": " ($COUNT$ نشط/في الانتظار)",
+    "description": "Queue count suffix",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "popup_status_not_running": {
+    "message": "التطبيق ليس قيد التشغيل (يبدأ تلقائيًا عند التنزيل)",
+    "description": "Popup status: app not running"
+  },
+  "popup_status_cannot_connect": {
+    "message": "لا يمكن الاتصال بالتطبيق (قد لا يكون المضيف مسجلًا)",
+    "description": "Popup status: cannot connect"
+  },
+  "popup_page_video": {
+    "message": "علامة التبويب هذه صفحة فيديو.",
+    "description": "Popup page info: video"
+  },
+  "popup_page_channel": {
+    "message": "علامة التبويب هذه صفحة قناة.",
+    "description": "Popup page info: channel"
+  },
+  "popup_page_youtube": {
+    "message": "استخدم أزرار التنزيل في صفحات فيديو/قناة YouTube أو في الموجز.",
+    "description": "Popup page info: YouTube"
+  },
+  "popup_page_other": {
+    "message": "افتح صفحة YouTube للتشغيل من هنا.",
+    "description": "Popup page info: other"
+  },
+  "popup_download_video": {
+    "message": "تنزيل هذا الفيديو",
+    "description": "Popup action: download video"
+  },
+  "download_channel": {
+    "message": "تنزيل القناة",
+    "description": "Download channel button"
+  },
+  "popup_register_channel": {
+    "message": "التسجيل والتنزيل (الجلب المجدول)",
+    "description": "Popup action: register channel"
+  },
+  "content_download": {
+    "message": "تنزيل",
+    "description": "In-page download button label"
+  },
+  "content_download_video_tooltip": {
+    "message": "تنزيل هذا الفيديو باستخدام YouTube Video Downloader",
+    "description": "Watch page button tooltip"
+  },
+  "content_download_channel_tooltip": {
+    "message": "تنزيل مقاطع فيديو هذه القناة بالجملة",
+    "description": "Channel download tooltip"
+  },
+  "content_register": {
+    "message": "التسجيل والتنزيل",
+    "description": "Channel register button label"
+  },
+  "content_register_tooltip": {
+    "message": "التسجيل للجلب المجدول وبدء التنزيل الأول",
+    "description": "Channel register tooltip"
+  },
+  "content_feed_tooltip": {
+    "message": "التنزيل باستخدام YouTube Video Downloader",
+    "description": "Feed button tooltip"
+  },
+  "content_sending_channel": {
+    "message": "جارٍ إرسال جلب القناة إلى تطبيق Windows…",
+    "description": "Sending channel request"
+  },
+  "content_sending_register": {
+    "message": "جارٍ إرسال تسجيل الجلب المجدول إلى تطبيق Windows…",
+    "description": "Sending register request"
+  },
+  "queued_message": {
+    "message": "أُضيف إلى قائمة الانتظار.",
+    "description": "Queued fallback message"
+  },
+  "content_duplicate": {
+    "message": "مسجل بالفعل.",
+    "description": "Duplicate fallback message"
+  },
+  "content_background_error": {
+    "message": "تعذر الاتصال بخلفية الإضافة: $DETAIL$",
+    "description": "Background connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_app_not_connected": {
+    "message": "تعذر الاتصال بتطبيق Windows. سجّل مضيف Native Messaging في شاشة \"ربط المتصفح\" في التطبيق وابدأ التطبيق. ($DETAIL$)",
+    "description": "Native host connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_native_send_failed": {
+    "message": "فشل إرسال طلب Native Messaging: $DETAIL$",
+    "description": "Native send failure; $DETAIL$ is the error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_unknown_operation": {
+    "message": "عملية غير معروفة.",
+    "description": "Unknown operation error"
+  }
+}

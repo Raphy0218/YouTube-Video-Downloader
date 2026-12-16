@@ -1,0 +1,108 @@
+body {
+  width: 320px;
+  margin: 0;
+  padding: 14px 16px 16px;
+  font-family: "Hiragino Kaku Gothic ProN", Meiryo, "Segoe UI", sans-serif;
+  font-size: 13px;
+  color: #1a1a1a;
+  background: #fff;
+}
+header {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+h1 {
+  font-size: 15px;
+  margin: 0 0 3px;
+}
+#status {
+  margin: 0;
+  color: #555;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+  background: #bbb;
+}
+.dot-ok { background: #2ba640; }
+.dot-warn { background: #f9a825; }
+.dot-error { background: #e62117; }
+.page-info {
+  color: #444;
+  margin: 8px 0;
+  line-height: 1.5;
+}
+.action {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  margin: 8px 0;
+  border: 1px solid #d8d8d8;
+  border-radius: 20px;
+  background: #f4f4f4;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.action:hover { background: #e9e9e9; }
+.action:disabled { opacity: 0.55; cursor: default; }
+.action-primary {
+  background: #e62117;
+  border-color: #e62117;
+  color: #fff;
+}
+.action-primary:hover { background: #c81e12; }
+.result {
+  padding: 9px 11px;
+  border-radius: 8px;
+  line-height: 1.5;
+  background: #eef4ff;
+}
+.result-ok { background: #e6f4ea; }
+.result-warn { background: #fef7e0; }
+.result-error { background: #fce8e6; }
+details {
+  margin-top: 12px;
+  color: #444;
+  line-height: 1.6;
+}
+details ol { padding-left: 20px; margin: 6px 0; }
+.note { color: #777; font-size: 12px; }
+@media (prefers-color-scheme: dark) {
+  body { background: #212121; color: #f1f1f1; }
+  #status, .page-info, details { color: #bbb; }
+  .action { background: #333; border-color: #444; color: #f1f1f1; }
+  .action:hover { background: #3d3d3d; }
+  .action-primary { background: #e62117; color: #fff; }
+  .result { background: #263238; }
+  .result-ok { background: #1e3a24; }
+  .result-warn { background: #3a331e; }
+  .result-error { background: #3a2222; }
+  .note { color: #999; }
+}
+.social {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid #e5e5e5;
+}
+.social-link {
+  display: inline-flex;
+  opacity: 0.75;
+  transition: opacity 0.15s ease;
+}
+.social-link:hover, .social-link:focus-visible { opacity: 1; }
+.social-link img { display: block; }
+@media (prefers-color-scheme: dark) {
+  .social { border-top-color: #3a3a3a; }
+}

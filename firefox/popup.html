@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>YouTube Video Downloader</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon32.png" alt="" width="28" height="28">
+    <div>
+      <h1>YouTube Video Downloader</h1>
+      <p id="status"><span id="status-dot" class="dot dot-unknown"></span><span id="status-text" data-i18n="popup_status_checking">Checking connection status…</span></p>
+    </div>
+  </header>
+
+  <main>
+    <p id="page-info" class="page-info" data-i18n="popup_page_checking">Checking the current tab…</p>
+    <div id="actions"></div>
+    <p id="result" class="result" hidden></p>
+    <details>
+      <summary data-i18n="popup_help_summary">How to use / If it won't connect</summary>
+      <ol>
+        <li data-i18n="popup_help_step1">Start the Windows app "YouTube Video Downloader"</li>
+        <li data-i18n="popup_help_step2">In the app's "Browser integration" screen, click "Register Native Messaging Host"</li>
+        <li data-i18n="popup_help_step3">Click a download button on a YouTube video, channel, or feed</li>
+      </ol>
+      <p class="note" data-i18n="popup_note">Only download content you have the rights to or permission for, within what is legally permitted. No cookies or credentials are collected.</p>
+    </details>
+  </main>
+
+  <footer class="social">
+    <a class="social-link" href="https://github.com/Raphy0218/YouTube-Video-Downloader" data-i18n-title="social_github" title="GitHub repository" aria-label="GitHub repository"><img src="icons/social-github.png" alt="" width="20" height="20"></a>
+    <a class="social-link" href="https://huggingface.co/Raphy0218/YouTube-Video-Downloader" data-i18n-title="social_huggingface" title="Hugging Face page" aria-label="Hugging Face page"><img src="icons/social-huggingface.png" alt="" width="20" height="20"></a>
+    <a class="social-link" href="https://ko-fi.com/raphymain" data-i18n-title="social_kofi" title="Support on Ko-fi" aria-label="Support on Ko-fi"><img src="icons/social-kofi.png" alt="" width="20" height="20"></a>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

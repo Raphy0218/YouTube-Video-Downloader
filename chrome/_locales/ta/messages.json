@@ -1,0 +1,196 @@
+{
+  "extName": {
+    "message": "YouTube Video Downloader",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "YouTube வீடியோக்களையும் சேனல்களையும் ஒரே கிளிக்கில் Windows செயலி \"YouTube Video Downloader\" க்கு அனுப்பவும்.",
+    "description": "Extension description"
+  },
+  "popup_status_checking": {
+    "message": "இணைப்பு நிலையைச் சோதிக்கிறது…",
+    "description": "Popup initial status text"
+  },
+  "popup_page_checking": {
+    "message": "தற்போதைய தாவலைச் சோதிக்கிறது…",
+    "description": "Popup initial page info text"
+  },
+  "popup_help_summary": {
+    "message": "எவ்வாறு பயன்படுத்துவது / இணைக்க முடியாவிட்டால்",
+    "description": "Popup help section title"
+  },
+  "popup_help_step1": {
+    "message": "Windows செயலி \"YouTube Video Downloader\" ஐத் தொடங்கவும்",
+    "description": "Help step 1"
+  },
+  "popup_help_step2": {
+    "message": "செயலியின் \"உலாவி இணைப்பு\" திரையில் \"Native Messaging Host ஐப் பதிவு செய்\" என்பதைக் கிளிக் செய்யவும்",
+    "description": "Help step 2"
+  },
+  "popup_help_step3": {
+    "message": "YouTube வீடியோ, சேனல் அல்லது ஊட்டத்தில் உள்ள பதிவிறக்கப் பொத்தானைக் கிளிக் செய்யவும்",
+    "description": "Help step 3"
+  },
+  "popup_note": {
+    "message": "உங்களுக்கு உரிமை அல்லது அனுமதி உள்ள உள்ளடக்கத்தை மட்டும், சட்டப்படி அனுமதிக்கப்பட்ட வரம்பில் பதிவிறக்கவும். குக்கீகளோ அங்கீகாரத் தகவலோ சேகரிக்கப்படாது.",
+    "description": "Legal/privacy note"
+  },
+  "social_github": {
+    "message": "GitHub களஞ்சியம்",
+    "description": "Social link tooltip: GitHub"
+  },
+  "social_huggingface": {
+    "message": "Hugging Face பக்கம்",
+    "description": "Social link tooltip: Hugging Face"
+  },
+  "social_kofi": {
+    "message": "Ko-fi இல் ஆதரி",
+    "description": "Social link tooltip: Ko-fi"
+  },
+  "no_response": {
+    "message": "பதில் கிடைக்கவில்லை.",
+    "description": "No response from background/app"
+  },
+  "response_timeout": {
+    "message": "பதில் காலாவதியானது. செயலி இயங்குகிறதா எனச் சோதிக்கவும்.",
+    "description": "Response timeout"
+  },
+  "sending_to_app": {
+    "message": "Windows செயலிக்கு அனுப்புகிறது…",
+    "description": "Sending request"
+  },
+  "generic_error": {
+    "message": "பிழை ஏற்பட்டது.",
+    "description": "Generic error fallback"
+  },
+  "popup_status_connected": {
+    "message": "Windows செயலியுடன் இணைக்கப்பட்டது$QUEUE$",
+    "description": "Popup status connected; $QUEUE$ is an optional queue suffix",
+    "placeholders": {
+      "queue": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "popup_queue_active": {
+    "message": " ($COUNT$ செயலில்/வரிசையில்)",
+    "description": "Queue count suffix",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "popup_status_not_running": {
+    "message": "செயலி இயங்கவில்லை (பதிவிறக்கும்போது தானாகத் தொடங்கும்)",
+    "description": "Popup status: app not running"
+  },
+  "popup_status_cannot_connect": {
+    "message": "செயலியுடன் இணைக்க முடியாது (Host பதிவு செய்யப்படாமல் இருக்கலாம்)",
+    "description": "Popup status: cannot connect"
+  },
+  "popup_page_video": {
+    "message": "இந்தத் தாவல் வீடியோப் பக்கம்.",
+    "description": "Popup page info: video"
+  },
+  "popup_page_channel": {
+    "message": "இந்தத் தாவல் சேனல் பக்கம்.",
+    "description": "Popup page info: channel"
+  },
+  "popup_page_youtube": {
+    "message": "YouTube வீடியோ/சேனல் பக்கங்களில் அல்லது ஊட்டத்தில் உள்ள பதிவிறக்கப் பொத்தான்களைப் பயன்படுத்தவும்.",
+    "description": "Popup page info: YouTube"
+  },
+  "popup_page_other": {
+    "message": "இங்கிருந்து இயக்க YouTube பக்கத்தைத் திறக்கவும்.",
+    "description": "Popup page info: other"
+  },
+  "popup_download_video": {
+    "message": "இந்த வீடியோவைப் பதிவிறக்கு",
+    "description": "Popup action: download video"
+  },
+  "download_channel": {
+    "message": "சேனலைப் பதிவிறக்கு",
+    "description": "Download channel button"
+  },
+  "popup_register_channel": {
+    "message": "பதிவு & பதிவிறக்கம் (திட்டமிட்ட பெறுதல்)",
+    "description": "Popup action: register channel"
+  },
+  "content_download": {
+    "message": "பதிவிறக்கு",
+    "description": "In-page download button label"
+  },
+  "content_download_video_tooltip": {
+    "message": "YouTube Video Downloader மூலம் இந்த வீடியோவைப் பதிவிறக்கு",
+    "description": "Watch page button tooltip"
+  },
+  "content_download_channel_tooltip": {
+    "message": "இந்தச் சேனலின் வீடியோக்களை மொத்தமாகப் பதிவிறக்கு",
+    "description": "Channel download tooltip"
+  },
+  "content_register": {
+    "message": "பதிவு & பதிவிறக்கம்",
+    "description": "Channel register button label"
+  },
+  "content_register_tooltip": {
+    "message": "திட்டமிட்ட பெறுதலுக்குப் பதிவு செய்து முதல் பதிவிறக்கத்தைத் தொடங்கு",
+    "description": "Channel register tooltip"
+  },
+  "content_feed_tooltip": {
+    "message": "YouTube Video Downloader மூலம் பதிவிறக்கு",
+    "description": "Feed button tooltip"
+  },
+  "content_sending_channel": {
+    "message": "சேனல் பெறுதலை Windows செயலிக்கு அனுப்புகிறது…",
+    "description": "Sending channel request"
+  },
+  "content_sending_register": {
+    "message": "திட்டமிட்ட பெறுதல் பதிவை Windows செயலிக்கு அனுப்புகிறது…",
+    "description": "Sending register request"
+  },
+  "queued_message": {
+    "message": "வரிசையில் சேர்க்கப்பட்டது.",
+    "description": "Queued fallback message"
+  },
+  "content_duplicate": {
+    "message": "ஏற்கனவே பதிவு செய்யப்பட்டது.",
+    "description": "Duplicate fallback message"
+  },
+  "content_background_error": {
+    "message": "நீட்டிப்புப் பின்னணியுடன் இணைக்க முடியவில்லை: $DETAIL$",
+    "description": "Background connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_app_not_connected": {
+    "message": "Windows செயலியுடன் இணைக்க முடியவில்லை. செயலியின் \"உலாவி இணைப்பு\" திரையில் Native Messaging Host ஐப் பதிவு செய்து செயலியைத் தொடங்கவும். ($DETAIL$)",
+    "description": "Native host connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_native_send_failed": {
+    "message": "Native Messaging கோரிக்கையை அனுப்புவதில் தோல்வி: $DETAIL$",
+    "description": "Native send failure; $DETAIL$ is the error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_unknown_operation": {
+    "message": "தெரியாத செயல்பாடு.",
+    "description": "Unknown operation error"
+  }
+}

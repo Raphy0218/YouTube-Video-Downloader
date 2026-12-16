@@ -1,0 +1,196 @@
+{
+  "extName": {
+    "message": "YouTube Video Downloader",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Send YouTube-videoer og -kanaler til Windows-appen \"YouTube Video Downloader\" med ét klik.",
+    "description": "Extension description"
+  },
+  "popup_status_checking": {
+    "message": "Kontrollerer forbindelsesstatus…",
+    "description": "Popup initial status text"
+  },
+  "popup_page_checking": {
+    "message": "Kontrollerer den aktuelle fane…",
+    "description": "Popup initial page info text"
+  },
+  "popup_help_summary": {
+    "message": "Sådan bruges den / Hvis den ikke kan oprette forbindelse",
+    "description": "Popup help section title"
+  },
+  "popup_help_step1": {
+    "message": "Start Windows-appen \"YouTube Video Downloader\"",
+    "description": "Help step 1"
+  },
+  "popup_help_step2": {
+    "message": "Klik på \"Registrer Native Messaging-vært\" på skærmen \"Browserintegration\" i appen",
+    "description": "Help step 2"
+  },
+  "popup_help_step3": {
+    "message": "Klik på en downloadknap på en YouTube-video, -kanal eller i feedet",
+    "description": "Help step 3"
+  },
+  "popup_note": {
+    "message": "Download kun indhold, som du har rettighederne til eller tilladelse til, inden for hvad der er lovligt tilladt. Der indsamles ingen cookies eller loginoplysninger.",
+    "description": "Legal/privacy note"
+  },
+  "social_github": {
+    "message": "GitHub-lager",
+    "description": "Social link tooltip: GitHub"
+  },
+  "social_huggingface": {
+    "message": "Hugging Face-side",
+    "description": "Social link tooltip: Hugging Face"
+  },
+  "social_kofi": {
+    "message": "Støt på Ko-fi",
+    "description": "Social link tooltip: Ko-fi"
+  },
+  "no_response": {
+    "message": "Der blev ikke modtaget noget svar.",
+    "description": "No response from background/app"
+  },
+  "response_timeout": {
+    "message": "Svaret tog for lang tid (timeout). Kontroller, at appen kører.",
+    "description": "Response timeout"
+  },
+  "sending_to_app": {
+    "message": "Sender til Windows-appen…",
+    "description": "Sending request"
+  },
+  "generic_error": {
+    "message": "Der opstod en fejl.",
+    "description": "Generic error fallback"
+  },
+  "popup_status_connected": {
+    "message": "Forbundet til Windows-appen$QUEUE$",
+    "description": "Popup status connected; $QUEUE$ is an optional queue suffix",
+    "placeholders": {
+      "queue": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "popup_queue_active": {
+    "message": " ($COUNT$ aktive/i kø)",
+    "description": "Queue count suffix",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "popup_status_not_running": {
+    "message": "Appen kører ikke (den starter automatisk ved download)",
+    "description": "Popup status: app not running"
+  },
+  "popup_status_cannot_connect": {
+    "message": "Kan ikke oprette forbindelse til appen (værten er muligvis ikke registreret)",
+    "description": "Popup status: cannot connect"
+  },
+  "popup_page_video": {
+    "message": "Denne fane er en videoside.",
+    "description": "Popup page info: video"
+  },
+  "popup_page_channel": {
+    "message": "Denne fane er en kanalside.",
+    "description": "Popup page info: channel"
+  },
+  "popup_page_youtube": {
+    "message": "Brug downloadknapperne på YouTube-video-/kanalsider eller i feedet.",
+    "description": "Popup page info: YouTube"
+  },
+  "popup_page_other": {
+    "message": "Åbn en YouTube-side for at arbejde herfra.",
+    "description": "Popup page info: other"
+  },
+  "popup_download_video": {
+    "message": "Download denne video",
+    "description": "Popup action: download video"
+  },
+  "download_channel": {
+    "message": "Download kanal",
+    "description": "Download channel button"
+  },
+  "popup_register_channel": {
+    "message": "Registrer & download (periodisk hentning)",
+    "description": "Popup action: register channel"
+  },
+  "content_download": {
+    "message": "Download",
+    "description": "In-page download button label"
+  },
+  "content_download_video_tooltip": {
+    "message": "Download denne video med YouTube Video Downloader",
+    "description": "Watch page button tooltip"
+  },
+  "content_download_channel_tooltip": {
+    "message": "Download denne kanals videoer i bulk",
+    "description": "Channel download tooltip"
+  },
+  "content_register": {
+    "message": "Registrer & download",
+    "description": "Channel register button label"
+  },
+  "content_register_tooltip": {
+    "message": "Registrer til periodisk hentning, og start den første download",
+    "description": "Channel register tooltip"
+  },
+  "content_feed_tooltip": {
+    "message": "Download med YouTube Video Downloader",
+    "description": "Feed button tooltip"
+  },
+  "content_sending_channel": {
+    "message": "Sender kanalhentningen til Windows-appen…",
+    "description": "Sending channel request"
+  },
+  "content_sending_register": {
+    "message": "Sender registreringen til periodisk hentning til Windows-appen…",
+    "description": "Sending register request"
+  },
+  "queued_message": {
+    "message": "Føjet til køen.",
+    "description": "Queued fallback message"
+  },
+  "content_duplicate": {
+    "message": "Allerede registreret.",
+    "description": "Duplicate fallback message"
+  },
+  "content_background_error": {
+    "message": "Kunne ikke oprette forbindelse til udvidelsens baggrund: $DETAIL$",
+    "description": "Background connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_app_not_connected": {
+    "message": "Kunne ikke oprette forbindelse til Windows-appen. Registrer Native Messaging-værten på skærmen \"Browserintegration\" i appen, og start appen. ($DETAIL$)",
+    "description": "Native host connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_native_send_failed": {
+    "message": "Kunne ikke sende Native Messaging-anmodningen: $DETAIL$",
+    "description": "Native send failure; $DETAIL$ is the error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_unknown_operation": {
+    "message": "Ukendt handling.",
+    "description": "Unknown operation error"
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "extName": {
+    "message": "YouTube Video Downloader",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "ส่งวิดีโอและช่อง YouTube ไปยังแอป Windows \"YouTube Video Downloader\" ด้วยการคลิกเดียว",
+    "description": "Extension description"
+  },
+  "popup_status_checking": {
+    "message": "กำลังตรวจสถานะการเชื่อมต่อ…",
+    "description": "Popup initial status text"
+  },
+  "popup_page_checking": {
+    "message": "กำลังตรวจแท็บปัจจุบัน…",
+    "description": "Popup initial page info text"
+  },
+  "popup_help_summary": {
+    "message": "วิธีใช้ / หากเชื่อมต่อไม่ได้",
+    "description": "Popup help section title"
+  },
+  "popup_help_step1": {
+    "message": "เริ่มแอป Windows \"YouTube Video Downloader\"",
+    "description": "Help step 1"
+  },
+  "popup_help_step2": {
+    "message": "ในหน้าจอ \"การผสานเบราว์เซอร์\" ของแอป คลิก \"ลงทะเบียนโฮสต์ Native Messaging\"",
+    "description": "Help step 2"
+  },
+  "popup_help_step3": {
+    "message": "คลิกปุ่มดาวน์โหลดบนวิดีโอ ช่อง หรือฟีด YouTube",
+    "description": "Help step 3"
+  },
+  "popup_note": {
+    "message": "ดาวน์โหลดเฉพาะเนื้อหาที่คุณมีสิทธิ์หรือได้รับอนุญาต ภายในขอบเขตที่กฎหมายอนุญาต ไม่รวบรวมคุกกี้หรือข้อมูลประจำตัว",
+    "description": "Legal/privacy note"
+  },
+  "social_github": {
+    "message": "ที่เก็บ GitHub",
+    "description": "Social link tooltip: GitHub"
+  },
+  "social_huggingface": {
+    "message": "หน้า Hugging Face",
+    "description": "Social link tooltip: Hugging Face"
+  },
+  "social_kofi": {
+    "message": "สนับสนุนบน Ko-fi",
+    "description": "Social link tooltip: Ko-fi"
+  },
+  "no_response": {
+    "message": "ไม่ได้รับการตอบสนอง",
+    "description": "No response from background/app"
+  },
+  "response_timeout": {
+    "message": "การตอบสนองหมดเวลา ตรวจว่าแอปกำลังทำงาน",
+    "description": "Response timeout"
+  },
+  "sending_to_app": {
+    "message": "กำลังส่งไปยังแอป Windows…",
+    "description": "Sending request"
+  },
+  "generic_error": {
+    "message": "เกิดข้อผิดพลาด",
+    "description": "Generic error fallback"
+  },
+  "popup_status_connected": {
+    "message": "เชื่อมต่อกับแอป Windows แล้ว$QUEUE$",
+    "description": "Popup status connected; $QUEUE$ is an optional queue suffix",
+    "placeholders": {
+      "queue": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "popup_queue_active": {
+    "message": " ($COUNT$ กำลังทำงาน/อยู่ในคิว)",
+    "description": "Queue count suffix",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "popup_status_not_running": {
+    "message": "แอปไม่ทำงาน (เริ่มอัตโนมัติเมื่อดาวน์โหลด)",
+    "description": "Popup status: app not running"
+  },
+  "popup_status_cannot_connect": {
+    "message": "เชื่อมต่อกับแอปไม่ได้ (โฮสต์อาจยังไม่ได้ลงทะเบียน)",
+    "description": "Popup status: cannot connect"
+  },
+  "popup_page_video": {
+    "message": "แท็บนี้เป็นหน้าวิดีโอ",
+    "description": "Popup page info: video"
+  },
+  "popup_page_channel": {
+    "message": "แท็บนี้เป็นหน้าช่อง",
+    "description": "Popup page info: channel"
+  },
+  "popup_page_youtube": {
+    "message": "ใช้ปุ่มดาวน์โหลดบนหน้าวิดีโอ/ช่อง YouTube หรือในฟีด",
+    "description": "Popup page info: YouTube"
+  },
+  "popup_page_other": {
+    "message": "เปิดหน้า YouTube เพื่อดำเนินการจากที่นี่",
+    "description": "Popup page info: other"
+  },
+  "popup_download_video": {
+    "message": "ดาวน์โหลดวิดีโอนี้",
+    "description": "Popup action: download video"
+  },
+  "download_channel": {
+    "message": "ดาวน์โหลดช่อง",
+    "description": "Download channel button"
+  },
+  "popup_register_channel": {
+    "message": "ลงทะเบียนและดาวน์โหลด (รับเป็นระยะ)",
+    "description": "Popup action: register channel"
+  },
+  "content_download": {
+    "message": "ดาวน์โหลด",
+    "description": "In-page download button label"
+  },
+  "content_download_video_tooltip": {
+    "message": "ดาวน์โหลดวิดีโอนี้ด้วย YouTube Video Downloader",
+    "description": "Watch page button tooltip"
+  },
+  "content_download_channel_tooltip": {
+    "message": "ดาวน์โหลดวิดีโอของช่องนี้แบบกลุ่ม",
+    "description": "Channel download tooltip"
+  },
+  "content_register": {
+    "message": "ลงทะเบียนและดาวน์โหลด",
+    "description": "Channel register button label"
+  },
+  "content_register_tooltip": {
+    "message": "ลงทะเบียนการรับเป็นระยะและเริ่มดาวน์โหลดครั้งแรก",
+    "description": "Channel register tooltip"
+  },
+  "content_feed_tooltip": {
+    "message": "ดาวน์โหลดด้วย YouTube Video Downloader",
+    "description": "Feed button tooltip"
+  },
+  "content_sending_channel": {
+    "message": "กำลังส่งการรับช่องไปยังแอป Windows…",
+    "description": "Sending channel request"
+  },
+  "content_sending_register": {
+    "message": "กำลังส่งการลงทะเบียนรับเป็นระยะไปยังแอป Windows…",
+    "description": "Sending register request"
+  },
+  "queued_message": {
+    "message": "เพิ่มลงคิวแล้ว",
+    "description": "Queued fallback message"
+  },
+  "content_duplicate": {
+    "message": "ลงทะเบียนแล้ว",
+    "description": "Duplicate fallback message"
+  },
+  "content_background_error": {
+    "message": "เชื่อมต่อกับพื้นหลังส่วนขยายไม่ได้: $DETAIL$",
+    "description": "Background connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_app_not_connected": {
+    "message": "เชื่อมต่อกับแอป Windows ไม่ได้ ลงทะเบียนโฮสต์ Native Messaging ในหน้าจอ \"การผสานเบราว์เซอร์\" ของแอปและเริ่มแอป ($DETAIL$)",
+    "description": "Native host connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_native_send_failed": {
+    "message": "ส่งคำขอ Native Messaging ไม่สำเร็จ: $DETAIL$",
+    "description": "Native send failure; $DETAIL$ is the error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_unknown_operation": {
+    "message": "การดำเนินการไม่ทราบ",
+    "description": "Unknown operation error"
+  }
+}

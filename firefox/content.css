@@ -1,0 +1,88 @@
+/* YouTube Video Downloader — content script styles (original design) */
+.yvd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  cursor: pointer;
+  font-family: "YouTube Sans", Roboto, "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--yt-spec-text-primary, #0f0f0f);
+  background: var(--yt-spec-badge-chip-background, rgba(0, 0, 0, 0.05));
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+.yvd-btn:hover {
+  background: var(--yt-spec-button-chip-background-hover, rgba(0, 0, 0, 0.1));
+}
+.yvd-btn svg {
+  flex: none;
+  color: #e62117;
+}
+.yvd-btn-pill {
+  height: 36px;
+  padding: 0 14px;
+  margin-left: 8px;
+  border-radius: 18px;
+  vertical-align: middle;
+}
+.yvd-btn-icon {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  justify-content: center;
+  background: transparent;
+  flex: none;
+}
+.yvd-btn-icon:hover {
+  background: var(--yt-spec-badge-chip-background, rgba(0, 0, 0, 0.05));
+}
+.yvd-channel-btns {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.yvd-btn-register svg {
+  color: var(--yt-spec-text-primary, #0f0f0f);
+}
+.yvd-busy {
+  opacity: 0.55;
+  pointer-events: none;
+}
+.yvd-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 16px);
+  z-index: 2147483647;
+  max-width: min(560px, 90vw);
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: #212121;
+  color: #fff;
+  font-family: Roboto, "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.yvd-toast-show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.yvd-toast-ok {
+  border-left: 4px solid #2ba640;
+}
+.yvd-toast-warn {
+  border-left: 4px solid #f9a825;
+}
+.yvd-toast-error {
+  border-left: 4px solid #e62117;
+}
+.yvd-toast-info {
+  border-left: 4px solid #3ea6ff;
+}

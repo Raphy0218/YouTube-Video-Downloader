@@ -1,0 +1,196 @@
+{
+  "extName": {
+    "message": "YouTube Video Downloader",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "YouTubeの動画・チャンネルをWindowsアプリ「YouTube Video Downloader」へワンクリックで送る拡張機能",
+    "description": "Extension description"
+  },
+  "popup_status_checking": {
+    "message": "接続状態を確認しています…",
+    "description": "Popup initial status text"
+  },
+  "popup_page_checking": {
+    "message": "現在のタブを確認しています…",
+    "description": "Popup initial page info text"
+  },
+  "popup_help_summary": {
+    "message": "使い方・接続できないとき",
+    "description": "Popup help section title"
+  },
+  "popup_help_step1": {
+    "message": "Windowsアプリ「YouTube Video Downloader」を起動する",
+    "description": "Help step 1"
+  },
+  "popup_help_step2": {
+    "message": "アプリの「ブラウザ連携」画面で「Native Messaging Hostを登録」を押す",
+    "description": "Help step 2"
+  },
+  "popup_help_step3": {
+    "message": "YouTubeの動画・チャンネル・フィードのダウンロードボタンを押す",
+    "description": "Help step 3"
+  },
+  "popup_note": {
+    "message": "取得は、権利を有する・許可を得ているコンテンツなど、適法に取得可能な範囲で利用してください。Cookieや認証情報は収集しません。",
+    "description": "Legal/privacy note"
+  },
+  "social_github": {
+    "message": "GitHubリポジトリ",
+    "description": "Social link tooltip: GitHub"
+  },
+  "social_huggingface": {
+    "message": "Hugging Faceページ",
+    "description": "Social link tooltip: Hugging Face"
+  },
+  "social_kofi": {
+    "message": "Ko-fiで応援する",
+    "description": "Social link tooltip: Ko-fi"
+  },
+  "no_response": {
+    "message": "応答がありませんでした。",
+    "description": "No response from background/app"
+  },
+  "response_timeout": {
+    "message": "応答がタイムアウトしました。アプリが起動しているか確認してください。",
+    "description": "Response timeout"
+  },
+  "sending_to_app": {
+    "message": "Windowsアプリへ送信しています…",
+    "description": "Sending request"
+  },
+  "generic_error": {
+    "message": "エラーが発生しました。",
+    "description": "Generic error fallback"
+  },
+  "popup_status_connected": {
+    "message": "Windowsアプリに接続中$QUEUE$",
+    "description": "Popup status connected; $QUEUE$ is an optional queue suffix",
+    "placeholders": {
+      "queue": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "popup_queue_active": {
+    "message": "（処理中/待機中 $COUNT$件）",
+    "description": "Queue count suffix",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "popup_status_not_running": {
+    "message": "アプリは未起動です（ダウンロード操作で自動起動します）",
+    "description": "Popup status: app not running"
+  },
+  "popup_status_cannot_connect": {
+    "message": "アプリに接続できません（Host未登録の可能性）",
+    "description": "Popup status: cannot connect"
+  },
+  "popup_page_video": {
+    "message": "このタブは動画ページです。",
+    "description": "Popup page info: video"
+  },
+  "popup_page_channel": {
+    "message": "このタブはチャンネルページです。",
+    "description": "Popup page info: channel"
+  },
+  "popup_page_youtube": {
+    "message": "YouTubeの動画・チャンネルページ、またはフィードのダウンロードボタンから操作できます。",
+    "description": "Popup page info: YouTube"
+  },
+  "popup_page_other": {
+    "message": "YouTubeのページを開くと、ここから操作できます。",
+    "description": "Popup page info: other"
+  },
+  "popup_download_video": {
+    "message": "この動画をダウンロード",
+    "description": "Popup action: download video"
+  },
+  "download_channel": {
+    "message": "チャンネルをダウンロード",
+    "description": "Download channel button"
+  },
+  "popup_register_channel": {
+    "message": "登録してダウンロード（定期取得）",
+    "description": "Popup action: register channel"
+  },
+  "content_download": {
+    "message": "ダウンロード",
+    "description": "In-page download button label"
+  },
+  "content_download_video_tooltip": {
+    "message": "YouTube Video Downloaderでこの動画をダウンロード",
+    "description": "Watch page button tooltip"
+  },
+  "content_download_channel_tooltip": {
+    "message": "このチャンネルの動画をまとめてダウンロード",
+    "description": "Channel download tooltip"
+  },
+  "content_register": {
+    "message": "登録してダウンロード",
+    "description": "Channel register button label"
+  },
+  "content_register_tooltip": {
+    "message": "定期取得に登録して、初回ダウンロードも開始",
+    "description": "Channel register tooltip"
+  },
+  "content_feed_tooltip": {
+    "message": "YouTube Video Downloaderでダウンロード",
+    "description": "Feed button tooltip"
+  },
+  "content_sending_channel": {
+    "message": "チャンネルの取得をWindowsアプリへ送信しています…",
+    "description": "Sending channel request"
+  },
+  "content_sending_register": {
+    "message": "定期取得への登録をWindowsアプリへ送信しています…",
+    "description": "Sending register request"
+  },
+  "queued_message": {
+    "message": "キューに追加しました。",
+    "description": "Queued fallback message"
+  },
+  "content_duplicate": {
+    "message": "すでに登録済みです。",
+    "description": "Duplicate fallback message"
+  },
+  "content_background_error": {
+    "message": "拡張機能のbackgroundに接続できませんでした: $DETAIL$",
+    "description": "Background connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_app_not_connected": {
+    "message": "Windowsアプリに接続できませんでした。アプリ側の「ブラウザ連携」でNative Messaging Hostを登録し、アプリを起動してください。($DETAIL$)",
+    "description": "Native host connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_native_send_failed": {
+    "message": "Native Messaging の送信に失敗しました: $DETAIL$",
+    "description": "Native send failure; $DETAIL$ is the error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_unknown_operation": {
+    "message": "不明な操作です。",
+    "description": "Unknown operation error"
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "extName": {
+    "message": "YouTube Video Downloader",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "YouTube videolarını ve kanallarını tek tıklamayla Windows uygulaması \"YouTube Video Downloader\"a gönderin.",
+    "description": "Extension description"
+  },
+  "popup_status_checking": {
+    "message": "Bağlantı durumu denetleniyor…",
+    "description": "Popup initial status text"
+  },
+  "popup_page_checking": {
+    "message": "Geçerli sekme denetleniyor…",
+    "description": "Popup initial page info text"
+  },
+  "popup_help_summary": {
+    "message": "Nasıl kullanılır / Bağlanamıyorsa",
+    "description": "Popup help section title"
+  },
+  "popup_help_step1": {
+    "message": "Windows uygulaması \"YouTube Video Downloader\"ı başlatın",
+    "description": "Help step 1"
+  },
+  "popup_help_step2": {
+    "message": "Uygulamanın \"Tarayıcı bağlantısı\" ekranında \"Native Messaging Ana Bilgisayarını Kaydet\"e tıklayın",
+    "description": "Help step 2"
+  },
+  "popup_help_step3": {
+    "message": "YouTube videosunda, kanalında veya akışında bir indirme düğmesine tıklayın",
+    "description": "Help step 3"
+  },
+  "popup_note": {
+    "message": "Yalnızca haklarına veya iznine sahip olduğunuz içeriği, yasal olarak izin verilen ölçüde indirin. Çerez veya kimlik bilgisi toplanmaz.",
+    "description": "Legal/privacy note"
+  },
+  "social_github": {
+    "message": "GitHub deposu",
+    "description": "Social link tooltip: GitHub"
+  },
+  "social_huggingface": {
+    "message": "Hugging Face sayfası",
+    "description": "Social link tooltip: Hugging Face"
+  },
+  "social_kofi": {
+    "message": "Ko-fi üzerinde destekle",
+    "description": "Social link tooltip: Ko-fi"
+  },
+  "no_response": {
+    "message": "Yanıt alınmadı.",
+    "description": "No response from background/app"
+  },
+  "response_timeout": {
+    "message": "Yanıt zaman aşımına uğradı. Uygulamanın çalıştığını denetleyin.",
+    "description": "Response timeout"
+  },
+  "sending_to_app": {
+    "message": "Windows uygulamasına gönderiliyor…",
+    "description": "Sending request"
+  },
+  "generic_error": {
+    "message": "Bir hata oluştu.",
+    "description": "Generic error fallback"
+  },
+  "popup_status_connected": {
+    "message": "Windows uygulamasına bağlı$QUEUE$",
+    "description": "Popup status connected; $QUEUE$ is an optional queue suffix",
+    "placeholders": {
+      "queue": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "popup_queue_active": {
+    "message": " ($COUNT$ etkin/kuyrukta)",
+    "description": "Queue count suffix",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "popup_status_not_running": {
+    "message": "Uygulama çalışmıyor (indirmede otomatik başlatılır)",
+    "description": "Popup status: app not running"
+  },
+  "popup_status_cannot_connect": {
+    "message": "Uygulamaya bağlanılamıyor (Ana Bilgisayar kayıtlı olmayabilir)",
+    "description": "Popup status: cannot connect"
+  },
+  "popup_page_video": {
+    "message": "Bu sekme bir video sayfası.",
+    "description": "Popup page info: video"
+  },
+  "popup_page_channel": {
+    "message": "Bu sekme bir kanal sayfası.",
+    "description": "Popup page info: channel"
+  },
+  "popup_page_youtube": {
+    "message": "YouTube video/kanal sayfalarındaki veya akıştaki indirme düğmelerini kullanın.",
+    "description": "Popup page info: YouTube"
+  },
+  "popup_page_other": {
+    "message": "Buradan çalıştırmak için bir YouTube sayfası açın.",
+    "description": "Popup page info: other"
+  },
+  "popup_download_video": {
+    "message": "Bu videoyu indir",
+    "description": "Popup action: download video"
+  },
+  "download_channel": {
+    "message": "Kanalı indir",
+    "description": "Download channel button"
+  },
+  "popup_register_channel": {
+    "message": "Kaydet ve indir (zamanlanmış alma)",
+    "description": "Popup action: register channel"
+  },
+  "content_download": {
+    "message": "İndir",
+    "description": "In-page download button label"
+  },
+  "content_download_video_tooltip": {
+    "message": "Bu videoyu YouTube Video Downloader ile indir",
+    "description": "Watch page button tooltip"
+  },
+  "content_download_channel_tooltip": {
+    "message": "Bu kanalın videolarını toplu indir",
+    "description": "Channel download tooltip"
+  },
+  "content_register": {
+    "message": "Kaydet ve indir",
+    "description": "Channel register button label"
+  },
+  "content_register_tooltip": {
+    "message": "Zamanlanmış alma için kaydet ve ilk indirmeyi başlat",
+    "description": "Channel register tooltip"
+  },
+  "content_feed_tooltip": {
+    "message": "YouTube Video Downloader ile indir",
+    "description": "Feed button tooltip"
+  },
+  "content_sending_channel": {
+    "message": "Kanal alma Windows uygulamasına gönderiliyor…",
+    "description": "Sending channel request"
+  },
+  "content_sending_register": {
+    "message": "Zamanlanmış alma kaydı Windows uygulamasına gönderiliyor…",
+    "description": "Sending register request"
+  },
+  "queued_message": {
+    "message": "Kuyruğa eklendi.",
+    "description": "Queued fallback message"
+  },
+  "content_duplicate": {
+    "message": "Zaten kayıtlı.",
+    "description": "Duplicate fallback message"
+  },
+  "content_background_error": {
+    "message": "Uzantı arka planına bağlanılamadı: $DETAIL$",
+    "description": "Background connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_app_not_connected": {
+    "message": "Windows uygulamasına bağlanılamadı. Uygulamanın \"Tarayıcı bağlantısı\" ekranında Native Messaging Ana Bilgisayarını kaydedin ve uygulamayı başlatın. ($DETAIL$)",
+    "description": "Native host connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_native_send_failed": {
+    "message": "Native Messaging isteği gönderilemedi: $DETAIL$",
+    "description": "Native send failure; $DETAIL$ is the error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_unknown_operation": {
+    "message": "Bilinmeyen işlem.",
+    "description": "Unknown operation error"
+  }
+}

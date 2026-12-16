@@ -1,0 +1,196 @@
+{
+  "extName": {
+    "message": "YouTube Video Downloader",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "ویدیوها و کانال‌های YouTube را با یک کلیک به برنامه Windows «YouTube Video Downloader» بفرستید.",
+    "description": "Extension description"
+  },
+  "popup_status_checking": {
+    "message": "در حال بررسی وضعیت اتصال…",
+    "description": "Popup initial status text"
+  },
+  "popup_page_checking": {
+    "message": "در حال بررسی زبانه فعلی…",
+    "description": "Popup initial page info text"
+  },
+  "popup_help_summary": {
+    "message": "نحوه استفاده / اگر وصل نمی‌شود",
+    "description": "Popup help section title"
+  },
+  "popup_help_step1": {
+    "message": "برنامه Windows «YouTube Video Downloader» را شروع کنید",
+    "description": "Help step 1"
+  },
+  "popup_help_step2": {
+    "message": "در صفحه «پیوند مرورگر» برنامه، روی «ثبت میزبان Native Messaging» کلیک کنید",
+    "description": "Help step 2"
+  },
+  "popup_help_step3": {
+    "message": "روی دکمه دانلود در ویدیو، کانال یا خوراک YouTube کلیک کنید",
+    "description": "Help step 3"
+  },
+  "popup_note": {
+    "message": "فقط محتوایی را دانلود کنید که حقوق یا اجازه آن را دارید، در محدوده مجاز قانونی. هیچ کوکی یا اطلاعات ورودی جمع‌آوری نمی‌شود.",
+    "description": "Legal/privacy note"
+  },
+  "social_github": {
+    "message": "مخزن GitHub",
+    "description": "Social link tooltip: GitHub"
+  },
+  "social_huggingface": {
+    "message": "صفحه Hugging Face",
+    "description": "Social link tooltip: Hugging Face"
+  },
+  "social_kofi": {
+    "message": "حمایت در Ko-fi",
+    "description": "Social link tooltip: Ko-fi"
+  },
+  "no_response": {
+    "message": "پاسخی دریافت نشد.",
+    "description": "No response from background/app"
+  },
+  "response_timeout": {
+    "message": "مهلت پاسخ تمام شد. بررسی کنید برنامه در حال اجراست.",
+    "description": "Response timeout"
+  },
+  "sending_to_app": {
+    "message": "در حال ارسال به برنامه Windows…",
+    "description": "Sending request"
+  },
+  "generic_error": {
+    "message": "خطایی رخ داد.",
+    "description": "Generic error fallback"
+  },
+  "popup_status_connected": {
+    "message": "به برنامه Windows متصل است$QUEUE$",
+    "description": "Popup status connected; $QUEUE$ is an optional queue suffix",
+    "placeholders": {
+      "queue": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "popup_queue_active": {
+    "message": " ($COUNT$ فعال/در صف)",
+    "description": "Queue count suffix",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "popup_status_not_running": {
+    "message": "برنامه در حال اجرا نیست (هنگام دانلود خودکار شروع می‌شود)",
+    "description": "Popup status: app not running"
+  },
+  "popup_status_cannot_connect": {
+    "message": "اتصال به برنامه ممکن نیست (ممکن است میزبان ثبت نشده باشد)",
+    "description": "Popup status: cannot connect"
+  },
+  "popup_page_video": {
+    "message": "این زبانه صفحه ویدیو است.",
+    "description": "Popup page info: video"
+  },
+  "popup_page_channel": {
+    "message": "این زبانه صفحه کانال است.",
+    "description": "Popup page info: channel"
+  },
+  "popup_page_youtube": {
+    "message": "از دکمه‌های دانلود در صفحه‌های ویدیو/کانال YouTube یا خوراک استفاده کنید.",
+    "description": "Popup page info: YouTube"
+  },
+  "popup_page_other": {
+    "message": "برای کار از اینجا صفحه YouTube را باز کنید.",
+    "description": "Popup page info: other"
+  },
+  "popup_download_video": {
+    "message": "دانلود این ویدیو",
+    "description": "Popup action: download video"
+  },
+  "download_channel": {
+    "message": "دانلود کانال",
+    "description": "Download channel button"
+  },
+  "popup_register_channel": {
+    "message": "ثبت و دانلود (دریافت زمان‌بندی‌شده)",
+    "description": "Popup action: register channel"
+  },
+  "content_download": {
+    "message": "دانلود",
+    "description": "In-page download button label"
+  },
+  "content_download_video_tooltip": {
+    "message": "دانلود این ویدیو با YouTube Video Downloader",
+    "description": "Watch page button tooltip"
+  },
+  "content_download_channel_tooltip": {
+    "message": "دانلود دسته‌ای ویدیوهای این کانال",
+    "description": "Channel download tooltip"
+  },
+  "content_register": {
+    "message": "ثبت و دانلود",
+    "description": "Channel register button label"
+  },
+  "content_register_tooltip": {
+    "message": "ثبت برای دریافت زمان‌بندی‌شده و شروع نخستین دانلود",
+    "description": "Channel register tooltip"
+  },
+  "content_feed_tooltip": {
+    "message": "دانلود با YouTube Video Downloader",
+    "description": "Feed button tooltip"
+  },
+  "content_sending_channel": {
+    "message": "در حال ارسال دریافت کانال به برنامه Windows…",
+    "description": "Sending channel request"
+  },
+  "content_sending_register": {
+    "message": "در حال ارسال ثبت دریافت زمان‌بندی‌شده به برنامه Windows…",
+    "description": "Sending register request"
+  },
+  "queued_message": {
+    "message": "به صف اضافه شد.",
+    "description": "Queued fallback message"
+  },
+  "content_duplicate": {
+    "message": "از قبل ثبت شده است.",
+    "description": "Duplicate fallback message"
+  },
+  "content_background_error": {
+    "message": "اتصال به پس‌زمینه افزونه ممکن نبود: $DETAIL$",
+    "description": "Background connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_app_not_connected": {
+    "message": "اتصال به برنامه Windows ممکن نبود. میزبان Native Messaging را در صفحه «پیوند مرورگر» برنامه ثبت و برنامه را شروع کنید. ($DETAIL$)",
+    "description": "Native host connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_native_send_failed": {
+    "message": "ارسال درخواست Native Messaging ناموفق بود: $DETAIL$",
+    "description": "Native send failure; $DETAIL$ is the error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_unknown_operation": {
+    "message": "عملیات ناشناخته.",
+    "description": "Unknown operation error"
+  }
+}

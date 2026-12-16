@@ -1,0 +1,196 @@
+{
+  "extName": {
+    "message": "YouTube Video Downloader",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Send YouTube videos and channels to the Windows app \"YouTube Video Downloader\" with one click.",
+    "description": "Extension description"
+  },
+  "popup_status_checking": {
+    "message": "Checking connection status…",
+    "description": "Popup initial status text"
+  },
+  "popup_page_checking": {
+    "message": "Checking the current tab…",
+    "description": "Popup initial page info text"
+  },
+  "popup_help_summary": {
+    "message": "How to use / If it won't connect",
+    "description": "Popup help section title"
+  },
+  "popup_help_step1": {
+    "message": "Start the Windows app \"YouTube Video Downloader\"",
+    "description": "Help step 1"
+  },
+  "popup_help_step2": {
+    "message": "In the app's \"Browser integration\" screen, click \"Register Native Messaging Host\"",
+    "description": "Help step 2"
+  },
+  "popup_help_step3": {
+    "message": "Click a download button on a YouTube video, channel, or feed",
+    "description": "Help step 3"
+  },
+  "popup_note": {
+    "message": "Only download content you have the rights to or permission for, within what is legally permitted. No cookies or credentials are collected.",
+    "description": "Legal/privacy note"
+  },
+  "social_github": {
+    "message": "GitHub repository",
+    "description": "Social link tooltip: GitHub"
+  },
+  "social_huggingface": {
+    "message": "Hugging Face page",
+    "description": "Social link tooltip: Hugging Face"
+  },
+  "social_kofi": {
+    "message": "Support on Ko-fi",
+    "description": "Social link tooltip: Ko-fi"
+  },
+  "no_response": {
+    "message": "No response was received.",
+    "description": "No response from background/app"
+  },
+  "response_timeout": {
+    "message": "The response timed out. Check that the app is running.",
+    "description": "Response timeout"
+  },
+  "sending_to_app": {
+    "message": "Sending to the Windows app…",
+    "description": "Sending request"
+  },
+  "generic_error": {
+    "message": "An error occurred.",
+    "description": "Generic error fallback"
+  },
+  "popup_status_connected": {
+    "message": "Connected to the Windows app$QUEUE$",
+    "description": "Popup status connected; $QUEUE$ is an optional queue suffix",
+    "placeholders": {
+      "queue": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "popup_queue_active": {
+    "message": " ($COUNT$ active/queued)",
+    "description": "Queue count suffix",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "popup_status_not_running": {
+    "message": "The app is not running (it starts automatically on download)",
+    "description": "Popup status: app not running"
+  },
+  "popup_status_cannot_connect": {
+    "message": "Cannot connect to the app (the Host may not be registered)",
+    "description": "Popup status: cannot connect"
+  },
+  "popup_page_video": {
+    "message": "This tab is a video page.",
+    "description": "Popup page info: video"
+  },
+  "popup_page_channel": {
+    "message": "This tab is a channel page.",
+    "description": "Popup page info: channel"
+  },
+  "popup_page_youtube": {
+    "message": "Use the download buttons on YouTube video/channel pages or in the feed.",
+    "description": "Popup page info: YouTube"
+  },
+  "popup_page_other": {
+    "message": "Open a YouTube page to operate from here.",
+    "description": "Popup page info: other"
+  },
+  "popup_download_video": {
+    "message": "Download this video",
+    "description": "Popup action: download video"
+  },
+  "download_channel": {
+    "message": "Download channel",
+    "description": "Download channel button"
+  },
+  "popup_register_channel": {
+    "message": "Register & download (periodic fetching)",
+    "description": "Popup action: register channel"
+  },
+  "content_download": {
+    "message": "Download",
+    "description": "In-page download button label"
+  },
+  "content_download_video_tooltip": {
+    "message": "Download this video with YouTube Video Downloader",
+    "description": "Watch page button tooltip"
+  },
+  "content_download_channel_tooltip": {
+    "message": "Download this channel's videos in bulk",
+    "description": "Channel download tooltip"
+  },
+  "content_register": {
+    "message": "Register & download",
+    "description": "Channel register button label"
+  },
+  "content_register_tooltip": {
+    "message": "Register for periodic fetching and start the first download",
+    "description": "Channel register tooltip"
+  },
+  "content_feed_tooltip": {
+    "message": "Download with YouTube Video Downloader",
+    "description": "Feed button tooltip"
+  },
+  "content_sending_channel": {
+    "message": "Sending the channel fetch to the Windows app…",
+    "description": "Sending channel request"
+  },
+  "content_sending_register": {
+    "message": "Sending the periodic-fetch registration to the Windows app…",
+    "description": "Sending register request"
+  },
+  "queued_message": {
+    "message": "Added to the queue.",
+    "description": "Queued fallback message"
+  },
+  "content_duplicate": {
+    "message": "Already registered.",
+    "description": "Duplicate fallback message"
+  },
+  "content_background_error": {
+    "message": "Could not connect to the extension background: $DETAIL$",
+    "description": "Background connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_app_not_connected": {
+    "message": "Could not connect to the Windows app. Register the Native Messaging Host in the app's \"Browser integration\" screen and start the app. ($DETAIL$)",
+    "description": "Native host connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_native_send_failed": {
+    "message": "Failed to send the Native Messaging request: $DETAIL$",
+    "description": "Native send failure; $DETAIL$ is the error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_unknown_operation": {
+    "message": "Unknown operation.",
+    "description": "Unknown operation error"
+  }
+}

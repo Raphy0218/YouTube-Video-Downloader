@@ -1,0 +1,18 @@
+[package]
+name = "yvd-native-host"
+version = "2.1.0"
+edition = "2021"
+description = "YouTube Video Downloader Native Messaging host"
+license = "GPL-3.0-or-later"
+
+[[bin]]
+name = "YouTubeVideoDownloaderNativeHost"
+path = "src/main.rs"
+
+[dependencies]
+yvd-core = { path = "../core" }
+serde_json = "1.0"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"

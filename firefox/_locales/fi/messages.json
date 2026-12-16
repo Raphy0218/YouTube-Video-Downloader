@@ -1,0 +1,196 @@
+{
+  "extName": {
+    "message": "YouTube Video Downloader",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Lähetä YouTube-videoita ja -kanavia Windows-sovellukseen \"YouTube Video Downloader\" yhdellä napsautuksella.",
+    "description": "Extension description"
+  },
+  "popup_status_checking": {
+    "message": "Tarkistetaan yhteyden tilaa…",
+    "description": "Popup initial status text"
+  },
+  "popup_page_checking": {
+    "message": "Tarkistetaan nykyistä välilehteä…",
+    "description": "Popup initial page info text"
+  },
+  "popup_help_summary": {
+    "message": "Käyttöohje / Jos yhteys ei toimi",
+    "description": "Popup help section title"
+  },
+  "popup_help_step1": {
+    "message": "Käynnistä Windows-sovellus \"YouTube Video Downloader\"",
+    "description": "Help step 1"
+  },
+  "popup_help_step2": {
+    "message": "Napsauta sovelluksen \"Selainintegraatio\"-näytössä \"Rekisteröi Native Messaging -isäntä\"",
+    "description": "Help step 2"
+  },
+  "popup_help_step3": {
+    "message": "Napsauta latauspainiketta YouTube-videossa, -kanavalla tai syötteessä",
+    "description": "Help step 3"
+  },
+  "popup_note": {
+    "message": "Lataa vain sisältöä, johon sinulla on oikeudet tai lupa, laillisesti sallitun rajoissa. Evästeitä tai kirjautumistietoja ei kerätä.",
+    "description": "Legal/privacy note"
+  },
+  "social_github": {
+    "message": "GitHub-arkisto",
+    "description": "Social link tooltip: GitHub"
+  },
+  "social_huggingface": {
+    "message": "Hugging Face -sivu",
+    "description": "Social link tooltip: Hugging Face"
+  },
+  "social_kofi": {
+    "message": "Tue Ko-fissa",
+    "description": "Social link tooltip: Ko-fi"
+  },
+  "no_response": {
+    "message": "Vastausta ei saatu.",
+    "description": "No response from background/app"
+  },
+  "response_timeout": {
+    "message": "Vastaus aikakatkaistiin. Tarkista, että sovellus on käynnissä.",
+    "description": "Response timeout"
+  },
+  "sending_to_app": {
+    "message": "Lähetetään Windows-sovellukseen…",
+    "description": "Sending request"
+  },
+  "generic_error": {
+    "message": "Tapahtui virhe.",
+    "description": "Generic error fallback"
+  },
+  "popup_status_connected": {
+    "message": "Yhdistetty Windows-sovellukseen$QUEUE$",
+    "description": "Popup status connected; $QUEUE$ is an optional queue suffix",
+    "placeholders": {
+      "queue": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "popup_queue_active": {
+    "message": " ($COUNT$ aktiivista/jonossa)",
+    "description": "Queue count suffix",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "popup_status_not_running": {
+    "message": "Sovellus ei ole käynnissä (se käynnistyy automaattisesti latauksessa)",
+    "description": "Popup status: app not running"
+  },
+  "popup_status_cannot_connect": {
+    "message": "Sovellukseen ei voi muodostaa yhteyttä (isäntää ei ehkä ole rekisteröity)",
+    "description": "Popup status: cannot connect"
+  },
+  "popup_page_video": {
+    "message": "Tämä välilehti on videosivu.",
+    "description": "Popup page info: video"
+  },
+  "popup_page_channel": {
+    "message": "Tämä välilehti on kanavasivu.",
+    "description": "Popup page info: channel"
+  },
+  "popup_page_youtube": {
+    "message": "Käytä latauspainikkeita YouTube-video-/kanavasivuilla tai syötteessä.",
+    "description": "Popup page info: YouTube"
+  },
+  "popup_page_other": {
+    "message": "Avaa YouTube-sivu työskennelläksesi täältä.",
+    "description": "Popup page info: other"
+  },
+  "popup_download_video": {
+    "message": "Lataa tämä video",
+    "description": "Popup action: download video"
+  },
+  "download_channel": {
+    "message": "Lataa kanava",
+    "description": "Download channel button"
+  },
+  "popup_register_channel": {
+    "message": "Rekisteröi ja lataa (jaksottainen haku)",
+    "description": "Popup action: register channel"
+  },
+  "content_download": {
+    "message": "Lataa",
+    "description": "In-page download button label"
+  },
+  "content_download_video_tooltip": {
+    "message": "Lataa tämä video YouTube Video Downloaderilla",
+    "description": "Watch page button tooltip"
+  },
+  "content_download_channel_tooltip": {
+    "message": "Lataa tämän kanavan videot eränä",
+    "description": "Channel download tooltip"
+  },
+  "content_register": {
+    "message": "Rekisteröi ja lataa",
+    "description": "Channel register button label"
+  },
+  "content_register_tooltip": {
+    "message": "Rekisteröi jaksottaiseen hakuun ja aloita ensimmäinen lataus",
+    "description": "Channel register tooltip"
+  },
+  "content_feed_tooltip": {
+    "message": "Lataa YouTube Video Downloaderilla",
+    "description": "Feed button tooltip"
+  },
+  "content_sending_channel": {
+    "message": "Lähetetään kanavan hakua Windows-sovellukseen…",
+    "description": "Sending channel request"
+  },
+  "content_sending_register": {
+    "message": "Lähetetään jaksottaisen haun rekisteröintiä Windows-sovellukseen…",
+    "description": "Sending register request"
+  },
+  "queued_message": {
+    "message": "Lisätty jonoon.",
+    "description": "Queued fallback message"
+  },
+  "content_duplicate": {
+    "message": "Jo rekisteröity.",
+    "description": "Duplicate fallback message"
+  },
+  "content_background_error": {
+    "message": "Laajennuksen taustaan ei voitu muodostaa yhteyttä: $DETAIL$",
+    "description": "Background connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_app_not_connected": {
+    "message": "Windows-sovellukseen ei voitu muodostaa yhteyttä. Rekisteröi Native Messaging -isäntä sovelluksen \"Selainintegraatio\"-näytössä ja käynnistä sovellus. ($DETAIL$)",
+    "description": "Native host connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_native_send_failed": {
+    "message": "Native Messaging -pyynnön lähetys epäonnistui: $DETAIL$",
+    "description": "Native send failure; $DETAIL$ is the error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_unknown_operation": {
+    "message": "Tuntematon toiminto.",
+    "description": "Unknown operation error"
+  }
+}

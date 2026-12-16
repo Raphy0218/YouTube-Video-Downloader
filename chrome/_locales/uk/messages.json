@@ -1,0 +1,196 @@
+{
+  "extName": {
+    "message": "YouTube Video Downloader",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Надсилайте відео й канали YouTube до застосунку Windows «YouTube Video Downloader» одним клацанням.",
+    "description": "Extension description"
+  },
+  "popup_status_checking": {
+    "message": "Перевірка стану підключення…",
+    "description": "Popup initial status text"
+  },
+  "popup_page_checking": {
+    "message": "Перевірка поточної вкладки…",
+    "description": "Popup initial page info text"
+  },
+  "popup_help_summary": {
+    "message": "Як користуватися / Якщо не підключається",
+    "description": "Popup help section title"
+  },
+  "popup_help_step1": {
+    "message": "Запустіть застосунок Windows «YouTube Video Downloader»",
+    "description": "Help step 1"
+  },
+  "popup_help_step2": {
+    "message": "На екрані «Інтеграція з браузером» у застосунку натисніть «Зареєструвати хост Native Messaging»",
+    "description": "Help step 2"
+  },
+  "popup_help_step3": {
+    "message": "Натисніть кнопку завантаження на відео, каналі або в стрічці YouTube",
+    "description": "Help step 3"
+  },
+  "popup_note": {
+    "message": "Завантажуйте лише контент, на який у вас є права чи дозвіл, у межах, дозволених законом. Cookie й облікові дані не збираються.",
+    "description": "Legal/privacy note"
+  },
+  "social_github": {
+    "message": "Репозиторій GitHub",
+    "description": "Social link tooltip: GitHub"
+  },
+  "social_huggingface": {
+    "message": "Сторінка Hugging Face",
+    "description": "Social link tooltip: Hugging Face"
+  },
+  "social_kofi": {
+    "message": "Підтримати на Ko-fi",
+    "description": "Social link tooltip: Ko-fi"
+  },
+  "no_response": {
+    "message": "Відповідь не отримано.",
+    "description": "No response from background/app"
+  },
+  "response_timeout": {
+    "message": "Минув час очікування відповіді. Перевірте, чи запущено застосунок.",
+    "description": "Response timeout"
+  },
+  "sending_to_app": {
+    "message": "Надсилання до застосунку Windows…",
+    "description": "Sending request"
+  },
+  "generic_error": {
+    "message": "Сталася помилка.",
+    "description": "Generic error fallback"
+  },
+  "popup_status_connected": {
+    "message": "Підключено до застосунку Windows$QUEUE$",
+    "description": "Popup status connected; $QUEUE$ is an optional queue suffix",
+    "placeholders": {
+      "queue": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "popup_queue_active": {
+    "message": " (активних/у черзі: $COUNT$)",
+    "description": "Queue count suffix",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "popup_status_not_running": {
+    "message": "Застосунок не запущено (запускається автоматично під час завантаження)",
+    "description": "Popup status: app not running"
+  },
+  "popup_status_cannot_connect": {
+    "message": "Не вдається підключитися до застосунку (хост може бути не зареєстрований)",
+    "description": "Popup status: cannot connect"
+  },
+  "popup_page_video": {
+    "message": "Ця вкладка — сторінка відео.",
+    "description": "Popup page info: video"
+  },
+  "popup_page_channel": {
+    "message": "Ця вкладка — сторінка каналу.",
+    "description": "Popup page info: channel"
+  },
+  "popup_page_youtube": {
+    "message": "Використовуйте кнопки завантаження на сторінках відео/каналів YouTube або в стрічці.",
+    "description": "Popup page info: YouTube"
+  },
+  "popup_page_other": {
+    "message": "Відкрийте сторінку YouTube, щоб керувати звідси.",
+    "description": "Popup page info: other"
+  },
+  "popup_download_video": {
+    "message": "Завантажити це відео",
+    "description": "Popup action: download video"
+  },
+  "download_channel": {
+    "message": "Завантажити канал",
+    "description": "Download channel button"
+  },
+  "popup_register_channel": {
+    "message": "Зареєструвати й завантажити (періодичне отримання)",
+    "description": "Popup action: register channel"
+  },
+  "content_download": {
+    "message": "Завантажити",
+    "description": "In-page download button label"
+  },
+  "content_download_video_tooltip": {
+    "message": "Завантажити це відео за допомогою YouTube Video Downloader",
+    "description": "Watch page button tooltip"
+  },
+  "content_download_channel_tooltip": {
+    "message": "Масово завантажити відео цього каналу",
+    "description": "Channel download tooltip"
+  },
+  "content_register": {
+    "message": "Зареєструвати й завантажити",
+    "description": "Channel register button label"
+  },
+  "content_register_tooltip": {
+    "message": "Зареєструвати для періодичного отримання й почати перше завантаження",
+    "description": "Channel register tooltip"
+  },
+  "content_feed_tooltip": {
+    "message": "Завантажити за допомогою YouTube Video Downloader",
+    "description": "Feed button tooltip"
+  },
+  "content_sending_channel": {
+    "message": "Надсилання запиту каналу до застосунку Windows…",
+    "description": "Sending channel request"
+  },
+  "content_sending_register": {
+    "message": "Надсилання реєстрації періодичного отримання до застосунку Windows…",
+    "description": "Sending register request"
+  },
+  "queued_message": {
+    "message": "Додано до черги.",
+    "description": "Queued fallback message"
+  },
+  "content_duplicate": {
+    "message": "Уже зареєстровано.",
+    "description": "Duplicate fallback message"
+  },
+  "content_background_error": {
+    "message": "Не вдалося підключитися до фонового процесу розширення: $DETAIL$",
+    "description": "Background connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_app_not_connected": {
+    "message": "Не вдалося підключитися до застосунку Windows. Зареєструйте хост Native Messaging на екрані «Інтеграція з браузером» у застосунку й запустіть застосунок. ($DETAIL$)",
+    "description": "Native host connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_native_send_failed": {
+    "message": "Не вдалося надіслати запит Native Messaging: $DETAIL$",
+    "description": "Native send failure; $DETAIL$ is the error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_unknown_operation": {
+    "message": "Невідома операція.",
+    "description": "Unknown operation error"
+  }
+}

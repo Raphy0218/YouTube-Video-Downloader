@@ -1,0 +1,196 @@
+{
+  "extName": {
+    "message": "YouTube Video Downloader",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "YouTube-videók és -csatornák küldése egy kattintással a „YouTube Video Downloader” Windows-alkalmazásba.",
+    "description": "Extension description"
+  },
+  "popup_status_checking": {
+    "message": "Kapcsolat állapotának ellenőrzése…",
+    "description": "Popup initial status text"
+  },
+  "popup_page_checking": {
+    "message": "Az aktuális lap ellenőrzése…",
+    "description": "Popup initial page info text"
+  },
+  "popup_help_summary": {
+    "message": "Használat / Ha nem kapcsolódik",
+    "description": "Popup help section title"
+  },
+  "popup_help_step1": {
+    "message": "Indítsa el a „YouTube Video Downloader” Windows-alkalmazást",
+    "description": "Help step 1"
+  },
+  "popup_help_step2": {
+    "message": "Az alkalmazás „Böngészőintegráció” képernyőjén kattintson a „Native Messaging gazdagép regisztrálása” gombra",
+    "description": "Help step 2"
+  },
+  "popup_help_step3": {
+    "message": "Kattintson egy letöltés gombra egy YouTube-videónál, -csatornánál vagy a hírcsatornában",
+    "description": "Help step 3"
+  },
+  "popup_note": {
+    "message": "Csak olyan tartalmat töltsön le, amelyhez joga vagy engedélye van, a törvény által megengedett mértékben. Cookie-k és hitelesítő adatok gyűjtése nem történik.",
+    "description": "Legal/privacy note"
+  },
+  "social_github": {
+    "message": "GitHub-tároló",
+    "description": "Social link tooltip: GitHub"
+  },
+  "social_huggingface": {
+    "message": "Hugging Face-oldal",
+    "description": "Social link tooltip: Hugging Face"
+  },
+  "social_kofi": {
+    "message": "Támogatás a Ko-fi-n",
+    "description": "Social link tooltip: Ko-fi"
+  },
+  "no_response": {
+    "message": "Nem érkezett válasz.",
+    "description": "No response from background/app"
+  },
+  "response_timeout": {
+    "message": "A válasz időtúllépést szenvedett. Ellenőrizze, hogy az alkalmazás fut-e.",
+    "description": "Response timeout"
+  },
+  "sending_to_app": {
+    "message": "Küldés a Windows-alkalmazásba…",
+    "description": "Sending request"
+  },
+  "generic_error": {
+    "message": "Hiba történt.",
+    "description": "Generic error fallback"
+  },
+  "popup_status_connected": {
+    "message": "Kapcsolódva a Windows-alkalmazáshoz$QUEUE$",
+    "description": "Popup status connected; $QUEUE$ is an optional queue suffix",
+    "placeholders": {
+      "queue": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "popup_queue_active": {
+    "message": " ($COUNT$ aktív/várólistán)",
+    "description": "Queue count suffix",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "popup_status_not_running": {
+    "message": "Az alkalmazás nem fut (letöltéskor automatikusan elindul)",
+    "description": "Popup status: app not running"
+  },
+  "popup_status_cannot_connect": {
+    "message": "Nem lehet kapcsolódni az alkalmazáshoz (a gazdagép esetleg nincs regisztrálva)",
+    "description": "Popup status: cannot connect"
+  },
+  "popup_page_video": {
+    "message": "Ez a lap videóoldal.",
+    "description": "Popup page info: video"
+  },
+  "popup_page_channel": {
+    "message": "Ez a lap csatornaoldal.",
+    "description": "Popup page info: channel"
+  },
+  "popup_page_youtube": {
+    "message": "Használja a letöltés gombokat a YouTube videó-/csatornaoldalakon vagy a hírcsatornában.",
+    "description": "Popup page info: YouTube"
+  },
+  "popup_page_other": {
+    "message": "Nyisson meg egy YouTube-oldalt az itteni működtetéshez.",
+    "description": "Popup page info: other"
+  },
+  "popup_download_video": {
+    "message": "Videó letöltése",
+    "description": "Popup action: download video"
+  },
+  "download_channel": {
+    "message": "Csatorna letöltése",
+    "description": "Download channel button"
+  },
+  "popup_register_channel": {
+    "message": "Regisztrálás és letöltés (időszakos lekérés)",
+    "description": "Popup action: register channel"
+  },
+  "content_download": {
+    "message": "Letöltés",
+    "description": "In-page download button label"
+  },
+  "content_download_video_tooltip": {
+    "message": "Videó letöltése a YouTube Video Downloaderrel",
+    "description": "Watch page button tooltip"
+  },
+  "content_download_channel_tooltip": {
+    "message": "A csatorna videóinak tömeges letöltése",
+    "description": "Channel download tooltip"
+  },
+  "content_register": {
+    "message": "Regisztrálás és letöltés",
+    "description": "Channel register button label"
+  },
+  "content_register_tooltip": {
+    "message": "Regisztrálás időszakos lekérésre és az első letöltés indítása",
+    "description": "Channel register tooltip"
+  },
+  "content_feed_tooltip": {
+    "message": "Letöltés a YouTube Video Downloaderrel",
+    "description": "Feed button tooltip"
+  },
+  "content_sending_channel": {
+    "message": "A csatornakérés küldése a Windows-alkalmazásba…",
+    "description": "Sending channel request"
+  },
+  "content_sending_register": {
+    "message": "Az időszakos lekérés regisztrációjának küldése a Windows-alkalmazásba…",
+    "description": "Sending register request"
+  },
+  "queued_message": {
+    "message": "Várólistára került.",
+    "description": "Queued fallback message"
+  },
+  "content_duplicate": {
+    "message": "Már regisztrálva.",
+    "description": "Duplicate fallback message"
+  },
+  "content_background_error": {
+    "message": "Nem sikerült kapcsolódni a bővítmény hátteréhez: $DETAIL$",
+    "description": "Background connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_app_not_connected": {
+    "message": "Nem sikerült kapcsolódni a Windows-alkalmazáshoz. Regisztrálja a Native Messaging gazdagépet az alkalmazás „Böngészőintegráció” képernyőjén, és indítsa el az alkalmazást. ($DETAIL$)",
+    "description": "Native host connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_native_send_failed": {
+    "message": "A Native Messaging kérés küldése sikertelen: $DETAIL$",
+    "description": "Native send failure; $DETAIL$ is the error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_unknown_operation": {
+    "message": "Ismeretlen művelet.",
+    "description": "Unknown operation error"
+  }
+}

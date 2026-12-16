@@ -1,0 +1,196 @@
+{
+  "extName": {
+    "message": "YouTube Video Downloader",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Ipadala ang mga video at channel sa YouTube sa Windows app na \"YouTube Video Downloader\" sa isang click.",
+    "description": "Extension description"
+  },
+  "popup_status_checking": {
+    "message": "Sinusuri ang status ng koneksyon…",
+    "description": "Popup initial status text"
+  },
+  "popup_page_checking": {
+    "message": "Sinusuri ang kasalukuyang tab…",
+    "description": "Popup initial page info text"
+  },
+  "popup_help_summary": {
+    "message": "Paano gamitin / Kung hindi makakonekta",
+    "description": "Popup help section title"
+  },
+  "popup_help_step1": {
+    "message": "Simulan ang Windows app na \"YouTube Video Downloader\"",
+    "description": "Help step 1"
+  },
+  "popup_help_step2": {
+    "message": "Sa screen na \"Pagsasama ng browser\" ng app, i-click ang \"Irehistro ang Native Messaging Host\"",
+    "description": "Help step 2"
+  },
+  "popup_help_step3": {
+    "message": "I-click ang button ng download sa video, channel, o feed sa YouTube",
+    "description": "Help step 3"
+  },
+  "popup_note": {
+    "message": "I-download lang ang content na may karapatan o pahintulot ka, sa loob ng pinapayagan ng batas. Walang kinokolektang cookies o credentials.",
+    "description": "Legal/privacy note"
+  },
+  "social_github": {
+    "message": "Repository ng GitHub",
+    "description": "Social link tooltip: GitHub"
+  },
+  "social_huggingface": {
+    "message": "Page ng Hugging Face",
+    "description": "Social link tooltip: Hugging Face"
+  },
+  "social_kofi": {
+    "message": "Suportahan sa Ko-fi",
+    "description": "Social link tooltip: Ko-fi"
+  },
+  "no_response": {
+    "message": "Walang natanggap na tugon.",
+    "description": "No response from background/app"
+  },
+  "response_timeout": {
+    "message": "Na-time out ang tugon. Suriing tumatakbo ang app.",
+    "description": "Response timeout"
+  },
+  "sending_to_app": {
+    "message": "Ipinapadala sa Windows app…",
+    "description": "Sending request"
+  },
+  "generic_error": {
+    "message": "May naganap na error.",
+    "description": "Generic error fallback"
+  },
+  "popup_status_connected": {
+    "message": "Nakakonekta sa Windows app$QUEUE$",
+    "description": "Popup status connected; $QUEUE$ is an optional queue suffix",
+    "placeholders": {
+      "queue": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "popup_queue_active": {
+    "message": " ($COUNT$ tumatakbo/nakapila)",
+    "description": "Queue count suffix",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "popup_status_not_running": {
+    "message": "Hindi tumatakbo ang app (awtomatiko itong nagsisimula sa pag-download)",
+    "description": "Popup status: app not running"
+  },
+  "popup_status_cannot_connect": {
+    "message": "Hindi makakonekta sa app (maaaring hindi nakarehistro ang Host)",
+    "description": "Popup status: cannot connect"
+  },
+  "popup_page_video": {
+    "message": "Page ng video ang tab na ito.",
+    "description": "Popup page info: video"
+  },
+  "popup_page_channel": {
+    "message": "Page ng channel ang tab na ito.",
+    "description": "Popup page info: channel"
+  },
+  "popup_page_youtube": {
+    "message": "Gamitin ang mga button ng download sa mga page ng video/channel sa YouTube o sa feed.",
+    "description": "Popup page info: YouTube"
+  },
+  "popup_page_other": {
+    "message": "Magbukas ng page sa YouTube para mag-operate mula rito.",
+    "description": "Popup page info: other"
+  },
+  "popup_download_video": {
+    "message": "I-download ang video na ito",
+    "description": "Popup action: download video"
+  },
+  "download_channel": {
+    "message": "I-download ang channel",
+    "description": "Download channel button"
+  },
+  "popup_register_channel": {
+    "message": "Irehistro at i-download (pana-panahong pagkuha)",
+    "description": "Popup action: register channel"
+  },
+  "content_download": {
+    "message": "I-download",
+    "description": "In-page download button label"
+  },
+  "content_download_video_tooltip": {
+    "message": "I-download ang video na ito gamit ang YouTube Video Downloader",
+    "description": "Watch page button tooltip"
+  },
+  "content_download_channel_tooltip": {
+    "message": "Maramihang i-download ang mga video ng channel na ito",
+    "description": "Channel download tooltip"
+  },
+  "content_register": {
+    "message": "Irehistro at i-download",
+    "description": "Channel register button label"
+  },
+  "content_register_tooltip": {
+    "message": "Irehistro para sa pana-panahong pagkuha at simulan ang unang download",
+    "description": "Channel register tooltip"
+  },
+  "content_feed_tooltip": {
+    "message": "I-download gamit ang YouTube Video Downloader",
+    "description": "Feed button tooltip"
+  },
+  "content_sending_channel": {
+    "message": "Ipinapadala ang pagkuha ng channel sa Windows app…",
+    "description": "Sending channel request"
+  },
+  "content_sending_register": {
+    "message": "Ipinapadala ang rehistrasyon ng pana-panahong pagkuha sa Windows app…",
+    "description": "Sending register request"
+  },
+  "queued_message": {
+    "message": "Naidagdag sa pila.",
+    "description": "Queued fallback message"
+  },
+  "content_duplicate": {
+    "message": "Nakarehistro na.",
+    "description": "Duplicate fallback message"
+  },
+  "content_background_error": {
+    "message": "Hindi makakonekta sa background ng extension: $DETAIL$",
+    "description": "Background connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_app_not_connected": {
+    "message": "Hindi makakonekta sa Windows app. Irehistro ang Native Messaging Host sa screen na \"Pagsasama ng browser\" ng app at simulan ang app. ($DETAIL$)",
+    "description": "Native host connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_native_send_failed": {
+    "message": "Nabigong ipadala ang kahilingan sa Native Messaging: $DETAIL$",
+    "description": "Native send failure; $DETAIL$ is the error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_unknown_operation": {
+    "message": "Hindi alam na operasyon.",
+    "description": "Unknown operation error"
+  }
+}

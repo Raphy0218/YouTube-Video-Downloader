@@ -1,0 +1,196 @@
+{
+  "extName": {
+    "message": "YouTube Video Downloader",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Gửi video và kênh YouTube tới ứng dụng Windows \"YouTube Video Downloader\" bằng một cú nhấp.",
+    "description": "Extension description"
+  },
+  "popup_status_checking": {
+    "message": "Đang kiểm tra trạng thái kết nối…",
+    "description": "Popup initial status text"
+  },
+  "popup_page_checking": {
+    "message": "Đang kiểm tra tab hiện tại…",
+    "description": "Popup initial page info text"
+  },
+  "popup_help_summary": {
+    "message": "Cách sử dụng / Nếu không kết nối được",
+    "description": "Popup help section title"
+  },
+  "popup_help_step1": {
+    "message": "Khởi động ứng dụng Windows \"YouTube Video Downloader\"",
+    "description": "Help step 1"
+  },
+  "popup_help_step2": {
+    "message": "Trong màn hình \"Tích hợp trình duyệt\" của ứng dụng, nhấp \"Đăng ký máy chủ Native Messaging\"",
+    "description": "Help step 2"
+  },
+  "popup_help_step3": {
+    "message": "Nhấp nút tải xuống trên video, kênh hoặc nguồn cấp YouTube",
+    "description": "Help step 3"
+  },
+  "popup_note": {
+    "message": "Chỉ tải nội dung bạn có quyền hoặc được phép, trong phạm vi pháp luật cho phép. Không thu thập cookie hay thông tin xác thực.",
+    "description": "Legal/privacy note"
+  },
+  "social_github": {
+    "message": "Kho GitHub",
+    "description": "Social link tooltip: GitHub"
+  },
+  "social_huggingface": {
+    "message": "Trang Hugging Face",
+    "description": "Social link tooltip: Hugging Face"
+  },
+  "social_kofi": {
+    "message": "Ủng hộ trên Ko-fi",
+    "description": "Social link tooltip: Ko-fi"
+  },
+  "no_response": {
+    "message": "Không nhận được phản hồi.",
+    "description": "No response from background/app"
+  },
+  "response_timeout": {
+    "message": "Phản hồi hết thời gian. Kiểm tra ứng dụng đang chạy.",
+    "description": "Response timeout"
+  },
+  "sending_to_app": {
+    "message": "Đang gửi tới ứng dụng Windows…",
+    "description": "Sending request"
+  },
+  "generic_error": {
+    "message": "Đã xảy ra lỗi.",
+    "description": "Generic error fallback"
+  },
+  "popup_status_connected": {
+    "message": "Đã kết nối tới ứng dụng Windows$QUEUE$",
+    "description": "Popup status connected; $QUEUE$ is an optional queue suffix",
+    "placeholders": {
+      "queue": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "popup_queue_active": {
+    "message": " ($COUNT$ đang chạy/đang chờ)",
+    "description": "Queue count suffix",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "popup_status_not_running": {
+    "message": "Ứng dụng không chạy (tự khởi động khi tải xuống)",
+    "description": "Popup status: app not running"
+  },
+  "popup_status_cannot_connect": {
+    "message": "Không kết nối được tới ứng dụng (máy chủ có thể chưa đăng ký)",
+    "description": "Popup status: cannot connect"
+  },
+  "popup_page_video": {
+    "message": "Tab này là trang video.",
+    "description": "Popup page info: video"
+  },
+  "popup_page_channel": {
+    "message": "Tab này là trang kênh.",
+    "description": "Popup page info: channel"
+  },
+  "popup_page_youtube": {
+    "message": "Dùng nút tải xuống trên trang video/kênh YouTube hoặc trong nguồn cấp.",
+    "description": "Popup page info: YouTube"
+  },
+  "popup_page_other": {
+    "message": "Mở trang YouTube để thao tác từ đây.",
+    "description": "Popup page info: other"
+  },
+  "popup_download_video": {
+    "message": "Tải video này",
+    "description": "Popup action: download video"
+  },
+  "download_channel": {
+    "message": "Tải kênh",
+    "description": "Download channel button"
+  },
+  "popup_register_channel": {
+    "message": "Đăng ký & tải (lấy định kỳ)",
+    "description": "Popup action: register channel"
+  },
+  "content_download": {
+    "message": "Tải xuống",
+    "description": "In-page download button label"
+  },
+  "content_download_video_tooltip": {
+    "message": "Tải video này bằng YouTube Video Downloader",
+    "description": "Watch page button tooltip"
+  },
+  "content_download_channel_tooltip": {
+    "message": "Tải hàng loạt video của kênh này",
+    "description": "Channel download tooltip"
+  },
+  "content_register": {
+    "message": "Đăng ký & tải",
+    "description": "Channel register button label"
+  },
+  "content_register_tooltip": {
+    "message": "Đăng ký lấy định kỳ và bắt đầu lần tải đầu tiên",
+    "description": "Channel register tooltip"
+  },
+  "content_feed_tooltip": {
+    "message": "Tải bằng YouTube Video Downloader",
+    "description": "Feed button tooltip"
+  },
+  "content_sending_channel": {
+    "message": "Đang gửi việc lấy kênh tới ứng dụng Windows…",
+    "description": "Sending channel request"
+  },
+  "content_sending_register": {
+    "message": "Đang gửi đăng ký lấy định kỳ tới ứng dụng Windows…",
+    "description": "Sending register request"
+  },
+  "queued_message": {
+    "message": "Đã thêm vào hàng đợi.",
+    "description": "Queued fallback message"
+  },
+  "content_duplicate": {
+    "message": "Đã đăng ký.",
+    "description": "Duplicate fallback message"
+  },
+  "content_background_error": {
+    "message": "Không kết nối được tới nền tiện ích mở rộng: $DETAIL$",
+    "description": "Background connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_app_not_connected": {
+    "message": "Không kết nối được tới ứng dụng Windows. Đăng ký máy chủ Native Messaging trong màn hình \"Tích hợp trình duyệt\" của ứng dụng và khởi động ứng dụng. ($DETAIL$)",
+    "description": "Native host connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_native_send_failed": {
+    "message": "Không gửi được yêu cầu Native Messaging: $DETAIL$",
+    "description": "Native send failure; $DETAIL$ is the error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_unknown_operation": {
+    "message": "Thao tác không rõ.",
+    "description": "Unknown operation error"
+  }
+}

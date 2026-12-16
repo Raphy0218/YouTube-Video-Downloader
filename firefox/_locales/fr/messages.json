@@ -1,0 +1,196 @@
+{
+  "extName": {
+    "message": "YouTube Video Downloader",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Envoyez des vidéos et des chaînes YouTube à l’application Windows « YouTube Video Downloader » en un clic.",
+    "description": "Extension description"
+  },
+  "popup_status_checking": {
+    "message": "Vérification de l’état de la connexion…",
+    "description": "Popup initial status text"
+  },
+  "popup_page_checking": {
+    "message": "Vérification de l’onglet actuel…",
+    "description": "Popup initial page info text"
+  },
+  "popup_help_summary": {
+    "message": "Mode d’emploi / En cas d’échec de connexion",
+    "description": "Popup help section title"
+  },
+  "popup_help_step1": {
+    "message": "Démarrez l’application Windows « YouTube Video Downloader »",
+    "description": "Help step 1"
+  },
+  "popup_help_step2": {
+    "message": "Dans l’écran « Intégration au navigateur » de l’application, cliquez sur « Enregistrer l’hôte Native Messaging »",
+    "description": "Help step 2"
+  },
+  "popup_help_step3": {
+    "message": "Cliquez sur un bouton de téléchargement sur une vidéo, une chaîne ou un flux YouTube",
+    "description": "Help step 3"
+  },
+  "popup_note": {
+    "message": "Ne téléchargez que du contenu dont vous détenez les droits ou l’autorisation, dans les limites légalement permises. Aucun cookie ni identifiant n’est collecté.",
+    "description": "Legal/privacy note"
+  },
+  "social_github": {
+    "message": "Dépôt GitHub",
+    "description": "Social link tooltip: GitHub"
+  },
+  "social_huggingface": {
+    "message": "Page Hugging Face",
+    "description": "Social link tooltip: Hugging Face"
+  },
+  "social_kofi": {
+    "message": "Soutenir sur Ko-fi",
+    "description": "Social link tooltip: Ko-fi"
+  },
+  "no_response": {
+    "message": "Aucune réponse n’a été reçue.",
+    "description": "No response from background/app"
+  },
+  "response_timeout": {
+    "message": "La réponse a expiré. Vérifiez que l’application est en cours d’exécution.",
+    "description": "Response timeout"
+  },
+  "sending_to_app": {
+    "message": "Envoi à l’application Windows…",
+    "description": "Sending request"
+  },
+  "generic_error": {
+    "message": "Une erreur s’est produite.",
+    "description": "Generic error fallback"
+  },
+  "popup_status_connected": {
+    "message": "Connecté à l’application Windows$QUEUE$",
+    "description": "Popup status connected; $QUEUE$ is an optional queue suffix",
+    "placeholders": {
+      "queue": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "popup_queue_active": {
+    "message": " ($COUNT$ actifs/en file)",
+    "description": "Queue count suffix",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "popup_status_not_running": {
+    "message": "L’application n’est pas en cours d’exécution (elle démarre automatiquement lors du téléchargement)",
+    "description": "Popup status: app not running"
+  },
+  "popup_status_cannot_connect": {
+    "message": "Impossible de se connecter à l’application (l’hôte n’est peut-être pas enregistré)",
+    "description": "Popup status: cannot connect"
+  },
+  "popup_page_video": {
+    "message": "Cet onglet est une page vidéo.",
+    "description": "Popup page info: video"
+  },
+  "popup_page_channel": {
+    "message": "Cet onglet est une page de chaîne.",
+    "description": "Popup page info: channel"
+  },
+  "popup_page_youtube": {
+    "message": "Utilisez les boutons de téléchargement sur les pages vidéo/chaîne YouTube ou dans le flux.",
+    "description": "Popup page info: YouTube"
+  },
+  "popup_page_other": {
+    "message": "Ouvrez une page YouTube pour agir depuis ici.",
+    "description": "Popup page info: other"
+  },
+  "popup_download_video": {
+    "message": "Télécharger cette vidéo",
+    "description": "Popup action: download video"
+  },
+  "download_channel": {
+    "message": "Télécharger la chaîne",
+    "description": "Download channel button"
+  },
+  "popup_register_channel": {
+    "message": "Enregistrer et télécharger (récupération périodique)",
+    "description": "Popup action: register channel"
+  },
+  "content_download": {
+    "message": "Télécharger",
+    "description": "In-page download button label"
+  },
+  "content_download_video_tooltip": {
+    "message": "Télécharger cette vidéo avec YouTube Video Downloader",
+    "description": "Watch page button tooltip"
+  },
+  "content_download_channel_tooltip": {
+    "message": "Télécharger en bloc les vidéos de cette chaîne",
+    "description": "Channel download tooltip"
+  },
+  "content_register": {
+    "message": "Enregistrer et télécharger",
+    "description": "Channel register button label"
+  },
+  "content_register_tooltip": {
+    "message": "Enregistrer pour la récupération périodique et démarrer le premier téléchargement",
+    "description": "Channel register tooltip"
+  },
+  "content_feed_tooltip": {
+    "message": "Télécharger avec YouTube Video Downloader",
+    "description": "Feed button tooltip"
+  },
+  "content_sending_channel": {
+    "message": "Envoi de la récupération de la chaîne à l’application Windows…",
+    "description": "Sending channel request"
+  },
+  "content_sending_register": {
+    "message": "Envoi de l’enregistrement de récupération périodique à l’application Windows…",
+    "description": "Sending register request"
+  },
+  "queued_message": {
+    "message": "Ajouté à la file.",
+    "description": "Queued fallback message"
+  },
+  "content_duplicate": {
+    "message": "Déjà enregistré.",
+    "description": "Duplicate fallback message"
+  },
+  "content_background_error": {
+    "message": "Impossible de se connecter à l’arrière-plan de l’extension : $DETAIL$",
+    "description": "Background connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_app_not_connected": {
+    "message": "Impossible de se connecter à l’application Windows. Enregistrez l’hôte Native Messaging dans l’écran « Intégration au navigateur » de l’application et démarrez l’application. ($DETAIL$)",
+    "description": "Native host connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_native_send_failed": {
+    "message": "Échec de l’envoi de la demande Native Messaging : $DETAIL$",
+    "description": "Native send failure; $DETAIL$ is the error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_unknown_operation": {
+    "message": "Opération inconnue.",
+    "description": "Unknown operation error"
+  }
+}

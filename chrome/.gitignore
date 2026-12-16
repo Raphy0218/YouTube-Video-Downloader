@@ -1,0 +1,47 @@
+# Rust build artifacts
+target/
+**/target/
+
+# Downloaded media / runtime data
+downloads/
+**/downloads/
+*.part
+*.ytdl
+
+# Executables and bundled engines (distributed via releases, not git)
+*.exe
+engines/
+
+# App state / settings / history (may contain personal paths)
+settings.json
+state.json
+queue.json
+history.json
+*.settings.json
+YouTubeVideoDownloader/
+
+# Secrets and keys — never commit
+private/
+*.pem
+*.key
+*.p12
+.env
+.env.*
+!.env.example
+*auth_token*
+*cookie*
+
+# Test / benchmark outputs
+test-data*/
+test-output/
+shots/
+*.log
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*~

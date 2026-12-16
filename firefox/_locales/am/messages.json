@@ -1,0 +1,196 @@
+{
+  "extName": {
+    "message": "YouTube Video Downloader",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "የYouTube ቪዲዮዎችን እና ቻናሎችን በአንድ ጠቅታ ወደ Windows መተግበሪያ \"YouTube Video Downloader\" ይላኩ።",
+    "description": "Extension description"
+  },
+  "popup_status_checking": {
+    "message": "የግንኙነት ሁኔታ በመፈተሽ ላይ…",
+    "description": "Popup initial status text"
+  },
+  "popup_page_checking": {
+    "message": "የአሁኑን ትር በመፈተሽ ላይ…",
+    "description": "Popup initial page info text"
+  },
+  "popup_help_summary": {
+    "message": "እንዴት እንደሚጠቀሙ / ካልተገናኘ",
+    "description": "Popup help section title"
+  },
+  "popup_help_step1": {
+    "message": "የWindows መተግበሪያ \"YouTube Video Downloader\" ጀምር",
+    "description": "Help step 1"
+  },
+  "popup_help_step2": {
+    "message": "በመተግበሪያው \"የአሳሽ አገናኝ\" ማያ ገጽ ላይ \"የNative Messaging አስተናጋጅ መዝግብ\" ጠቅ ያድርጉ",
+    "description": "Help step 2"
+  },
+  "popup_help_step3": {
+    "message": "በYouTube ቪዲዮ፣ ቻናል ወይም ፍሰት ላይ የማውረድ አዝራር ጠቅ ያድርጉ",
+    "description": "Help step 3"
+  },
+  "popup_note": {
+    "message": "መብት ወይም ፈቃድ ያለዎትን ይዘት ብቻ፣ በሕግ በሚፈቀደው ወሰን ውስጥ ያውርዱ። cookies ወይም የመግቢያ መረጃ አይሰበሰብም።",
+    "description": "Legal/privacy note"
+  },
+  "social_github": {
+    "message": "የGitHub ማከማቻ",
+    "description": "Social link tooltip: GitHub"
+  },
+  "social_huggingface": {
+    "message": "የHugging Face ገጽ",
+    "description": "Social link tooltip: Hugging Face"
+  },
+  "social_kofi": {
+    "message": "በKo-fi ይደግፉ",
+    "description": "Social link tooltip: Ko-fi"
+  },
+  "no_response": {
+    "message": "ምላሽ አልተቀበለም።",
+    "description": "No response from background/app"
+  },
+  "response_timeout": {
+    "message": "ምላሹ ጊዜው አልፏል። መተግበሪያው እየሠራ መሆኑን ይፈትሹ።",
+    "description": "Response timeout"
+  },
+  "sending_to_app": {
+    "message": "ወደ Windows መተግበሪያ በመላክ ላይ…",
+    "description": "Sending request"
+  },
+  "generic_error": {
+    "message": "ስህተት ተከስቷል።",
+    "description": "Generic error fallback"
+  },
+  "popup_status_connected": {
+    "message": "ከWindows መተግበሪያ ጋር ተገናኝቷል$QUEUE$",
+    "description": "Popup status connected; $QUEUE$ is an optional queue suffix",
+    "placeholders": {
+      "queue": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "popup_queue_active": {
+    "message": " ($COUNT$ በሂደት ላይ/በወረፋ)",
+    "description": "Queue count suffix",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "popup_status_not_running": {
+    "message": "መተግበሪያው እየሠራ አይደለም (በማውረድ ጊዜ በራስ-ሰር ይጀምራል)",
+    "description": "Popup status: app not running"
+  },
+  "popup_status_cannot_connect": {
+    "message": "ከመተግበሪያው ጋር መገናኘት አይቻልም (አስተናጋጁ ላይመዘገብ ይችላል)",
+    "description": "Popup status: cannot connect"
+  },
+  "popup_page_video": {
+    "message": "ይህ ትር የቪዲዮ ገጽ ነው።",
+    "description": "Popup page info: video"
+  },
+  "popup_page_channel": {
+    "message": "ይህ ትር የቻናል ገጽ ነው።",
+    "description": "Popup page info: channel"
+  },
+  "popup_page_youtube": {
+    "message": "በYouTube ቪዲዮ/ቻናል ገጾች ወይም በፍሰቱ ውስጥ ያሉ የማውረድ አዝራሮችን ይጠቀሙ።",
+    "description": "Popup page info: YouTube"
+  },
+  "popup_page_other": {
+    "message": "ከዚህ ለመሥራት የYouTube ገጽ ይክፈቱ።",
+    "description": "Popup page info: other"
+  },
+  "popup_download_video": {
+    "message": "ይህን ቪዲዮ አውርድ",
+    "description": "Popup action: download video"
+  },
+  "download_channel": {
+    "message": "ቻናል አውርድ",
+    "description": "Download channel button"
+  },
+  "popup_register_channel": {
+    "message": "መዝግብ እና አውርድ (የተያዘ ማምጣት)",
+    "description": "Popup action: register channel"
+  },
+  "content_download": {
+    "message": "አውርድ",
+    "description": "In-page download button label"
+  },
+  "content_download_video_tooltip": {
+    "message": "ይህን ቪዲዮ በYouTube Video Downloader አውርድ",
+    "description": "Watch page button tooltip"
+  },
+  "content_download_channel_tooltip": {
+    "message": "የዚህን ቻናል ቪዲዮዎች በአጠቃላይ አውርድ",
+    "description": "Channel download tooltip"
+  },
+  "content_register": {
+    "message": "መዝግብ እና አውርድ",
+    "description": "Channel register button label"
+  },
+  "content_register_tooltip": {
+    "message": "ለተያዘ ማምጣት መዝግብ እና የመጀመሪያውን ማውረድ ጀምር",
+    "description": "Channel register tooltip"
+  },
+  "content_feed_tooltip": {
+    "message": "በYouTube Video Downloader አውርድ",
+    "description": "Feed button tooltip"
+  },
+  "content_sending_channel": {
+    "message": "የቻናል ማምጣቱን ወደ Windows መተግበሪያ በመላክ ላይ…",
+    "description": "Sending channel request"
+  },
+  "content_sending_register": {
+    "message": "የተያዘ ማምጣት ምዝገባውን ወደ Windows መተግበሪያ በመላክ ላይ…",
+    "description": "Sending register request"
+  },
+  "queued_message": {
+    "message": "ወደ ወረፋ ተጨምሯል።",
+    "description": "Queued fallback message"
+  },
+  "content_duplicate": {
+    "message": "ቀድሞ ተመዝግቧል።",
+    "description": "Duplicate fallback message"
+  },
+  "content_background_error": {
+    "message": "ከቅጥያው ዳራ ጋር መገናኘት አልተቻለም፦ $DETAIL$",
+    "description": "Background connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_app_not_connected": {
+    "message": "ከWindows መተግበሪያ ጋር መገናኘት አልተቻለም። የNative Messaging አስተናጋጁን በመተግበሪያው \"የአሳሽ አገናኝ\" ማያ ገጽ ላይ ይመዝግቡ እና መተግበሪያውን ይጀምሩ። ($DETAIL$)",
+    "description": "Native host connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_native_send_failed": {
+    "message": "የNative Messaging ጥያቄውን መላክ አልተሳካም፦ $DETAIL$",
+    "description": "Native send failure; $DETAIL$ is the error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_unknown_operation": {
+    "message": "ያልታወቀ ሥራ።",
+    "description": "Unknown operation error"
+  }
+}

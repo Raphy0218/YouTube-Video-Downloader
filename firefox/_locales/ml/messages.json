@@ -1,0 +1,196 @@
+{
+  "extName": {
+    "message": "YouTube Video Downloader",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "YouTube വീഡിയോകളും ചാനലുകളും ഒരു ക്ലിക്കിൽ Windows ആപ്പായ \"YouTube Video Downloader\"-ലേക്ക് അയയ്ക്കുക.",
+    "description": "Extension description"
+  },
+  "popup_status_checking": {
+    "message": "ബന്ധന നില പരിശോധിക്കുന്നു…",
+    "description": "Popup initial status text"
+  },
+  "popup_page_checking": {
+    "message": "നിലവിലെ ടാബ് പരിശോധിക്കുന്നു…",
+    "description": "Popup initial page info text"
+  },
+  "popup_help_summary": {
+    "message": "എങ്ങനെ ഉപയോഗിക്കാം / ബന്ധിപ്പിക്കാനാവില്ലെങ്കിൽ",
+    "description": "Popup help section title"
+  },
+  "popup_help_step1": {
+    "message": "Windows ആപ്പായ \"YouTube Video Downloader\" ആരംഭിക്കുക",
+    "description": "Help step 1"
+  },
+  "popup_help_step2": {
+    "message": "ആപ്പിന്റെ \"ബ്രൗസർ സംയോജനം\" സ്ക്രീനിൽ \"Native Messaging Host രജിസ്റ്റർ ചെയ്യുക\" ക്ലിക്ക് ചെയ്യുക",
+    "description": "Help step 2"
+  },
+  "popup_help_step3": {
+    "message": "YouTube വീഡിയോ, ചാനൽ അല്ലെങ്കിൽ ഫീഡിലെ ഡൗൺലോഡ് ബട്ടൺ ക്ലിക്ക് ചെയ്യുക",
+    "description": "Help step 3"
+  },
+  "popup_note": {
+    "message": "നിങ്ങൾക്ക് അവകാശമോ അനുമതിയോ ഉള്ള ഉള്ളടക്കം മാത്രം, നിയമപരമായി അനുവദനീയമായ പരിധിയിൽ ഡൗൺലോഡ് ചെയ്യുക. കുക്കികളോ ക്രെഡൻഷ്യലുകളോ ശേഖരിക്കുന്നില്ല.",
+    "description": "Legal/privacy note"
+  },
+  "social_github": {
+    "message": "GitHub റിപ്പോസിറ്ററി",
+    "description": "Social link tooltip: GitHub"
+  },
+  "social_huggingface": {
+    "message": "Hugging Face പേജ്",
+    "description": "Social link tooltip: Hugging Face"
+  },
+  "social_kofi": {
+    "message": "Ko-fi-യിൽ പിന്തുണയ്ക്കുക",
+    "description": "Social link tooltip: Ko-fi"
+  },
+  "no_response": {
+    "message": "മറുപടി ലഭിച്ചില്ല.",
+    "description": "No response from background/app"
+  },
+  "response_timeout": {
+    "message": "മറുപടിക്ക് സമയപരിധി കഴിഞ്ഞു. ആപ്പ് പ്രവർത്തിക്കുന്നുണ്ടോ പരിശോധിക്കുക.",
+    "description": "Response timeout"
+  },
+  "sending_to_app": {
+    "message": "Windows ആപ്പിലേക്ക് അയയ്ക്കുന്നു…",
+    "description": "Sending request"
+  },
+  "generic_error": {
+    "message": "ഒരു പിശക് സംഭവിച്ചു.",
+    "description": "Generic error fallback"
+  },
+  "popup_status_connected": {
+    "message": "Windows ആപ്പിലേക്ക് ബന്ധിപ്പിച്ചു$QUEUE$",
+    "description": "Popup status connected; $QUEUE$ is an optional queue suffix",
+    "placeholders": {
+      "queue": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "popup_queue_active": {
+    "message": " ($COUNT$ പ്രവർത്തിക്കുന്നു/ക്യൂവിൽ)",
+    "description": "Queue count suffix",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "popup_status_not_running": {
+    "message": "ആപ്പ് പ്രവർത്തിക്കുന്നില്ല (ഡൗൺലോഡിൽ സ്വയമേവ ആരംഭിക്കും)",
+    "description": "Popup status: app not running"
+  },
+  "popup_status_cannot_connect": {
+    "message": "ആപ്പിലേക്ക് ബന്ധിപ്പിക്കാനാവില്ല (Host രജിസ്റ്റർ ചെയ്തിട്ടുണ്ടാവില്ല)",
+    "description": "Popup status: cannot connect"
+  },
+  "popup_page_video": {
+    "message": "ഈ ടാബ് വീഡിയോ പേജാണ്.",
+    "description": "Popup page info: video"
+  },
+  "popup_page_channel": {
+    "message": "ഈ ടാബ് ചാനൽ പേജാണ്.",
+    "description": "Popup page info: channel"
+  },
+  "popup_page_youtube": {
+    "message": "YouTube വീഡിയോ/ചാനൽ പേജുകളിലോ ഫീഡിലോ ഡൗൺലോഡ് ബട്ടണുകൾ ഉപയോഗിക്കുക.",
+    "description": "Popup page info: YouTube"
+  },
+  "popup_page_other": {
+    "message": "ഇവിടെ നിന്ന് പ്രവർത്തിപ്പിക്കാൻ YouTube പേജ് തുറക്കുക.",
+    "description": "Popup page info: other"
+  },
+  "popup_download_video": {
+    "message": "ഈ വീഡിയോ ഡൗൺലോഡ് ചെയ്യുക",
+    "description": "Popup action: download video"
+  },
+  "download_channel": {
+    "message": "ചാനൽ ഡൗൺലോഡ് ചെയ്യുക",
+    "description": "Download channel button"
+  },
+  "popup_register_channel": {
+    "message": "രജിസ്റ്റർ ചെയ്ത് ഡൗൺലോഡ് ചെയ്യുക (ഇടവിട്ട് നേടൽ)",
+    "description": "Popup action: register channel"
+  },
+  "content_download": {
+    "message": "ഡൗൺലോഡ്",
+    "description": "In-page download button label"
+  },
+  "content_download_video_tooltip": {
+    "message": "ഈ വീഡിയോ YouTube Video Downloader ഉപയോഗിച്ച് ഡൗൺലോഡ് ചെയ്യുക",
+    "description": "Watch page button tooltip"
+  },
+  "content_download_channel_tooltip": {
+    "message": "ഈ ചാനലിലെ വീഡിയോകൾ കൂട്ടത്തോടെ ഡൗൺലോഡ് ചെയ്യുക",
+    "description": "Channel download tooltip"
+  },
+  "content_register": {
+    "message": "രജിസ്റ്റർ ചെയ്ത് ഡൗൺലോഡ് ചെയ്യുക",
+    "description": "Channel register button label"
+  },
+  "content_register_tooltip": {
+    "message": "ഇടവിട്ട് നേടാൻ രജിസ്റ്റർ ചെയ്ത് ആദ്യ ഡൗൺലോഡ് ആരംഭിക്കുക",
+    "description": "Channel register tooltip"
+  },
+  "content_feed_tooltip": {
+    "message": "YouTube Video Downloader ഉപയോഗിച്ച് ഡൗൺലോഡ് ചെയ്യുക",
+    "description": "Feed button tooltip"
+  },
+  "content_sending_channel": {
+    "message": "ചാനൽ നേടൽ Windows ആപ്പിലേക്ക് അയയ്ക്കുന്നു…",
+    "description": "Sending channel request"
+  },
+  "content_sending_register": {
+    "message": "ഇടവിട്ട് നേടാനുള്ള രജിസ്ട്രേഷൻ Windows ആപ്പിലേക്ക് അയയ്ക്കുന്നു…",
+    "description": "Sending register request"
+  },
+  "queued_message": {
+    "message": "ക്യൂവിൽ ചേർത്തു.",
+    "description": "Queued fallback message"
+  },
+  "content_duplicate": {
+    "message": "ഇതിനകം രജിസ്റ്റർ ചെയ്തു.",
+    "description": "Duplicate fallback message"
+  },
+  "content_background_error": {
+    "message": "എക്സ്റ്റൻഷൻ പശ്ചാത്തലത്തിലേക്ക് ബന്ധിപ്പിക്കാനായില്ല: $DETAIL$",
+    "description": "Background connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_app_not_connected": {
+    "message": "Windows ആപ്പിലേക്ക് ബന്ധിപ്പിക്കാനായില്ല. ആപ്പിന്റെ \"ബ്രൗസർ സംയോജനം\" സ്ക്രീനിൽ Native Messaging Host രജിസ്റ്റർ ചെയ്ത് ആപ്പ് ആരംഭിക്കുക. ($DETAIL$)",
+    "description": "Native host connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_native_send_failed": {
+    "message": "Native Messaging അഭ്യർത്ഥന അയയ്ക്കൽ പരാജയപ്പെട്ടു: $DETAIL$",
+    "description": "Native send failure; $DETAIL$ is the error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_unknown_operation": {
+    "message": "അജ്ഞാത പ്രവർത്തനം.",
+    "description": "Unknown operation error"
+  }
+}

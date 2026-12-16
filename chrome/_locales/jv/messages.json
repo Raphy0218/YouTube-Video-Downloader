@@ -1,0 +1,196 @@
+{
+  "extName": {
+    "message": "YouTube Video Downloader",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Kirim video lan saluran YouTube menyang aplikasi Windows \"YouTube Video Downloader\" kanthi sak klik.",
+    "description": "Extension description"
+  },
+  "popup_status_checking": {
+    "message": "Lagi mriksa status sambungan…",
+    "description": "Popup initial status text"
+  },
+  "popup_page_checking": {
+    "message": "Lagi mriksa tab saiki…",
+    "description": "Popup initial page info text"
+  },
+  "popup_help_summary": {
+    "message": "Cara nggunakake / Yen ora bisa nyambung",
+    "description": "Popup help section title"
+  },
+  "popup_help_step1": {
+    "message": "Wiwiti aplikasi Windows \"YouTube Video Downloader\"",
+    "description": "Help step 1"
+  },
+  "popup_help_step2": {
+    "message": "Ing layar \"Integrasi browser\" aplikasi, klik \"Dhaptarake Host Native Messaging\"",
+    "description": "Help step 2"
+  },
+  "popup_help_step3": {
+    "message": "Klik tombol undhuh ing video, saluran, utawa umpan YouTube",
+    "description": "Help step 3"
+  },
+  "popup_note": {
+    "message": "Mung undhuh isi sing hak utawa idine sampeyan duwé, ing wates sing diidinake hukum. Cookie utawa kredensial ora dilumpukake.",
+    "description": "Legal/privacy note"
+  },
+  "social_github": {
+    "message": "Repositori GitHub",
+    "description": "Social link tooltip: GitHub"
+  },
+  "social_huggingface": {
+    "message": "Kaca Hugging Face",
+    "description": "Social link tooltip: Hugging Face"
+  },
+  "social_kofi": {
+    "message": "Nyengkuyung ing Ko-fi",
+    "description": "Social link tooltip: Ko-fi"
+  },
+  "no_response": {
+    "message": "Ora ana wangsulan sing ditampa.",
+    "description": "No response from background/app"
+  },
+  "response_timeout": {
+    "message": "Wangsulan entek wektu. Priksa aplikasi lagi lumaku.",
+    "description": "Response timeout"
+  },
+  "sending_to_app": {
+    "message": "Lagi ngirim menyang aplikasi Windows…",
+    "description": "Sending request"
+  },
+  "generic_error": {
+    "message": "Ana kaluputan.",
+    "description": "Generic error fallback"
+  },
+  "popup_status_connected": {
+    "message": "Nyambung menyang aplikasi Windows$QUEUE$",
+    "description": "Popup status connected; $QUEUE$ is an optional queue suffix",
+    "placeholders": {
+      "queue": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "popup_queue_active": {
+    "message": " ($COUNT$ lumaku/ing antrean)",
+    "description": "Queue count suffix",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "popup_status_not_running": {
+    "message": "Aplikasi ora lumaku (diwiwiti kanthi otomatis nalika ngundhuh)",
+    "description": "Popup status: app not running"
+  },
+  "popup_status_cannot_connect": {
+    "message": "Ora bisa nyambung menyang aplikasi (Host mbokmenawa durung kadhaptar)",
+    "description": "Popup status: cannot connect"
+  },
+  "popup_page_video": {
+    "message": "Tab iki kaca video.",
+    "description": "Popup page info: video"
+  },
+  "popup_page_channel": {
+    "message": "Tab iki kaca saluran.",
+    "description": "Popup page info: channel"
+  },
+  "popup_page_youtube": {
+    "message": "Gunakake tombol undhuh ing kaca video/saluran YouTube utawa ing umpan.",
+    "description": "Popup page info: YouTube"
+  },
+  "popup_page_other": {
+    "message": "Bukak kaca YouTube kanggo ngoperasikake saka kene.",
+    "description": "Popup page info: other"
+  },
+  "popup_download_video": {
+    "message": "Ngundhuh video iki",
+    "description": "Popup action: download video"
+  },
+  "download_channel": {
+    "message": "Ngundhuh saluran",
+    "description": "Download channel button"
+  },
+  "popup_register_channel": {
+    "message": "Dhaptarake & undhuh (pangjupukan ajeg)",
+    "description": "Popup action: register channel"
+  },
+  "content_download": {
+    "message": "Ngundhuh",
+    "description": "In-page download button label"
+  },
+  "content_download_video_tooltip": {
+    "message": "Ngundhuh video iki nganggo YouTube Video Downloader",
+    "description": "Watch page button tooltip"
+  },
+  "content_download_channel_tooltip": {
+    "message": "Ngundhuh video saluran iki kanthi akeh",
+    "description": "Channel download tooltip"
+  },
+  "content_register": {
+    "message": "Dhaptarake & undhuh",
+    "description": "Channel register button label"
+  },
+  "content_register_tooltip": {
+    "message": "Dhaptarake kanggo pangjupukan ajeg lan miwiti undhuhan pisanan",
+    "description": "Channel register tooltip"
+  },
+  "content_feed_tooltip": {
+    "message": "Ngundhuh nganggo YouTube Video Downloader",
+    "description": "Feed button tooltip"
+  },
+  "content_sending_channel": {
+    "message": "Lagi ngirim pangjupukan saluran menyang aplikasi Windows…",
+    "description": "Sending channel request"
+  },
+  "content_sending_register": {
+    "message": "Lagi ngirim pandhaftaran pangjupukan ajeg menyang aplikasi Windows…",
+    "description": "Sending register request"
+  },
+  "queued_message": {
+    "message": "Ditambahake menyang antrean.",
+    "description": "Queued fallback message"
+  },
+  "content_duplicate": {
+    "message": "Wis kadhaptar.",
+    "description": "Duplicate fallback message"
+  },
+  "content_background_error": {
+    "message": "Ora bisa nyambung menyang latar ekstensi: $DETAIL$",
+    "description": "Background connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_app_not_connected": {
+    "message": "Ora bisa nyambung menyang aplikasi Windows. Dhaptarake Host Native Messaging ing layar \"Integrasi browser\" aplikasi lan wiwiti aplikasi. ($DETAIL$)",
+    "description": "Native host connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_native_send_failed": {
+    "message": "Gagal ngirim panyuwun Native Messaging: $DETAIL$",
+    "description": "Native send failure; $DETAIL$ is the error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_unknown_operation": {
+    "message": "Operasi ora dingerteni.",
+    "description": "Unknown operation error"
+  }
+}

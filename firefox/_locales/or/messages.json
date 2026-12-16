@@ -1,0 +1,196 @@
+{
+  "extName": {
+    "message": "YouTube Video Downloader",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "YouTube ଭିଡିଓ ଏବଂ ଚ୍ୟାନେଲ୍ ଗୋଟିଏ କ୍ଲିକରେ Windows ଆପ୍ \"YouTube Video Downloader\"କୁ ପଠାନ୍ତୁ।",
+    "description": "Extension description"
+  },
+  "popup_status_checking": {
+    "message": "ସଂଯୋଗ ସ୍ଥିତି ଯାଞ୍ଚ ଚାଲିଛି…",
+    "description": "Popup initial status text"
+  },
+  "popup_page_checking": {
+    "message": "ବର୍ତ୍ତମାନ ଟ୍ୟାବ୍ ଯାଞ୍ଚ ଚାଲିଛି…",
+    "description": "Popup initial page info text"
+  },
+  "popup_help_summary": {
+    "message": "କିପରି ବ୍ୟବହାର କରିବେ / ସଂଯୋଗ ନହେଲେ",
+    "description": "Popup help section title"
+  },
+  "popup_help_step1": {
+    "message": "Windows ଆପ୍ \"YouTube Video Downloader\" ଆରମ୍ଭ କରନ୍ତୁ",
+    "description": "Help step 1"
+  },
+  "popup_help_step2": {
+    "message": "ଆପ୍‌ର \"ବ୍ରାଉଜର ଏକୀକରଣ\" ସ୍କ୍ରିନରେ \"Native Messaging Host ପଞ୍ଜୀକରଣ କରନ୍ତୁ\" କ୍ଲିକ୍ କରନ୍ତୁ",
+    "description": "Help step 2"
+  },
+  "popup_help_step3": {
+    "message": "YouTube ଭିଡିଓ, ଚ୍ୟାନେଲ୍ କିମ୍ବା ଫିଡ୍‌ରେ ଡାଉନଲୋଡ୍ ବଟନ୍ କ୍ଲିକ୍ କରନ୍ତୁ",
+    "description": "Help step 3"
+  },
+  "popup_note": {
+    "message": "କେବଳ ଯେଉଁ ବିଷୟବସ୍ତୁ ଉପରେ ଆପଣଙ୍କ ଅଧିକାର କିମ୍ବା ଅନୁମତି ଅଛି, ବୈଧ ସୀମା ଭିତରେ ଡାଉନଲୋଡ୍ କରନ୍ତୁ। କୁକି କିମ୍ବା ପ୍ରମାଣପତ୍ର ସଂଗ୍ରହ ହୁଏ ନାହିଁ।",
+    "description": "Legal/privacy note"
+  },
+  "social_github": {
+    "message": "GitHub ରିପୋଜିଟୋରୀ",
+    "description": "Social link tooltip: GitHub"
+  },
+  "social_huggingface": {
+    "message": "Hugging Face ପୃଷ୍ଠା",
+    "description": "Social link tooltip: Hugging Face"
+  },
+  "social_kofi": {
+    "message": "Ko-fiରେ ସମର୍ଥନ କରନ୍ତୁ",
+    "description": "Social link tooltip: Ko-fi"
+  },
+  "no_response": {
+    "message": "କୌଣସି ଉତ୍ତର ମିଳିଲା ନାହିଁ।",
+    "description": "No response from background/app"
+  },
+  "response_timeout": {
+    "message": "ଉତ୍ତର ସମୟ ଶେଷ ହେଲା। ଆପ୍ ଚାଲୁଛି କି ଯାଞ୍ଚ କରନ୍ତୁ।",
+    "description": "Response timeout"
+  },
+  "sending_to_app": {
+    "message": "Windows ଆପ୍‌କୁ ପଠାଯାଉଛି…",
+    "description": "Sending request"
+  },
+  "generic_error": {
+    "message": "ତ୍ରୁଟି ଘଟିଲା।",
+    "description": "Generic error fallback"
+  },
+  "popup_status_connected": {
+    "message": "Windows ଆପ୍‌ସହ ସଂଯୁକ୍ତ$QUEUE$",
+    "description": "Popup status connected; $QUEUE$ is an optional queue suffix",
+    "placeholders": {
+      "queue": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "popup_queue_active": {
+    "message": " ($COUNT$ ଚାଲୁଛି/ଧାଡ଼ିରେ)",
+    "description": "Queue count suffix",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "popup_status_not_running": {
+    "message": "ଆପ୍ ଚାଲୁନାହିଁ (ଡାଉନଲୋଡ୍‌ରେ ସ୍ୱୟଂଚାଳିତ ଭାବେ ଆରମ୍ଭ ହୁଏ)",
+    "description": "Popup status: app not running"
+  },
+  "popup_status_cannot_connect": {
+    "message": "ଆପ୍‌ସହ ସଂଯୋଗ ହୋଇପାରିବ ନାହିଁ (Host ପଞ୍ଜିକୃତ ନଥାଇପାରେ)",
+    "description": "Popup status: cannot connect"
+  },
+  "popup_page_video": {
+    "message": "ଏହି ଟ୍ୟାବ୍ ଭିଡିଓ ପୃଷ୍ଠା।",
+    "description": "Popup page info: video"
+  },
+  "popup_page_channel": {
+    "message": "ଏହି ଟ୍ୟାବ୍ ଚ୍ୟାନେଲ୍ ପୃଷ୍ଠା।",
+    "description": "Popup page info: channel"
+  },
+  "popup_page_youtube": {
+    "message": "YouTube ଭିଡିଓ/ଚ୍ୟାନେଲ୍ ପୃଷ୍ଠା କିମ୍ବା ଫିଡ୍‌ରେ ଡାଉନଲୋଡ୍ ବଟନ୍ ବ୍ୟବହାର କରନ୍ତୁ।",
+    "description": "Popup page info: YouTube"
+  },
+  "popup_page_other": {
+    "message": "ଏଠାରୁ ଚଲାଇବାକୁ YouTube ପୃଷ୍ଠା ଖୋଲନ୍ତୁ।",
+    "description": "Popup page info: other"
+  },
+  "popup_download_video": {
+    "message": "ଏହି ଭିଡିଓ ଡାଉନଲୋଡ୍ କରନ୍ତୁ",
+    "description": "Popup action: download video"
+  },
+  "download_channel": {
+    "message": "ଚ୍ୟାନେଲ୍ ଡାଉନଲୋଡ୍ କରନ୍ତୁ",
+    "description": "Download channel button"
+  },
+  "popup_register_channel": {
+    "message": "ପଞ୍ଜୀକରଣ କରି ଡାଉନଲୋଡ୍ କରନ୍ତୁ (ସମୟାନ୍ତରରେ ଆଣିବା)",
+    "description": "Popup action: register channel"
+  },
+  "content_download": {
+    "message": "ଡାଉନଲୋଡ୍",
+    "description": "In-page download button label"
+  },
+  "content_download_video_tooltip": {
+    "message": "ଏହି ଭିଡିଓ YouTube Video Downloader ଦ୍ୱାରା ଡାଉନଲୋଡ୍ କରନ୍ତୁ",
+    "description": "Watch page button tooltip"
+  },
+  "content_download_channel_tooltip": {
+    "message": "ଏହି ଚ୍ୟାନେଲ୍‌ର ଭିଡିଓ ସାମୂହିକ ଭାବେ ଡାଉନଲୋଡ୍ କରନ୍ତୁ",
+    "description": "Channel download tooltip"
+  },
+  "content_register": {
+    "message": "ପଞ୍ଜୀକରଣ କରି ଡାଉନଲୋଡ୍ କରନ୍ତୁ",
+    "description": "Channel register button label"
+  },
+  "content_register_tooltip": {
+    "message": "ସମୟାନ୍ତରରେ ଆଣିବା ପାଇଁ ପଞ୍ଜୀକରଣ କରି ପ୍ରଥମ ଡାଉନଲୋଡ୍ ଆରମ୍ଭ କରନ୍ତୁ",
+    "description": "Channel register tooltip"
+  },
+  "content_feed_tooltip": {
+    "message": "YouTube Video Downloader ଦ୍ୱାରା ଡାଉନଲୋଡ୍ କରନ୍ତୁ",
+    "description": "Feed button tooltip"
+  },
+  "content_sending_channel": {
+    "message": "ଚ୍ୟାନେଲ୍ ଆଣିବା Windows ଆପ୍‌କୁ ପଠାଯାଉଛି…",
+    "description": "Sending channel request"
+  },
+  "content_sending_register": {
+    "message": "ସମୟାନ୍ତରରେ ଆଣିବା ପଞ୍ଜୀକରଣ Windows ଆପ୍‌କୁ ପଠାଯାଉଛି…",
+    "description": "Sending register request"
+  },
+  "queued_message": {
+    "message": "ଧାଡ଼ିରେ ଯୋଡ଼ାଗଲା।",
+    "description": "Queued fallback message"
+  },
+  "content_duplicate": {
+    "message": "ପୂର୍ବରୁ ପଞ୍ଜିକୃତ।",
+    "description": "Duplicate fallback message"
+  },
+  "content_background_error": {
+    "message": "ଏକ୍ସଟେନସନ୍ ପୃଷ୍ଠଭୂମି ସହ ସଂଯୋଗ ହୋଇପାରିଲା ନାହିଁ: $DETAIL$",
+    "description": "Background connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_app_not_connected": {
+    "message": "Windows ଆପ୍‌ସହ ସଂଯୋଗ ହୋଇପାରିଲା ନାହିଁ। ଆପ୍‌ର \"ବ୍ରାଉଜର ଏକୀକରଣ\" ସ୍କ୍ରିନରେ Native Messaging Host ପଞ୍ଜୀକରଣ କରି ଆପ୍ ଆରମ୍ଭ କରନ୍ତୁ। ($DETAIL$)",
+    "description": "Native host connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_native_send_failed": {
+    "message": "Native Messaging ଅନୁରୋଧ ପଠାଇବା ବିଫଳ: $DETAIL$",
+    "description": "Native send failure; $DETAIL$ is the error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_unknown_operation": {
+    "message": "ଅଜ୍ଞାତ କାର୍ଯ୍ୟ।",
+    "description": "Unknown operation error"
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "extName": {
+    "message": "YouTube Video Downloader",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Στείλτε βίντεο και κανάλια YouTube στην εφαρμογή Windows «YouTube Video Downloader» με ένα κλικ.",
+    "description": "Extension description"
+  },
+  "popup_status_checking": {
+    "message": "Έλεγχος κατάστασης σύνδεσης…",
+    "description": "Popup initial status text"
+  },
+  "popup_page_checking": {
+    "message": "Έλεγχος τρέχουσας καρτέλας…",
+    "description": "Popup initial page info text"
+  },
+  "popup_help_summary": {
+    "message": "Πώς να το χρησιμοποιήσετε / Αν δεν συνδέεται",
+    "description": "Popup help section title"
+  },
+  "popup_help_step1": {
+    "message": "Ξεκινήστε την εφαρμογή Windows «YouTube Video Downloader»",
+    "description": "Help step 1"
+  },
+  "popup_help_step2": {
+    "message": "Στην οθόνη «Ενσωμάτωση προγράμματος περιήγησης» της εφαρμογής, κάντε κλικ στο «Καταχώριση κεντρικού υπολογιστή Native Messaging»",
+    "description": "Help step 2"
+  },
+  "popup_help_step3": {
+    "message": "Κάντε κλικ σε κουμπί λήψης σε βίντεο, κανάλι ή ροή YouTube",
+    "description": "Help step 3"
+  },
+  "popup_note": {
+    "message": "Λαμβάνετε μόνο περιεχόμενο για το οποίο έχετε δικαιώματα ή άδεια, εντός των νόμιμων ορίων. Δεν συλλέγονται cookie ή διαπιστευτήρια.",
+    "description": "Legal/privacy note"
+  },
+  "social_github": {
+    "message": "Αποθετήριο GitHub",
+    "description": "Social link tooltip: GitHub"
+  },
+  "social_huggingface": {
+    "message": "Σελίδα Hugging Face",
+    "description": "Social link tooltip: Hugging Face"
+  },
+  "social_kofi": {
+    "message": "Υποστήριξη στο Ko-fi",
+    "description": "Social link tooltip: Ko-fi"
+  },
+  "no_response": {
+    "message": "Δεν λήφθηκε απάντηση.",
+    "description": "No response from background/app"
+  },
+  "response_timeout": {
+    "message": "Η απάντηση έληξε. Ελέγξτε ότι η εφαρμογή εκτελείται.",
+    "description": "Response timeout"
+  },
+  "sending_to_app": {
+    "message": "Αποστολή στην εφαρμογή Windows…",
+    "description": "Sending request"
+  },
+  "generic_error": {
+    "message": "Παρουσιάστηκε σφάλμα.",
+    "description": "Generic error fallback"
+  },
+  "popup_status_connected": {
+    "message": "Συνδεδεμένο με την εφαρμογή Windows$QUEUE$",
+    "description": "Popup status connected; $QUEUE$ is an optional queue suffix",
+    "placeholders": {
+      "queue": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "popup_queue_active": {
+    "message": " ($COUNT$ ενεργά/στην ουρά)",
+    "description": "Queue count suffix",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "popup_status_not_running": {
+    "message": "Η εφαρμογή δεν εκτελείται (ξεκινά αυτόματα κατά τη λήψη)",
+    "description": "Popup status: app not running"
+  },
+  "popup_status_cannot_connect": {
+    "message": "Δεν είναι δυνατή η σύνδεση με την εφαρμογή (ο κεντρικός υπολογιστής ίσως δεν είναι καταχωρισμένος)",
+    "description": "Popup status: cannot connect"
+  },
+  "popup_page_video": {
+    "message": "Αυτή η καρτέλα είναι σελίδα βίντεο.",
+    "description": "Popup page info: video"
+  },
+  "popup_page_channel": {
+    "message": "Αυτή η καρτέλα είναι σελίδα καναλιού.",
+    "description": "Popup page info: channel"
+  },
+  "popup_page_youtube": {
+    "message": "Χρησιμοποιήστε τα κουμπιά λήψης στις σελίδες βίντεο/καναλιών YouTube ή στη ροή.",
+    "description": "Popup page info: YouTube"
+  },
+  "popup_page_other": {
+    "message": "Ανοίξτε μια σελίδα YouTube για λειτουργία από εδώ.",
+    "description": "Popup page info: other"
+  },
+  "popup_download_video": {
+    "message": "Λήψη αυτού του βίντεο",
+    "description": "Popup action: download video"
+  },
+  "download_channel": {
+    "message": "Λήψη καναλιού",
+    "description": "Download channel button"
+  },
+  "popup_register_channel": {
+    "message": "Καταχώριση και λήψη (περιοδική λήψη)",
+    "description": "Popup action: register channel"
+  },
+  "content_download": {
+    "message": "Λήψη",
+    "description": "In-page download button label"
+  },
+  "content_download_video_tooltip": {
+    "message": "Λήψη αυτού του βίντεο με το YouTube Video Downloader",
+    "description": "Watch page button tooltip"
+  },
+  "content_download_channel_tooltip": {
+    "message": "Μαζική λήψη βίντεο αυτού του καναλιού",
+    "description": "Channel download tooltip"
+  },
+  "content_register": {
+    "message": "Καταχώριση και λήψη",
+    "description": "Channel register button label"
+  },
+  "content_register_tooltip": {
+    "message": "Καταχώριση για περιοδική λήψη και έναρξη πρώτης λήψης",
+    "description": "Channel register tooltip"
+  },
+  "content_feed_tooltip": {
+    "message": "Λήψη με το YouTube Video Downloader",
+    "description": "Feed button tooltip"
+  },
+  "content_sending_channel": {
+    "message": "Αποστολή αιτήματος καναλιού στην εφαρμογή Windows…",
+    "description": "Sending channel request"
+  },
+  "content_sending_register": {
+    "message": "Αποστολή καταχώρισης περιοδικής λήψης στην εφαρμογή Windows…",
+    "description": "Sending register request"
+  },
+  "queued_message": {
+    "message": "Προστέθηκε στην ουρά.",
+    "description": "Queued fallback message"
+  },
+  "content_duplicate": {
+    "message": "Ήδη καταχωρισμένο.",
+    "description": "Duplicate fallback message"
+  },
+  "content_background_error": {
+    "message": "Δεν ήταν δυνατή η σύνδεση με το παρασκήνιο επέκτασης: $DETAIL$",
+    "description": "Background connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_app_not_connected": {
+    "message": "Δεν ήταν δυνατή η σύνδεση με την εφαρμογή Windows. Καταχωρίστε τον κεντρικό υπολογιστή Native Messaging στην οθόνη «Ενσωμάτωση προγράμματος περιήγησης» της εφαρμογής και ξεκινήστε την εφαρμογή. ($DETAIL$)",
+    "description": "Native host connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_native_send_failed": {
+    "message": "Η αποστολή αιτήματος Native Messaging απέτυχε: $DETAIL$",
+    "description": "Native send failure; $DETAIL$ is the error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_unknown_operation": {
+    "message": "Άγνωστη λειτουργία.",
+    "description": "Unknown operation error"
+  }
+}

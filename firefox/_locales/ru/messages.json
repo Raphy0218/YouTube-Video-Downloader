@@ -1,0 +1,196 @@
+{
+  "extName": {
+    "message": "YouTube Video Downloader",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Отправляйте видео и каналы YouTube в приложение Windows «YouTube Video Downloader» одним щелчком.",
+    "description": "Extension description"
+  },
+  "popup_status_checking": {
+    "message": "Проверка состояния подключения…",
+    "description": "Popup initial status text"
+  },
+  "popup_page_checking": {
+    "message": "Проверка текущей вкладки…",
+    "description": "Popup initial page info text"
+  },
+  "popup_help_summary": {
+    "message": "Как использовать / Если не подключается",
+    "description": "Popup help section title"
+  },
+  "popup_help_step1": {
+    "message": "Запустите приложение Windows «YouTube Video Downloader»",
+    "description": "Help step 1"
+  },
+  "popup_help_step2": {
+    "message": "На экране «Интеграция с браузером» в приложении нажмите «Зарегистрировать хост Native Messaging»",
+    "description": "Help step 2"
+  },
+  "popup_help_step3": {
+    "message": "Нажмите кнопку загрузки на видео, канале или в ленте YouTube",
+    "description": "Help step 3"
+  },
+  "popup_note": {
+    "message": "Загружайте только контент, на который у вас есть права или разрешение, в пределах, разрешённых законом. Cookie и учётные данные не собираются.",
+    "description": "Legal/privacy note"
+  },
+  "social_github": {
+    "message": "Репозиторий GitHub",
+    "description": "Social link tooltip: GitHub"
+  },
+  "social_huggingface": {
+    "message": "Страница Hugging Face",
+    "description": "Social link tooltip: Hugging Face"
+  },
+  "social_kofi": {
+    "message": "Поддержать на Ko-fi",
+    "description": "Social link tooltip: Ko-fi"
+  },
+  "no_response": {
+    "message": "Ответ не получен.",
+    "description": "No response from background/app"
+  },
+  "response_timeout": {
+    "message": "Время ожидания ответа истекло. Проверьте, запущено ли приложение.",
+    "description": "Response timeout"
+  },
+  "sending_to_app": {
+    "message": "Отправка в приложение Windows…",
+    "description": "Sending request"
+  },
+  "generic_error": {
+    "message": "Произошла ошибка.",
+    "description": "Generic error fallback"
+  },
+  "popup_status_connected": {
+    "message": "Подключено к приложению Windows$QUEUE$",
+    "description": "Popup status connected; $QUEUE$ is an optional queue suffix",
+    "placeholders": {
+      "queue": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "popup_queue_active": {
+    "message": " (активных/в очереди: $COUNT$)",
+    "description": "Queue count suffix",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "popup_status_not_running": {
+    "message": "Приложение не запущено (запускается автоматически при загрузке)",
+    "description": "Popup status: app not running"
+  },
+  "popup_status_cannot_connect": {
+    "message": "Не удаётся подключиться к приложению (хост может быть не зарегистрирован)",
+    "description": "Popup status: cannot connect"
+  },
+  "popup_page_video": {
+    "message": "Эта вкладка — страница видео.",
+    "description": "Popup page info: video"
+  },
+  "popup_page_channel": {
+    "message": "Эта вкладка — страница канала.",
+    "description": "Popup page info: channel"
+  },
+  "popup_page_youtube": {
+    "message": "Используйте кнопки загрузки на страницах видео/каналов YouTube или в ленте.",
+    "description": "Popup page info: YouTube"
+  },
+  "popup_page_other": {
+    "message": "Откройте страницу YouTube, чтобы управлять отсюда.",
+    "description": "Popup page info: other"
+  },
+  "popup_download_video": {
+    "message": "Загрузить это видео",
+    "description": "Popup action: download video"
+  },
+  "download_channel": {
+    "message": "Загрузить канал",
+    "description": "Download channel button"
+  },
+  "popup_register_channel": {
+    "message": "Зарегистрировать и загрузить (периодическое получение)",
+    "description": "Popup action: register channel"
+  },
+  "content_download": {
+    "message": "Загрузить",
+    "description": "In-page download button label"
+  },
+  "content_download_video_tooltip": {
+    "message": "Загрузить это видео с помощью YouTube Video Downloader",
+    "description": "Watch page button tooltip"
+  },
+  "content_download_channel_tooltip": {
+    "message": "Массово загрузить видео этого канала",
+    "description": "Channel download tooltip"
+  },
+  "content_register": {
+    "message": "Зарегистрировать и загрузить",
+    "description": "Channel register button label"
+  },
+  "content_register_tooltip": {
+    "message": "Зарегистрировать для периодического получения и начать первую загрузку",
+    "description": "Channel register tooltip"
+  },
+  "content_feed_tooltip": {
+    "message": "Загрузить с помощью YouTube Video Downloader",
+    "description": "Feed button tooltip"
+  },
+  "content_sending_channel": {
+    "message": "Отправка запроса канала в приложение Windows…",
+    "description": "Sending channel request"
+  },
+  "content_sending_register": {
+    "message": "Отправка регистрации периодического получения в приложение Windows…",
+    "description": "Sending register request"
+  },
+  "queued_message": {
+    "message": "Добавлено в очередь.",
+    "description": "Queued fallback message"
+  },
+  "content_duplicate": {
+    "message": "Уже зарегистрировано.",
+    "description": "Duplicate fallback message"
+  },
+  "content_background_error": {
+    "message": "Не удалось подключиться к фоновому процессу расширения: $DETAIL$",
+    "description": "Background connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_app_not_connected": {
+    "message": "Не удалось подключиться к приложению Windows. Зарегистрируйте хост Native Messaging на экране «Интеграция с браузером» в приложении и запустите приложение. ($DETAIL$)",
+    "description": "Native host connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_native_send_failed": {
+    "message": "Не удалось отправить запрос Native Messaging: $DETAIL$",
+    "description": "Native send failure; $DETAIL$ is the error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_unknown_operation": {
+    "message": "Неизвестная операция.",
+    "description": "Unknown operation error"
+  }
+}

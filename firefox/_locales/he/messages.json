@@ -1,0 +1,196 @@
+{
+  "extName": {
+    "message": "YouTube Video Downloader",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "שליחת סרטוני וערוצי YouTube לאפליקציית Windows \"YouTube Video Downloader\" בלחיצה אחת.",
+    "description": "Extension description"
+  },
+  "popup_status_checking": {
+    "message": "בודק מצב חיבור…",
+    "description": "Popup initial status text"
+  },
+  "popup_page_checking": {
+    "message": "בודק את הלשונית הנוכחית…",
+    "description": "Popup initial page info text"
+  },
+  "popup_help_summary": {
+    "message": "אופן השימוש / אם לא מתחבר",
+    "description": "Popup help section title"
+  },
+  "popup_help_step1": {
+    "message": "יש להפעיל את אפליקציית Windows \"YouTube Video Downloader\"",
+    "description": "Help step 1"
+  },
+  "popup_help_step2": {
+    "message": "במסך \"קישור דפדפן\" של האפליקציה, יש ללחוץ על \"רישום מארח Native Messaging\"",
+    "description": "Help step 2"
+  },
+  "popup_help_step3": {
+    "message": "יש ללחוץ על כפתור הורדה בסרטון, ערוץ או פיד של YouTube",
+    "description": "Help step 3"
+  },
+  "popup_note": {
+    "message": "יש להוריד רק תוכן שיש לך זכויות או רשות לגביו, במסגרת המותר בחוק. לא נאספים עוגיות או פרטי כניסה.",
+    "description": "Legal/privacy note"
+  },
+  "social_github": {
+    "message": "מאגר GitHub",
+    "description": "Social link tooltip: GitHub"
+  },
+  "social_huggingface": {
+    "message": "דף Hugging Face",
+    "description": "Social link tooltip: Hugging Face"
+  },
+  "social_kofi": {
+    "message": "תמיכה ב-Ko-fi",
+    "description": "Social link tooltip: Ko-fi"
+  },
+  "no_response": {
+    "message": "לא התקבלה תגובה.",
+    "description": "No response from background/app"
+  },
+  "response_timeout": {
+    "message": "התגובה חרגה מהזמן. יש לבדוק שהאפליקציה פועלת.",
+    "description": "Response timeout"
+  },
+  "sending_to_app": {
+    "message": "שולח לאפליקציית Windows…",
+    "description": "Sending request"
+  },
+  "generic_error": {
+    "message": "אירעה שגיאה.",
+    "description": "Generic error fallback"
+  },
+  "popup_status_connected": {
+    "message": "מחובר לאפליקציית Windows$QUEUE$",
+    "description": "Popup status connected; $QUEUE$ is an optional queue suffix",
+    "placeholders": {
+      "queue": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "popup_queue_active": {
+    "message": " ($COUNT$ פעיל/בתור)",
+    "description": "Queue count suffix",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "popup_status_not_running": {
+    "message": "האפליקציה אינה פועלת (היא מופעלת אוטומטית בהורדה)",
+    "description": "Popup status: app not running"
+  },
+  "popup_status_cannot_connect": {
+    "message": "לא ניתן להתחבר לאפליקציה (ייתכן שהמארח אינו רשום)",
+    "description": "Popup status: cannot connect"
+  },
+  "popup_page_video": {
+    "message": "לשונית זו היא דף סרטון.",
+    "description": "Popup page info: video"
+  },
+  "popup_page_channel": {
+    "message": "לשונית זו היא דף ערוץ.",
+    "description": "Popup page info: channel"
+  },
+  "popup_page_youtube": {
+    "message": "יש להשתמש בכפתורי ההורדה בדפי סרטון/ערוץ של YouTube או בפיד.",
+    "description": "Popup page info: YouTube"
+  },
+  "popup_page_other": {
+    "message": "יש לפתוח דף YouTube כדי להפעיל מכאן.",
+    "description": "Popup page info: other"
+  },
+  "popup_download_video": {
+    "message": "הורדת סרטון זה",
+    "description": "Popup action: download video"
+  },
+  "download_channel": {
+    "message": "הורדת ערוץ",
+    "description": "Download channel button"
+  },
+  "popup_register_channel": {
+    "message": "רישום והורדה (הבאה מתוזמנת)",
+    "description": "Popup action: register channel"
+  },
+  "content_download": {
+    "message": "הורדה",
+    "description": "In-page download button label"
+  },
+  "content_download_video_tooltip": {
+    "message": "הורדת סרטון זה עם YouTube Video Downloader",
+    "description": "Watch page button tooltip"
+  },
+  "content_download_channel_tooltip": {
+    "message": "הורדת סרטוני ערוץ זה בכמות",
+    "description": "Channel download tooltip"
+  },
+  "content_register": {
+    "message": "רישום והורדה",
+    "description": "Channel register button label"
+  },
+  "content_register_tooltip": {
+    "message": "רישום להבאה מתוזמנת והתחלת ההורדה הראשונה",
+    "description": "Channel register tooltip"
+  },
+  "content_feed_tooltip": {
+    "message": "הורדה עם YouTube Video Downloader",
+    "description": "Feed button tooltip"
+  },
+  "content_sending_channel": {
+    "message": "שולח את הבאת הערוץ לאפליקציית Windows…",
+    "description": "Sending channel request"
+  },
+  "content_sending_register": {
+    "message": "שולח את רישום ההבאה המתוזמנת לאפליקציית Windows…",
+    "description": "Sending register request"
+  },
+  "queued_message": {
+    "message": "נוסף לתור.",
+    "description": "Queued fallback message"
+  },
+  "content_duplicate": {
+    "message": "כבר רשום.",
+    "description": "Duplicate fallback message"
+  },
+  "content_background_error": {
+    "message": "לא ניתן להתחבר לרקע התוסף: $DETAIL$",
+    "description": "Background connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_app_not_connected": {
+    "message": "לא ניתן להתחבר לאפליקציית Windows. יש לרשום את מארח Native Messaging במסך \"קישור דפדפן\" של האפליקציה ולהפעיל את האפליקציה. ($DETAIL$)",
+    "description": "Native host connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_native_send_failed": {
+    "message": "שליחת בקשת Native Messaging נכשלה: $DETAIL$",
+    "description": "Native send failure; $DETAIL$ is the error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_unknown_operation": {
+    "message": "פעולה לא ידועה.",
+    "description": "Unknown operation error"
+  }
+}

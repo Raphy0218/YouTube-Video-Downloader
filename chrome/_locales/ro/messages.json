@@ -1,0 +1,196 @@
+{
+  "extName": {
+    "message": "YouTube Video Downloader",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Trimite videoclipuri și canale YouTube către aplicația Windows „YouTube Video Downloader” cu un clic.",
+    "description": "Extension description"
+  },
+  "popup_status_checking": {
+    "message": "Se verifică starea conexiunii…",
+    "description": "Popup initial status text"
+  },
+  "popup_page_checking": {
+    "message": "Se verifică fila curentă…",
+    "description": "Popup initial page info text"
+  },
+  "popup_help_summary": {
+    "message": "Cum se folosește / Dacă nu se conectează",
+    "description": "Popup help section title"
+  },
+  "popup_help_step1": {
+    "message": "Pornește aplicația Windows „YouTube Video Downloader”",
+    "description": "Help step 1"
+  },
+  "popup_help_step2": {
+    "message": "În ecranul „Integrare cu browserul” din aplicație, fă clic pe „Înregistrează gazda Native Messaging”",
+    "description": "Help step 2"
+  },
+  "popup_help_step3": {
+    "message": "Fă clic pe un buton de descărcare la un videoclip, canal sau în fluxul YouTube",
+    "description": "Help step 3"
+  },
+  "popup_note": {
+    "message": "Descarcă numai conținut pentru care ai drepturi sau permisiune, în limitele permise legal. Nu se colectează cookie-uri sau date de autentificare.",
+    "description": "Legal/privacy note"
+  },
+  "social_github": {
+    "message": "Depozit GitHub",
+    "description": "Social link tooltip: GitHub"
+  },
+  "social_huggingface": {
+    "message": "Pagină Hugging Face",
+    "description": "Social link tooltip: Hugging Face"
+  },
+  "social_kofi": {
+    "message": "Susține pe Ko-fi",
+    "description": "Social link tooltip: Ko-fi"
+  },
+  "no_response": {
+    "message": "Nu s-a primit niciun răspuns.",
+    "description": "No response from background/app"
+  },
+  "response_timeout": {
+    "message": "Răspunsul a expirat. Verifică dacă aplicația rulează.",
+    "description": "Response timeout"
+  },
+  "sending_to_app": {
+    "message": "Se trimite către aplicația Windows…",
+    "description": "Sending request"
+  },
+  "generic_error": {
+    "message": "A apărut o eroare.",
+    "description": "Generic error fallback"
+  },
+  "popup_status_connected": {
+    "message": "Conectat la aplicația Windows$QUEUE$",
+    "description": "Popup status connected; $QUEUE$ is an optional queue suffix",
+    "placeholders": {
+      "queue": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "popup_queue_active": {
+    "message": " ($COUNT$ active/în coadă)",
+    "description": "Queue count suffix",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "popup_status_not_running": {
+    "message": "Aplicația nu rulează (pornește automat la descărcare)",
+    "description": "Popup status: app not running"
+  },
+  "popup_status_cannot_connect": {
+    "message": "Nu se poate conecta la aplicație (gazda poate să nu fie înregistrată)",
+    "description": "Popup status: cannot connect"
+  },
+  "popup_page_video": {
+    "message": "Această filă este o pagină video.",
+    "description": "Popup page info: video"
+  },
+  "popup_page_channel": {
+    "message": "Această filă este o pagină de canal.",
+    "description": "Popup page info: channel"
+  },
+  "popup_page_youtube": {
+    "message": "Folosește butoanele de descărcare de pe paginile video/canal YouTube sau din flux.",
+    "description": "Popup page info: YouTube"
+  },
+  "popup_page_other": {
+    "message": "Deschide o pagină YouTube pentru a opera de aici.",
+    "description": "Popup page info: other"
+  },
+  "popup_download_video": {
+    "message": "Descarcă acest videoclip",
+    "description": "Popup action: download video"
+  },
+  "download_channel": {
+    "message": "Descarcă canalul",
+    "description": "Download channel button"
+  },
+  "popup_register_channel": {
+    "message": "Înregistrează și descarcă (preluare periodică)",
+    "description": "Popup action: register channel"
+  },
+  "content_download": {
+    "message": "Descarcă",
+    "description": "In-page download button label"
+  },
+  "content_download_video_tooltip": {
+    "message": "Descarcă acest videoclip cu YouTube Video Downloader",
+    "description": "Watch page button tooltip"
+  },
+  "content_download_channel_tooltip": {
+    "message": "Descarcă în masă videoclipurile acestui canal",
+    "description": "Channel download tooltip"
+  },
+  "content_register": {
+    "message": "Înregistrează și descarcă",
+    "description": "Channel register button label"
+  },
+  "content_register_tooltip": {
+    "message": "Înregistrează pentru preluare periodică și începe prima descărcare",
+    "description": "Channel register tooltip"
+  },
+  "content_feed_tooltip": {
+    "message": "Descarcă cu YouTube Video Downloader",
+    "description": "Feed button tooltip"
+  },
+  "content_sending_channel": {
+    "message": "Se trimite cererea canalului către aplicația Windows…",
+    "description": "Sending channel request"
+  },
+  "content_sending_register": {
+    "message": "Se trimite înregistrarea preluării periodice către aplicația Windows…",
+    "description": "Sending register request"
+  },
+  "queued_message": {
+    "message": "Adăugat în coadă.",
+    "description": "Queued fallback message"
+  },
+  "content_duplicate": {
+    "message": "Deja înregistrat.",
+    "description": "Duplicate fallback message"
+  },
+  "content_background_error": {
+    "message": "Nu s-a putut conecta la fundalul extensiei: $DETAIL$",
+    "description": "Background connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_app_not_connected": {
+    "message": "Nu s-a putut conecta la aplicația Windows. Înregistrează gazda Native Messaging în ecranul „Integrare cu browserul” din aplicație și pornește aplicația. ($DETAIL$)",
+    "description": "Native host connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_native_send_failed": {
+    "message": "Trimiterea cererii Native Messaging a eșuat: $DETAIL$",
+    "description": "Native send failure; $DETAIL$ is the error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_unknown_operation": {
+    "message": "Operație necunoscută.",
+    "description": "Unknown operation error"
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "extName": {
+    "message": "YouTube Video Downloader",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Stuur YouTube-video's en -kanalen met één klik naar de Windows-app \"YouTube Video Downloader\".",
+    "description": "Extension description"
+  },
+  "popup_status_checking": {
+    "message": "Verbindingsstatus controleren…",
+    "description": "Popup initial status text"
+  },
+  "popup_page_checking": {
+    "message": "Huidig tabblad controleren…",
+    "description": "Popup initial page info text"
+  },
+  "popup_help_summary": {
+    "message": "Gebruiksaanwijzing / Als verbinden niet lukt",
+    "description": "Popup help section title"
+  },
+  "popup_help_step1": {
+    "message": "Start de Windows-app \"YouTube Video Downloader\"",
+    "description": "Help step 1"
+  },
+  "popup_help_step2": {
+    "message": "Klik in de app op het scherm \"Browserintegratie\" op \"Native Messaging-host registreren\"",
+    "description": "Help step 2"
+  },
+  "popup_help_step3": {
+    "message": "Klik op een downloadknop bij een YouTube-video, -kanaal of in de feed",
+    "description": "Help step 3"
+  },
+  "popup_note": {
+    "message": "Download alleen inhoud waarvan u de rechten bezit of waarvoor u toestemming hebt, voor zover wettelijk toegestaan. Er worden geen cookies of inloggegevens verzameld.",
+    "description": "Legal/privacy note"
+  },
+  "social_github": {
+    "message": "GitHub-repository",
+    "description": "Social link tooltip: GitHub"
+  },
+  "social_huggingface": {
+    "message": "Hugging Face-pagina",
+    "description": "Social link tooltip: Hugging Face"
+  },
+  "social_kofi": {
+    "message": "Ondersteunen via Ko-fi",
+    "description": "Social link tooltip: Ko-fi"
+  },
+  "no_response": {
+    "message": "Er is geen antwoord ontvangen.",
+    "description": "No response from background/app"
+  },
+  "response_timeout": {
+    "message": "Het antwoord is verlopen (time-out). Controleer of de app actief is.",
+    "description": "Response timeout"
+  },
+  "sending_to_app": {
+    "message": "Verzenden naar de Windows-app…",
+    "description": "Sending request"
+  },
+  "generic_error": {
+    "message": "Er is een fout opgetreden.",
+    "description": "Generic error fallback"
+  },
+  "popup_status_connected": {
+    "message": "Verbonden met de Windows-app$QUEUE$",
+    "description": "Popup status connected; $QUEUE$ is an optional queue suffix",
+    "placeholders": {
+      "queue": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "popup_queue_active": {
+    "message": " ($COUNT$ actief/in wachtrij)",
+    "description": "Queue count suffix",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "popup_status_not_running": {
+    "message": "De app is niet actief (start automatisch bij downloaden)",
+    "description": "Popup status: app not running"
+  },
+  "popup_status_cannot_connect": {
+    "message": "Kan geen verbinding maken met de app (de host is mogelijk niet geregistreerd)",
+    "description": "Popup status: cannot connect"
+  },
+  "popup_page_video": {
+    "message": "Dit tabblad is een videopagina.",
+    "description": "Popup page info: video"
+  },
+  "popup_page_channel": {
+    "message": "Dit tabblad is een kanaalpagina.",
+    "description": "Popup page info: channel"
+  },
+  "popup_page_youtube": {
+    "message": "Gebruik de downloadknoppen op YouTube-video-/kanaalpagina's of in de feed.",
+    "description": "Popup page info: YouTube"
+  },
+  "popup_page_other": {
+    "message": "Open een YouTube-pagina om vanaf hier te werken.",
+    "description": "Popup page info: other"
+  },
+  "popup_download_video": {
+    "message": "Deze video downloaden",
+    "description": "Popup action: download video"
+  },
+  "download_channel": {
+    "message": "Kanaal downloaden",
+    "description": "Download channel button"
+  },
+  "popup_register_channel": {
+    "message": "Registreren & downloaden (periodiek ophalen)",
+    "description": "Popup action: register channel"
+  },
+  "content_download": {
+    "message": "Downloaden",
+    "description": "In-page download button label"
+  },
+  "content_download_video_tooltip": {
+    "message": "Deze video downloaden met YouTube Video Downloader",
+    "description": "Watch page button tooltip"
+  },
+  "content_download_channel_tooltip": {
+    "message": "Video's van dit kanaal in bulk downloaden",
+    "description": "Channel download tooltip"
+  },
+  "content_register": {
+    "message": "Registreren & downloaden",
+    "description": "Channel register button label"
+  },
+  "content_register_tooltip": {
+    "message": "Registreren voor periodiek ophalen en eerste download starten",
+    "description": "Channel register tooltip"
+  },
+  "content_feed_tooltip": {
+    "message": "Downloaden met YouTube Video Downloader",
+    "description": "Feed button tooltip"
+  },
+  "content_sending_channel": {
+    "message": "Kanaalophaling verzenden naar de Windows-app…",
+    "description": "Sending channel request"
+  },
+  "content_sending_register": {
+    "message": "Registratie voor periodiek ophalen verzenden naar de Windows-app…",
+    "description": "Sending register request"
+  },
+  "queued_message": {
+    "message": "Aan wachtrij toegevoegd.",
+    "description": "Queued fallback message"
+  },
+  "content_duplicate": {
+    "message": "Al geregistreerd.",
+    "description": "Duplicate fallback message"
+  },
+  "content_background_error": {
+    "message": "Kan geen verbinding maken met de achtergrond van de extensie: $DETAIL$",
+    "description": "Background connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_app_not_connected": {
+    "message": "Kan geen verbinding maken met de Windows-app. Registreer de Native Messaging-host in de app op het scherm \"Browserintegratie\" en start de app. ($DETAIL$)",
+    "description": "Native host connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_native_send_failed": {
+    "message": "Verzenden van Native Messaging-aanvraag mislukt: $DETAIL$",
+    "description": "Native send failure; $DETAIL$ is the error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_unknown_operation": {
+    "message": "Onbekende bewerking.",
+    "description": "Unknown operation error"
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "extName": {
+    "message": "YouTube Video Downloader",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "一键将 YouTube 视频和频道发送到 Windows 应用“YouTube Video Downloader”。",
+    "description": "Extension description"
+  },
+  "popup_status_checking": {
+    "message": "正在检查连接状态…",
+    "description": "Popup initial status text"
+  },
+  "popup_page_checking": {
+    "message": "正在检查当前标签页…",
+    "description": "Popup initial page info text"
+  },
+  "popup_help_summary": {
+    "message": "使用方法 / 无法连接时",
+    "description": "Popup help section title"
+  },
+  "popup_help_step1": {
+    "message": "启动 Windows 应用“YouTube Video Downloader”",
+    "description": "Help step 1"
+  },
+  "popup_help_step2": {
+    "message": "在应用的“浏览器联动”界面中，点击“注册 Native Messaging Host”",
+    "description": "Help step 2"
+  },
+  "popup_help_step3": {
+    "message": "点击 YouTube 视频、频道或动态中的下载按钮",
+    "description": "Help step 3"
+  },
+  "popup_note": {
+    "message": "仅在法律允许范围内下载您拥有权利或已获许可的内容。不收集 Cookie 或凭据。",
+    "description": "Legal/privacy note"
+  },
+  "social_github": {
+    "message": "GitHub 仓库",
+    "description": "Social link tooltip: GitHub"
+  },
+  "social_huggingface": {
+    "message": "Hugging Face 页面",
+    "description": "Social link tooltip: Hugging Face"
+  },
+  "social_kofi": {
+    "message": "在 Ko-fi 上支持",
+    "description": "Social link tooltip: Ko-fi"
+  },
+  "no_response": {
+    "message": "未收到响应。",
+    "description": "No response from background/app"
+  },
+  "response_timeout": {
+    "message": "响应超时。请检查应用是否正在运行。",
+    "description": "Response timeout"
+  },
+  "sending_to_app": {
+    "message": "正在发送到 Windows 应用…",
+    "description": "Sending request"
+  },
+  "generic_error": {
+    "message": "发生错误。",
+    "description": "Generic error fallback"
+  },
+  "popup_status_connected": {
+    "message": "已连接到 Windows 应用$QUEUE$",
+    "description": "Popup status connected; $QUEUE$ is an optional queue suffix",
+    "placeholders": {
+      "queue": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "popup_queue_active": {
+    "message": "（$COUNT$ 项运行中/排队中）",
+    "description": "Queue count suffix",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "popup_status_not_running": {
+    "message": "应用未运行（下载时会自动启动）",
+    "description": "Popup status: app not running"
+  },
+  "popup_status_cannot_connect": {
+    "message": "无法连接到应用（主机可能未注册）",
+    "description": "Popup status: cannot connect"
+  },
+  "popup_page_video": {
+    "message": "此标签页是视频页面。",
+    "description": "Popup page info: video"
+  },
+  "popup_page_channel": {
+    "message": "此标签页是频道页面。",
+    "description": "Popup page info: channel"
+  },
+  "popup_page_youtube": {
+    "message": "请使用 YouTube 视频/频道页面或动态中的下载按钮。",
+    "description": "Popup page info: YouTube"
+  },
+  "popup_page_other": {
+    "message": "打开 YouTube 页面即可在此操作。",
+    "description": "Popup page info: other"
+  },
+  "popup_download_video": {
+    "message": "下载此视频",
+    "description": "Popup action: download video"
+  },
+  "download_channel": {
+    "message": "下载频道",
+    "description": "Download channel button"
+  },
+  "popup_register_channel": {
+    "message": "注册并下载（定时获取）",
+    "description": "Popup action: register channel"
+  },
+  "content_download": {
+    "message": "下载",
+    "description": "In-page download button label"
+  },
+  "content_download_video_tooltip": {
+    "message": "使用 YouTube Video Downloader 下载此视频",
+    "description": "Watch page button tooltip"
+  },
+  "content_download_channel_tooltip": {
+    "message": "批量下载此频道的视频",
+    "description": "Channel download tooltip"
+  },
+  "content_register": {
+    "message": "注册并下载",
+    "description": "Channel register button label"
+  },
+  "content_register_tooltip": {
+    "message": "注册为定时获取并开始首次下载",
+    "description": "Channel register tooltip"
+  },
+  "content_feed_tooltip": {
+    "message": "使用 YouTube Video Downloader 下载",
+    "description": "Feed button tooltip"
+  },
+  "content_sending_channel": {
+    "message": "正在将频道获取请求发送到 Windows 应用…",
+    "description": "Sending channel request"
+  },
+  "content_sending_register": {
+    "message": "正在将定时获取注册请求发送到 Windows 应用…",
+    "description": "Sending register request"
+  },
+  "queued_message": {
+    "message": "已加入队列。",
+    "description": "Queued fallback message"
+  },
+  "content_duplicate": {
+    "message": "已注册。",
+    "description": "Duplicate fallback message"
+  },
+  "content_background_error": {
+    "message": "无法连接到扩展后台：$DETAIL$",
+    "description": "Background connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_app_not_connected": {
+    "message": "无法连接到 Windows 应用。请在应用的“浏览器联动”界面中注册 Native Messaging Host并启动应用。（$DETAIL$）",
+    "description": "Native host connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_native_send_failed": {
+    "message": "发送 Native Messaging 请求失败：$DETAIL$",
+    "description": "Native send failure; $DETAIL$ is the error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_unknown_operation": {
+    "message": "未知操作。",
+    "description": "Unknown operation error"
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "extName": {
+    "message": "YouTube Video Downloader",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "YouTube ವೀಡಿಯೊ ಮತ್ತು ಚಾನೆಲ್‌ಗಳನ್ನು ಒಂದು ಕ್ಲಿಕ್‌ನಲ್ಲಿ Windows ಅಪ್ಲಿಕೇಶನ್ \"YouTube Video Downloader\"ಗೆ ಕಳುಹಿಸಿ.",
+    "description": "Extension description"
+  },
+  "popup_status_checking": {
+    "message": "ಸಂಪರ್ಕ ಸ್ಥಿತಿ ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…",
+    "description": "Popup initial status text"
+  },
+  "popup_page_checking": {
+    "message": "ಪ್ರಸ್ತುತ ಟ್ಯಾಬ್ ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…",
+    "description": "Popup initial page info text"
+  },
+  "popup_help_summary": {
+    "message": "ಬಳಸುವುದು ಹೇಗೆ / ಸಂಪರ್ಕವಾಗದಿದ್ದರೆ",
+    "description": "Popup help section title"
+  },
+  "popup_help_step1": {
+    "message": "Windows ಅಪ್ಲಿಕೇಶನ್ \"YouTube Video Downloader\" ಪ್ರಾರಂಭಿಸಿ",
+    "description": "Help step 1"
+  },
+  "popup_help_step2": {
+    "message": "ಅಪ್ಲಿಕೇಶನ್‌ನ \"ಬ್ರೌಸರ್ ಏಕೀಕರಣ\" ಪರದೆಯಲ್ಲಿ \"Native Messaging Host ನೋಂದಾಯಿಸಿ\" ಕ್ಲಿಕ್ ಮಾಡಿ",
+    "description": "Help step 2"
+  },
+  "popup_help_step3": {
+    "message": "YouTube ವೀಡಿಯೊ, ಚಾನೆಲ್ ಅಥವಾ ಫೀಡ್‌ನಲ್ಲಿ ಡೌನ್‌ಲೋಡ್ ಗುಂಡಿ ಕ್ಲಿಕ್ ಮಾಡಿ",
+    "description": "Help step 3"
+  },
+  "popup_note": {
+    "message": "ನಿಮಗೆ ಹಕ್ಕು ಅಥವಾ ಅನುಮತಿ ಇರುವ ವಿಷಯವನ್ನು ಮಾತ್ರ, ಕಾನೂನುಬದ್ಧ ಮಿತಿಯೊಳಗೆ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ. ಕುಕೀ ಅಥವಾ ರುಜುವಾತುಗಳನ್ನು ಸಂಗ್ರಹಿಸಲಾಗುವುದಿಲ್ಲ.",
+    "description": "Legal/privacy note"
+  },
+  "social_github": {
+    "message": "GitHub ರಿಪೊಸಿಟರಿ",
+    "description": "Social link tooltip: GitHub"
+  },
+  "social_huggingface": {
+    "message": "Hugging Face ಪುಟ",
+    "description": "Social link tooltip: Hugging Face"
+  },
+  "social_kofi": {
+    "message": "Ko-fiನಲ್ಲಿ ಬೆಂಬಲಿಸಿ",
+    "description": "Social link tooltip: Ko-fi"
+  },
+  "no_response": {
+    "message": "ಯಾವ ಉತ್ತರವೂ ಸಿಗಲಿಲ್ಲ.",
+    "description": "No response from background/app"
+  },
+  "response_timeout": {
+    "message": "ಉತ್ತರ ಸಮಯ ಮುಗಿದಿದೆ. ಅಪ್ಲಿಕೇಶನ್ ಚಾಲನೆಯಲ್ಲಿದೆಯೇ ಪರಿಶೀಲಿಸಿ.",
+    "description": "Response timeout"
+  },
+  "sending_to_app": {
+    "message": "Windows ಅಪ್ಲಿಕೇಶನ್‌ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ…",
+    "description": "Sending request"
+  },
+  "generic_error": {
+    "message": "ದೋಷ ಸಂಭವಿಸಿದೆ.",
+    "description": "Generic error fallback"
+  },
+  "popup_status_connected": {
+    "message": "Windows ಅಪ್ಲಿಕೇಶನ್‌ಗೆ ಸಂಪರ್ಕಗೊಂಡಿದೆ$QUEUE$",
+    "description": "Popup status connected; $QUEUE$ is an optional queue suffix",
+    "placeholders": {
+      "queue": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "popup_queue_active": {
+    "message": " ($COUNT$ ಚಾಲನೆಯಲ್ಲಿದೆ/ಸರತಿಯಲ್ಲಿ)",
+    "description": "Queue count suffix",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "popup_status_not_running": {
+    "message": "ಅಪ್ಲಿಕೇಶನ್ ಚಾಲನೆಯಲ್ಲಿಲ್ಲ (ಡೌನ್‌ಲೋಡ್‌ನಲ್ಲಿ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ)",
+    "description": "Popup status: app not running"
+  },
+  "popup_status_cannot_connect": {
+    "message": "ಅಪ್ಲಿಕೇಶನ್‌ಗೆ ಸಂಪರ್ಕಿಸಲಾಗುವುದಿಲ್ಲ (Host ನೋಂದಾಯಿಸದಿರಬಹುದು)",
+    "description": "Popup status: cannot connect"
+  },
+  "popup_page_video": {
+    "message": "ಈ ಟ್ಯಾಬ್ ವೀಡಿಯೊ ಪುಟವಾಗಿದೆ.",
+    "description": "Popup page info: video"
+  },
+  "popup_page_channel": {
+    "message": "ಈ ಟ್ಯಾಬ್ ಚಾನೆಲ್ ಪುಟವಾಗಿದೆ.",
+    "description": "Popup page info: channel"
+  },
+  "popup_page_youtube": {
+    "message": "YouTube ವೀಡಿಯೊ/ಚಾನೆಲ್ ಪುಟಗಳಲ್ಲಿ ಅಥವಾ ಫೀಡ್‌ನಲ್ಲಿ ಡೌನ್‌ಲೋಡ್ ಗುಂಡಿಗಳನ್ನು ಬಳಸಿ.",
+    "description": "Popup page info: YouTube"
+  },
+  "popup_page_other": {
+    "message": "ಇಲ್ಲಿಂದ ನಿರ್ವಹಿಸಲು YouTube ಪುಟ ತೆರೆಯಿರಿ.",
+    "description": "Popup page info: other"
+  },
+  "popup_download_video": {
+    "message": "ಈ ವೀಡಿಯೊ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
+    "description": "Popup action: download video"
+  },
+  "download_channel": {
+    "message": "ಚಾನೆಲ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
+    "description": "Download channel button"
+  },
+  "popup_register_channel": {
+    "message": "ನೋಂದಾಯಿಸಿ ಮತ್ತು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ (ನಿಯತಕಾಲಿಕ ಪಡೆಯುವಿಕೆ)",
+    "description": "Popup action: register channel"
+  },
+  "content_download": {
+    "message": "ಡೌನ್‌ಲೋಡ್",
+    "description": "In-page download button label"
+  },
+  "content_download_video_tooltip": {
+    "message": "ಈ ವೀಡಿಯೊವನ್ನು YouTube Video Downloader ಮೂಲಕ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
+    "description": "Watch page button tooltip"
+  },
+  "content_download_channel_tooltip": {
+    "message": "ಈ ಚಾನೆಲ್‌ನ ವೀಡಿಯೊಗಳನ್ನು ಸಾಮೂಹಿಕವಾಗಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
+    "description": "Channel download tooltip"
+  },
+  "content_register": {
+    "message": "ನೋಂದಾಯಿಸಿ ಮತ್ತು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
+    "description": "Channel register button label"
+  },
+  "content_register_tooltip": {
+    "message": "ನಿಯತಕಾಲಿಕ ಪಡೆಯುವಿಕೆಗೆ ನೋಂದಾಯಿಸಿ ಮೊದಲ ಡೌನ್‌ಲೋಡ್ ಪ್ರಾರಂಭಿಸಿ",
+    "description": "Channel register tooltip"
+  },
+  "content_feed_tooltip": {
+    "message": "YouTube Video Downloader ಮೂಲಕ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
+    "description": "Feed button tooltip"
+  },
+  "content_sending_channel": {
+    "message": "ಚಾನೆಲ್ ಪಡೆಯುವಿಕೆಯನ್ನು Windows ಅಪ್ಲಿಕೇಶನ್‌ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ…",
+    "description": "Sending channel request"
+  },
+  "content_sending_register": {
+    "message": "ನಿಯತಕಾಲಿಕ ಪಡೆಯುವಿಕೆ ನೋಂದಣಿಯನ್ನು Windows ಅಪ್ಲಿಕೇಶನ್‌ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ…",
+    "description": "Sending register request"
+  },
+  "queued_message": {
+    "message": "ಸರತಿಗೆ ಸೇರಿಸಲಾಗಿದೆ.",
+    "description": "Queued fallback message"
+  },
+  "content_duplicate": {
+    "message": "ಈಗಾಗಲೇ ನೋಂದಾಯಿಸಲಾಗಿದೆ.",
+    "description": "Duplicate fallback message"
+  },
+  "content_background_error": {
+    "message": "ವಿಸ್ತರಣೆ ಹಿನ್ನೆಲೆಗೆ ಸಂಪರ್ಕಿಸಲಾಗಲಿಲ್ಲ: $DETAIL$",
+    "description": "Background connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_app_not_connected": {
+    "message": "Windows ಅಪ್ಲಿಕೇಶನ್‌ಗೆ ಸಂಪರ್ಕಿಸಲಾಗಲಿಲ್ಲ. ಅಪ್ಲಿಕೇಶನ್‌ನ \"ಬ್ರೌಸರ್ ಏಕೀಕರಣ\" ಪರದೆಯಲ್ಲಿ Native Messaging Host ನೋಂದಾಯಿಸಿ ಅಪ್ಲಿಕೇಶನ್ ಪ್ರಾರಂಭಿಸಿ. ($DETAIL$)",
+    "description": "Native host connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_native_send_failed": {
+    "message": "Native Messaging ವಿನಂತಿ ಕಳುಹಿಸುವುದು ವಿಫಲ: $DETAIL$",
+    "description": "Native send failure; $DETAIL$ is the error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_unknown_operation": {
+    "message": "ಅಜ್ಞಾತ ಕಾರ್ಯ.",
+    "description": "Unknown operation error"
+  }
+}

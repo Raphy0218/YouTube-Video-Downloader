@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_extName__",
+  "version": "2.1.0",
+  "description": "__MSG_extDescription__",
+  "default_locale": "en",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1an93VmyoMhHNfaKmxoxhpO3D4I2dWVFpqfWk9+BRGDGjSa+w9k9Czr6bj/JyTqBbMy5i5/4HdDWOiC2eGv4YpvIxOb8S3AiXtJkeEA0px4qxFkRXFc4bV8A4fbbWcgBFjryjO+lQNwPCd3BBNUjKga6X4M9CdV4tfks8Vwmk+07/0ruiAUD765Z95D0W/hVLNeQW/eu6O0sESN5av7Jfp3cK3w10ai0eR2kArYmlsHfIkq8BIcWVpfn8zX1Enxdbwl7S8o9S3JlW8ETF0KXGqcqQCOUwCTF/DXG0Dd5lMFOQOThWzAmr2+Orm6s+Ee6vQbTPaPj/n2W8JQHtmPiJQIDAQAB",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "__MSG_extName__",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "nativeMessaging",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://*.youtube.com/*",
+    "https://youtu.be/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.youtube.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

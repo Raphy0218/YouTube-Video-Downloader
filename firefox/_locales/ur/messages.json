@@ -1,0 +1,196 @@
+{
+  "extName": {
+    "message": "YouTube Video Downloader",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "YouTube ویڈیوز اور چینلز ایک کلک سے Windows ایپ \"YouTube Video Downloader\" کو بھیجیں۔",
+    "description": "Extension description"
+  },
+  "popup_status_checking": {
+    "message": "رابطے کی حالت جانچی جا رہی ہے…",
+    "description": "Popup initial status text"
+  },
+  "popup_page_checking": {
+    "message": "موجودہ ٹیب جانچا جا رہا ہے…",
+    "description": "Popup initial page info text"
+  },
+  "popup_help_summary": {
+    "message": "استعمال کا طریقہ / اگر رابطہ نہ ہو",
+    "description": "Popup help section title"
+  },
+  "popup_help_step1": {
+    "message": "Windows ایپ \"YouTube Video Downloader\" شروع کریں",
+    "description": "Help step 1"
+  },
+  "popup_help_step2": {
+    "message": "ایپ کی \"براؤزر انضمام\" اسکرین میں \"Native Messaging Host درج کریں\" پر کلک کریں",
+    "description": "Help step 2"
+  },
+  "popup_help_step3": {
+    "message": "YouTube ویڈیو، چینل یا فیڈ پر ڈاؤن لوڈ بٹن پر کلک کریں",
+    "description": "Help step 3"
+  },
+  "popup_note": {
+    "message": "صرف وہ مواد ڈاؤن لوڈ کریں جس کے حقوق یا اجازت آپ کے پاس ہو، قانونی حد کے اندر۔ کوکیز یا اسناد جمع نہیں کی جاتیں۔",
+    "description": "Legal/privacy note"
+  },
+  "social_github": {
+    "message": "GitHub ریپوزٹری",
+    "description": "Social link tooltip: GitHub"
+  },
+  "social_huggingface": {
+    "message": "Hugging Face صفحہ",
+    "description": "Social link tooltip: Hugging Face"
+  },
+  "social_kofi": {
+    "message": "Ko-fi پر حمایت کریں",
+    "description": "Social link tooltip: Ko-fi"
+  },
+  "no_response": {
+    "message": "کوئی جواب نہیں ملا۔",
+    "description": "No response from background/app"
+  },
+  "response_timeout": {
+    "message": "جواب کا وقت ختم ہو گیا۔ جانچیں کہ ایپ چل رہی ہے۔",
+    "description": "Response timeout"
+  },
+  "sending_to_app": {
+    "message": "Windows ایپ کو بھیجا جا رہا ہے…",
+    "description": "Sending request"
+  },
+  "generic_error": {
+    "message": "خرابی پیش آئی۔",
+    "description": "Generic error fallback"
+  },
+  "popup_status_connected": {
+    "message": "Windows ایپ سے منسلک$QUEUE$",
+    "description": "Popup status connected; $QUEUE$ is an optional queue suffix",
+    "placeholders": {
+      "queue": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "popup_queue_active": {
+    "message": " ($COUNT$ جاری/قطار میں)",
+    "description": "Queue count suffix",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "popup_status_not_running": {
+    "message": "ایپ نہیں چل رہی (ڈاؤن لوڈ پر خودکار شروع ہو جاتی ہے)",
+    "description": "Popup status: app not running"
+  },
+  "popup_status_cannot_connect": {
+    "message": "ایپ سے رابطہ نہیں ہو سکتا (Host درج نہ ہو شاید)",
+    "description": "Popup status: cannot connect"
+  },
+  "popup_page_video": {
+    "message": "یہ ٹیب ویڈیو صفحہ ہے۔",
+    "description": "Popup page info: video"
+  },
+  "popup_page_channel": {
+    "message": "یہ ٹیب چینل صفحہ ہے۔",
+    "description": "Popup page info: channel"
+  },
+  "popup_page_youtube": {
+    "message": "YouTube ویڈیو/چینل صفحات یا فیڈ میں ڈاؤن لوڈ بٹن استعمال کریں۔",
+    "description": "Popup page info: YouTube"
+  },
+  "popup_page_other": {
+    "message": "یہاں سے چلانے کے لیے YouTube صفحہ کھولیں۔",
+    "description": "Popup page info: other"
+  },
+  "popup_download_video": {
+    "message": "یہ ویڈیو ڈاؤن لوڈ کریں",
+    "description": "Popup action: download video"
+  },
+  "download_channel": {
+    "message": "چینل ڈاؤن لوڈ کریں",
+    "description": "Download channel button"
+  },
+  "popup_register_channel": {
+    "message": "درج کریں اور ڈاؤن لوڈ کریں (وقفے سے حاصل کرنا)",
+    "description": "Popup action: register channel"
+  },
+  "content_download": {
+    "message": "ڈاؤن لوڈ",
+    "description": "In-page download button label"
+  },
+  "content_download_video_tooltip": {
+    "message": "یہ ویڈیو YouTube Video Downloader سے ڈاؤن لوڈ کریں",
+    "description": "Watch page button tooltip"
+  },
+  "content_download_channel_tooltip": {
+    "message": "اس چینل کی ویڈیوز یکمشت ڈاؤن لوڈ کریں",
+    "description": "Channel download tooltip"
+  },
+  "content_register": {
+    "message": "درج کریں اور ڈاؤن لوڈ کریں",
+    "description": "Channel register button label"
+  },
+  "content_register_tooltip": {
+    "message": "وقفے سے حاصل کرنے کے لیے درج کریں اور پہلا ڈاؤن لوڈ شروع کریں",
+    "description": "Channel register tooltip"
+  },
+  "content_feed_tooltip": {
+    "message": "YouTube Video Downloader سے ڈاؤن لوڈ کریں",
+    "description": "Feed button tooltip"
+  },
+  "content_sending_channel": {
+    "message": "چینل حاصل کرنا Windows ایپ کو بھیجا جا رہا ہے…",
+    "description": "Sending channel request"
+  },
+  "content_sending_register": {
+    "message": "وقفے سے حاصل کرنے کا اندراج Windows ایپ کو بھیجا جا رہا ہے…",
+    "description": "Sending register request"
+  },
+  "queued_message": {
+    "message": "قطار میں شامل کر دیا گیا۔",
+    "description": "Queued fallback message"
+  },
+  "content_duplicate": {
+    "message": "پہلے سے درج ہے۔",
+    "description": "Duplicate fallback message"
+  },
+  "content_background_error": {
+    "message": "ایکسٹینشن پس منظر سے رابطہ نہیں ہو سکا: $DETAIL$",
+    "description": "Background connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_app_not_connected": {
+    "message": "Windows ایپ سے رابطہ نہیں ہو سکا۔ ایپ کی \"براؤزر انضمام\" اسکرین میں Native Messaging Host درج کریں اور ایپ شروع کریں۔ ($DETAIL$)",
+    "description": "Native host connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_native_send_failed": {
+    "message": "Native Messaging درخواست بھیجنا ناکام: $DETAIL$",
+    "description": "Native send failure; $DETAIL$ is the error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_unknown_operation": {
+    "message": "نامعلوم عمل۔",
+    "description": "Unknown operation error"
+  }
+}

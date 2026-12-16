@@ -1,0 +1,196 @@
+{
+  "extName": {
+    "message": "YouTube Video Downloader",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Odesílejte videa a kanály YouTube do aplikace Windows „YouTube Video Downloader“ jedním kliknutím.",
+    "description": "Extension description"
+  },
+  "popup_status_checking": {
+    "message": "Kontrola stavu připojení…",
+    "description": "Popup initial status text"
+  },
+  "popup_page_checking": {
+    "message": "Kontrola aktuální karty…",
+    "description": "Popup initial page info text"
+  },
+  "popup_help_summary": {
+    "message": "Jak používat / Když se nepřipojí",
+    "description": "Popup help section title"
+  },
+  "popup_help_step1": {
+    "message": "Spusťte aplikaci Windows „YouTube Video Downloader“",
+    "description": "Help step 1"
+  },
+  "popup_help_step2": {
+    "message": "Na obrazovce „Integrace s prohlížečem“ v aplikaci klikněte na „Zaregistrovat hostitele Native Messaging“",
+    "description": "Help step 2"
+  },
+  "popup_help_step3": {
+    "message": "Klikněte na tlačítko stahování u videa, kanálu nebo v kanálu YouTube",
+    "description": "Help step 3"
+  },
+  "popup_note": {
+    "message": "Stahujte pouze obsah, k němuž máte práva nebo svolení, v mezích povolených zákonem. Cookie ani přihlašovací údaje se neshromažďují.",
+    "description": "Legal/privacy note"
+  },
+  "social_github": {
+    "message": "Repozitář GitHub",
+    "description": "Social link tooltip: GitHub"
+  },
+  "social_huggingface": {
+    "message": "Stránka Hugging Face",
+    "description": "Social link tooltip: Hugging Face"
+  },
+  "social_kofi": {
+    "message": "Podpořit na Ko-fi",
+    "description": "Social link tooltip: Ko-fi"
+  },
+  "no_response": {
+    "message": "Nebyla přijata žádná odpověď.",
+    "description": "No response from background/app"
+  },
+  "response_timeout": {
+    "message": "Vypršel čas čekání na odpověď. Zkontrolujte, zda aplikace běží.",
+    "description": "Response timeout"
+  },
+  "sending_to_app": {
+    "message": "Odesílání do aplikace Windows…",
+    "description": "Sending request"
+  },
+  "generic_error": {
+    "message": "Došlo k chybě.",
+    "description": "Generic error fallback"
+  },
+  "popup_status_connected": {
+    "message": "Připojeno k aplikaci Windows$QUEUE$",
+    "description": "Popup status connected; $QUEUE$ is an optional queue suffix",
+    "placeholders": {
+      "queue": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "popup_queue_active": {
+    "message": " (aktivních/ve frontě: $COUNT$)",
+    "description": "Queue count suffix",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "popup_status_not_running": {
+    "message": "Aplikace neběží (při stahování se spustí automaticky)",
+    "description": "Popup status: app not running"
+  },
+  "popup_status_cannot_connect": {
+    "message": "Nelze se připojit k aplikaci (hostitel nemusí být zaregistrován)",
+    "description": "Popup status: cannot connect"
+  },
+  "popup_page_video": {
+    "message": "Tato karta je stránka videa.",
+    "description": "Popup page info: video"
+  },
+  "popup_page_channel": {
+    "message": "Tato karta je stránka kanálu.",
+    "description": "Popup page info: channel"
+  },
+  "popup_page_youtube": {
+    "message": "Použijte tlačítka stahování na stránkách videí/kanálů YouTube nebo v kanálu.",
+    "description": "Popup page info: YouTube"
+  },
+  "popup_page_other": {
+    "message": "Otevřete stránku YouTube a ovládejte odsud.",
+    "description": "Popup page info: other"
+  },
+  "popup_download_video": {
+    "message": "Stáhnout toto video",
+    "description": "Popup action: download video"
+  },
+  "download_channel": {
+    "message": "Stáhnout kanál",
+    "description": "Download channel button"
+  },
+  "popup_register_channel": {
+    "message": "Zaregistrovat a stáhnout (pravidelné načítání)",
+    "description": "Popup action: register channel"
+  },
+  "content_download": {
+    "message": "Stáhnout",
+    "description": "In-page download button label"
+  },
+  "content_download_video_tooltip": {
+    "message": "Stáhnout toto video pomocí YouTube Video Downloader",
+    "description": "Watch page button tooltip"
+  },
+  "content_download_channel_tooltip": {
+    "message": "Hromadně stáhnout videa tohoto kanálu",
+    "description": "Channel download tooltip"
+  },
+  "content_register": {
+    "message": "Zaregistrovat a stáhnout",
+    "description": "Channel register button label"
+  },
+  "content_register_tooltip": {
+    "message": "Zaregistrovat pro pravidelné načítání a spustit první stažení",
+    "description": "Channel register tooltip"
+  },
+  "content_feed_tooltip": {
+    "message": "Stáhnout pomocí YouTube Video Downloader",
+    "description": "Feed button tooltip"
+  },
+  "content_sending_channel": {
+    "message": "Odesílání požadavku kanálu do aplikace Windows…",
+    "description": "Sending channel request"
+  },
+  "content_sending_register": {
+    "message": "Odesílání registrace pravidelného načítání do aplikace Windows…",
+    "description": "Sending register request"
+  },
+  "queued_message": {
+    "message": "Přidáno do fronty.",
+    "description": "Queued fallback message"
+  },
+  "content_duplicate": {
+    "message": "Již zaregistrováno.",
+    "description": "Duplicate fallback message"
+  },
+  "content_background_error": {
+    "message": "Nelze se připojit k pozadí rozšíření: $DETAIL$",
+    "description": "Background connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_app_not_connected": {
+    "message": "Nelze se připojit k aplikaci Windows. Zaregistrujte hostitele Native Messaging na obrazovce „Integrace s prohlížečem“ v aplikaci a spusťte aplikaci. ($DETAIL$)",
+    "description": "Native host connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_native_send_failed": {
+    "message": "Odeslání požadavku Native Messaging selhalo: $DETAIL$",
+    "description": "Native send failure; $DETAIL$ is the error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_unknown_operation": {
+    "message": "Neznámá operace.",
+    "description": "Unknown operation error"
+  }
+}

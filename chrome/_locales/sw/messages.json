@@ -1,0 +1,196 @@
+{
+  "extName": {
+    "message": "YouTube Video Downloader",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Tuma video na chaneli za YouTube kwenye programu ya Windows \"YouTube Video Downloader\" kwa kubofya mara moja.",
+    "description": "Extension description"
+  },
+  "popup_status_checking": {
+    "message": "Inakagua hali ya muunganisho…",
+    "description": "Popup initial status text"
+  },
+  "popup_page_checking": {
+    "message": "Inakagua kichupo cha sasa…",
+    "description": "Popup initial page info text"
+  },
+  "popup_help_summary": {
+    "message": "Jinsi ya kutumia / Ikiwa haiunganishwi",
+    "description": "Popup help section title"
+  },
+  "popup_help_step1": {
+    "message": "Anzisha programu ya Windows \"YouTube Video Downloader\"",
+    "description": "Help step 1"
+  },
+  "popup_help_step2": {
+    "message": "Kwenye skrini ya \"Kiungo cha kivinjari\" ya programu, bofya \"Sajili Host ya Native Messaging\"",
+    "description": "Help step 2"
+  },
+  "popup_help_step3": {
+    "message": "Bofya kitufe cha kupakua kwenye video, chaneli, au mlisho wa YouTube",
+    "description": "Help step 3"
+  },
+  "popup_note": {
+    "message": "Pakua maudhui unayomiliki haki au ruhusa yake tu, ndani ya kinachoruhusiwa kisheria. Hakuna cookies au taarifa za kuingia zinazokusanywa.",
+    "description": "Legal/privacy note"
+  },
+  "social_github": {
+    "message": "Hifadhi ya GitHub",
+    "description": "Social link tooltip: GitHub"
+  },
+  "social_huggingface": {
+    "message": "Ukurasa wa Hugging Face",
+    "description": "Social link tooltip: Hugging Face"
+  },
+  "social_kofi": {
+    "message": "Saidia kwenye Ko-fi",
+    "description": "Social link tooltip: Ko-fi"
+  },
+  "no_response": {
+    "message": "Hakuna jibu lililopokelewa.",
+    "description": "No response from background/app"
+  },
+  "response_timeout": {
+    "message": "Jibu limeisha muda. Kagua kuwa programu inaendeshwa.",
+    "description": "Response timeout"
+  },
+  "sending_to_app": {
+    "message": "Inatuma kwenye programu ya Windows…",
+    "description": "Sending request"
+  },
+  "generic_error": {
+    "message": "Hitilafu imetokea.",
+    "description": "Generic error fallback"
+  },
+  "popup_status_connected": {
+    "message": "Imeunganishwa na programu ya Windows$QUEUE$",
+    "description": "Popup status connected; $QUEUE$ is an optional queue suffix",
+    "placeholders": {
+      "queue": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "popup_queue_active": {
+    "message": " ($COUNT$ zinazoendelea/folenini)",
+    "description": "Queue count suffix",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "popup_status_not_running": {
+    "message": "Programu haiendeshwi (huanza kiotomatiki wakati wa kupakua)",
+    "description": "Popup status: app not running"
+  },
+  "popup_status_cannot_connect": {
+    "message": "Haiwezi kuunganisha na programu (Host inaweza kuwa haijasajiliwa)",
+    "description": "Popup status: cannot connect"
+  },
+  "popup_page_video": {
+    "message": "Kichupo hiki ni ukurasa wa video.",
+    "description": "Popup page info: video"
+  },
+  "popup_page_channel": {
+    "message": "Kichupo hiki ni ukurasa wa chaneli.",
+    "description": "Popup page info: channel"
+  },
+  "popup_page_youtube": {
+    "message": "Tumia vitufe vya kupakua kwenye kurasa za video/chaneli za YouTube au kwenye mlisho.",
+    "description": "Popup page info: YouTube"
+  },
+  "popup_page_other": {
+    "message": "Fungua ukurasa wa YouTube ili kufanya kazi kutoka hapa.",
+    "description": "Popup page info: other"
+  },
+  "popup_download_video": {
+    "message": "Pakua video hii",
+    "description": "Popup action: download video"
+  },
+  "download_channel": {
+    "message": "Pakua chaneli",
+    "description": "Download channel button"
+  },
+  "popup_register_channel": {
+    "message": "Sajili na upakue (upatikanaji uliopangwa)",
+    "description": "Popup action: register channel"
+  },
+  "content_download": {
+    "message": "Pakua",
+    "description": "In-page download button label"
+  },
+  "content_download_video_tooltip": {
+    "message": "Pakua video hii kwa YouTube Video Downloader",
+    "description": "Watch page button tooltip"
+  },
+  "content_download_channel_tooltip": {
+    "message": "Pakua video za chaneli hii kwa jumla",
+    "description": "Channel download tooltip"
+  },
+  "content_register": {
+    "message": "Sajili na upakue",
+    "description": "Channel register button label"
+  },
+  "content_register_tooltip": {
+    "message": "Sajili kwa upatikanaji uliopangwa na uanze upakuaji wa kwanza",
+    "description": "Channel register tooltip"
+  },
+  "content_feed_tooltip": {
+    "message": "Pakua kwa YouTube Video Downloader",
+    "description": "Feed button tooltip"
+  },
+  "content_sending_channel": {
+    "message": "Inatuma upatikanaji wa chaneli kwenye programu ya Windows…",
+    "description": "Sending channel request"
+  },
+  "content_sending_register": {
+    "message": "Inatuma usajili wa upatikanaji uliopangwa kwenye programu ya Windows…",
+    "description": "Sending register request"
+  },
+  "queued_message": {
+    "message": "Imeongezwa folenini.",
+    "description": "Queued fallback message"
+  },
+  "content_duplicate": {
+    "message": "Tayari imesajiliwa.",
+    "description": "Duplicate fallback message"
+  },
+  "content_background_error": {
+    "message": "Haikuweza kuunganisha na usuli wa kiendelezi: $DETAIL$",
+    "description": "Background connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_app_not_connected": {
+    "message": "Haikuweza kuunganisha na programu ya Windows. Sajili Host ya Native Messaging kwenye skrini ya \"Kiungo cha kivinjari\" ya programu na uanzishe programu. ($DETAIL$)",
+    "description": "Native host connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_native_send_failed": {
+    "message": "Imeshindwa kutuma ombi la Native Messaging: $DETAIL$",
+    "description": "Native send failure; $DETAIL$ is the error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_unknown_operation": {
+    "message": "Operesheni isiyojulikana.",
+    "description": "Unknown operation error"
+  }
+}

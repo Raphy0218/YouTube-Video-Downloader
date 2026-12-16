@@ -1,0 +1,196 @@
+{
+  "extName": {
+    "message": "YouTube Video Downloader",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "YouTube వీడియోలు మరియు ఛానెళ్లను ఒక క్లిక్‌తో Windows యాప్ \"YouTube Video Downloader\"కు పంపండి.",
+    "description": "Extension description"
+  },
+  "popup_status_checking": {
+    "message": "కనెక్షన్ స్థితిని తనిఖీ చేస్తోంది…",
+    "description": "Popup initial status text"
+  },
+  "popup_page_checking": {
+    "message": "ప్రస్తుత ట్యాబ్‌ను తనిఖీ చేస్తోంది…",
+    "description": "Popup initial page info text"
+  },
+  "popup_help_summary": {
+    "message": "ఎలా ఉపయోగించాలి / కనెక్ట్ కాకపోతే",
+    "description": "Popup help section title"
+  },
+  "popup_help_step1": {
+    "message": "Windows యాప్ \"YouTube Video Downloader\"ను ప్రారంభించండి",
+    "description": "Help step 1"
+  },
+  "popup_help_step2": {
+    "message": "యాప్ \"బ్రౌజర్ లింక్\" స్క్రీన్‌లో \"Native Messaging Hostను నమోదు చేయండి\"ను క్లిక్ చేయండి",
+    "description": "Help step 2"
+  },
+  "popup_help_step3": {
+    "message": "YouTube వీడియో, ఛానెల్ లేదా ఫీడ్‌లో డౌన్‌లోడ్ బటన్‌ను క్లిక్ చేయండి",
+    "description": "Help step 3"
+  },
+  "popup_note": {
+    "message": "మీకు హక్కులు లేదా అనుమతి ఉన్న కంటెంట్‌ను మాత్రమే, చట్టబద్ధంగా అనుమతించబడిన పరిధిలో డౌన్‌లోడ్ చేయండి. కుకీలు లేదా క్రెడెన్షియళ్లు సేకరించబడవు.",
+    "description": "Legal/privacy note"
+  },
+  "social_github": {
+    "message": "GitHub రిపోజిటరీ",
+    "description": "Social link tooltip: GitHub"
+  },
+  "social_huggingface": {
+    "message": "Hugging Face పేజీ",
+    "description": "Social link tooltip: Hugging Face"
+  },
+  "social_kofi": {
+    "message": "Ko-fiలో మద్దతు ఇవ్వండి",
+    "description": "Social link tooltip: Ko-fi"
+  },
+  "no_response": {
+    "message": "స్పందన రాలేదు.",
+    "description": "No response from background/app"
+  },
+  "response_timeout": {
+    "message": "స్పందన సమయం ముగిసింది. యాప్ అమలులో ఉందో తనిఖీ చేయండి.",
+    "description": "Response timeout"
+  },
+  "sending_to_app": {
+    "message": "Windows యాప్‌కు పంపుతోంది…",
+    "description": "Sending request"
+  },
+  "generic_error": {
+    "message": "లోపం సంభవించింది.",
+    "description": "Generic error fallback"
+  },
+  "popup_status_connected": {
+    "message": "Windows యాప్‌కు కనెక్ట్ అయింది$QUEUE$",
+    "description": "Popup status connected; $QUEUE$ is an optional queue suffix",
+    "placeholders": {
+      "queue": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "popup_queue_active": {
+    "message": " ($COUNT$ క్రియాశీలం/క్యూలో)",
+    "description": "Queue count suffix",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "popup_status_not_running": {
+    "message": "యాప్ అమలులో లేదు (డౌన్‌లోడ్‌పై స్వయంచాలకంగా ప్రారంభమవుతుంది)",
+    "description": "Popup status: app not running"
+  },
+  "popup_status_cannot_connect": {
+    "message": "యాప్‌కు కనెక్ట్ చేయలేరు (Host నమోదు కాకపోవచ్చు)",
+    "description": "Popup status: cannot connect"
+  },
+  "popup_page_video": {
+    "message": "ఈ ట్యాబ్ వీడియో పేజీ.",
+    "description": "Popup page info: video"
+  },
+  "popup_page_channel": {
+    "message": "ఈ ట్యాబ్ ఛానెల్ పేజీ.",
+    "description": "Popup page info: channel"
+  },
+  "popup_page_youtube": {
+    "message": "YouTube వీడియో/ఛానెల్ పేజీలలో లేదా ఫీడ్‌లో డౌన్‌లోడ్ బటన్లను ఉపయోగించండి.",
+    "description": "Popup page info: YouTube"
+  },
+  "popup_page_other": {
+    "message": "ఇక్కడి నుండి నిర్వహించడానికి YouTube పేజీని తెరవండి.",
+    "description": "Popup page info: other"
+  },
+  "popup_download_video": {
+    "message": "ఈ వీడియోను డౌన్‌లోడ్ చేయండి",
+    "description": "Popup action: download video"
+  },
+  "download_channel": {
+    "message": "ఛానెల్‌ను డౌన్‌లోడ్ చేయండి",
+    "description": "Download channel button"
+  },
+  "popup_register_channel": {
+    "message": "నమోదు & డౌన్‌లోడ్ (షెడ్యూల్ చేసిన తేవడం)",
+    "description": "Popup action: register channel"
+  },
+  "content_download": {
+    "message": "డౌన్‌లోడ్ చేయండి",
+    "description": "In-page download button label"
+  },
+  "content_download_video_tooltip": {
+    "message": "YouTube Video Downloaderతో ఈ వీడియోను డౌన్‌లోడ్ చేయండి",
+    "description": "Watch page button tooltip"
+  },
+  "content_download_channel_tooltip": {
+    "message": "ఈ ఛానెల్ వీడియోలను పెద్ద మొత్తంలో డౌన్‌లోడ్ చేయండి",
+    "description": "Channel download tooltip"
+  },
+  "content_register": {
+    "message": "నమోదు & డౌన్‌లోడ్",
+    "description": "Channel register button label"
+  },
+  "content_register_tooltip": {
+    "message": "షెడ్యూల్ చేసిన తేవడం కోసం నమోదు చేసి మొదటి డౌన్‌లోడ్‌ను ప్రారంభించండి",
+    "description": "Channel register tooltip"
+  },
+  "content_feed_tooltip": {
+    "message": "YouTube Video Downloaderతో డౌన్‌లోడ్ చేయండి",
+    "description": "Feed button tooltip"
+  },
+  "content_sending_channel": {
+    "message": "ఛానెల్ తేవడాన్ని Windows యాప్‌కు పంపుతోంది…",
+    "description": "Sending channel request"
+  },
+  "content_sending_register": {
+    "message": "షెడ్యూల్ చేసిన తేవడం నమోదును Windows యాప్‌కు పంపుతోంది…",
+    "description": "Sending register request"
+  },
+  "queued_message": {
+    "message": "క్యూకు జోడించారు.",
+    "description": "Queued fallback message"
+  },
+  "content_duplicate": {
+    "message": "ఇప్పటికే నమోదైంది.",
+    "description": "Duplicate fallback message"
+  },
+  "content_background_error": {
+    "message": "పొడిగింపు నేపథ్యానికి కనెక్ట్ చేయలేకపోయారు: $DETAIL$",
+    "description": "Background connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_app_not_connected": {
+    "message": "Windows యాప్‌కు కనెక్ట్ చేయలేకపోయారు. యాప్ \"బ్రౌజర్ లింక్\" స్క్రీన్‌లో Native Messaging Hostను నమోదు చేసి యాప్‌ను ప్రారంభించండి. ($DETAIL$)",
+    "description": "Native host connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_native_send_failed": {
+    "message": "Native Messaging అభ్యర్థనను పంపడం విఫలమైంది: $DETAIL$",
+    "description": "Native send failure; $DETAIL$ is the error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_unknown_operation": {
+    "message": "తెలియని ఆపరేషన్.",
+    "description": "Unknown operation error"
+  }
+}

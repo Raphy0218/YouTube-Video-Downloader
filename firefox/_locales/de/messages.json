@@ -1,0 +1,196 @@
+{
+  "extName": {
+    "message": "YouTube Video Downloader",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "YouTube-Videos und -Kanäle mit einem Klick an die Windows-App \"YouTube Video Downloader\" senden.",
+    "description": "Extension description"
+  },
+  "popup_status_checking": {
+    "message": "Verbindungsstatus wird geprüft…",
+    "description": "Popup initial status text"
+  },
+  "popup_page_checking": {
+    "message": "Aktueller Tab wird geprüft…",
+    "description": "Popup initial page info text"
+  },
+  "popup_help_summary": {
+    "message": "Anleitung / Wenn keine Verbindung möglich ist",
+    "description": "Popup help section title"
+  },
+  "popup_help_step1": {
+    "message": "Windows-App \"YouTube Video Downloader\" starten",
+    "description": "Help step 1"
+  },
+  "popup_help_step2": {
+    "message": "In der App auf dem Bildschirm \"Browser-Integration\" auf \"Native Messaging-Host registrieren\" klicken",
+    "description": "Help step 2"
+  },
+  "popup_help_step3": {
+    "message": "Auf eine Download-Schaltfläche bei einem YouTube-Video, -Kanal oder im Feed klicken",
+    "description": "Help step 3"
+  },
+  "popup_note": {
+    "message": "Laden Sie nur Inhalte herunter, an denen Sie die Rechte besitzen oder für die Sie eine Erlaubnis haben, soweit dies gesetzlich zulässig ist. Es werden keine Cookies oder Anmeldedaten gesammelt.",
+    "description": "Legal/privacy note"
+  },
+  "social_github": {
+    "message": "GitHub-Repository",
+    "description": "Social link tooltip: GitHub"
+  },
+  "social_huggingface": {
+    "message": "Hugging Face-Seite",
+    "description": "Social link tooltip: Hugging Face"
+  },
+  "social_kofi": {
+    "message": "Auf Ko-fi unterstützen",
+    "description": "Social link tooltip: Ko-fi"
+  },
+  "no_response": {
+    "message": "Es wurde keine Antwort erhalten.",
+    "description": "No response from background/app"
+  },
+  "response_timeout": {
+    "message": "Die Antwort ist abgelaufen (Zeitüberschreitung). Prüfen Sie, ob die App läuft.",
+    "description": "Response timeout"
+  },
+  "sending_to_app": {
+    "message": "Wird an die Windows-App gesendet…",
+    "description": "Sending request"
+  },
+  "generic_error": {
+    "message": "Ein Fehler ist aufgetreten.",
+    "description": "Generic error fallback"
+  },
+  "popup_status_connected": {
+    "message": "Mit der Windows-App verbunden$QUEUE$",
+    "description": "Popup status connected; $QUEUE$ is an optional queue suffix",
+    "placeholders": {
+      "queue": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "popup_queue_active": {
+    "message": " ($COUNT$ aktiv/in Warteschlange)",
+    "description": "Queue count suffix",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      }
+    }
+  },
+  "popup_status_not_running": {
+    "message": "Die App läuft nicht (sie startet beim Download automatisch)",
+    "description": "Popup status: app not running"
+  },
+  "popup_status_cannot_connect": {
+    "message": "Verbindung zur App nicht möglich (der Host ist möglicherweise nicht registriert)",
+    "description": "Popup status: cannot connect"
+  },
+  "popup_page_video": {
+    "message": "Dieser Tab ist eine Videoseite.",
+    "description": "Popup page info: video"
+  },
+  "popup_page_channel": {
+    "message": "Dieser Tab ist eine Kanalseite.",
+    "description": "Popup page info: channel"
+  },
+  "popup_page_youtube": {
+    "message": "Verwenden Sie die Download-Schaltflächen auf YouTube-Video-/Kanalseiten oder im Feed.",
+    "description": "Popup page info: YouTube"
+  },
+  "popup_page_other": {
+    "message": "Öffnen Sie eine YouTube-Seite, um von hier aus zu arbeiten.",
+    "description": "Popup page info: other"
+  },
+  "popup_download_video": {
+    "message": "Dieses Video herunterladen",
+    "description": "Popup action: download video"
+  },
+  "download_channel": {
+    "message": "Kanal herunterladen",
+    "description": "Download channel button"
+  },
+  "popup_register_channel": {
+    "message": "Registrieren & herunterladen (periodisches Abrufen)",
+    "description": "Popup action: register channel"
+  },
+  "content_download": {
+    "message": "Herunterladen",
+    "description": "In-page download button label"
+  },
+  "content_download_video_tooltip": {
+    "message": "Dieses Video mit YouTube Video Downloader herunterladen",
+    "description": "Watch page button tooltip"
+  },
+  "content_download_channel_tooltip": {
+    "message": "Videos dieses Kanals gesammelt herunterladen",
+    "description": "Channel download tooltip"
+  },
+  "content_register": {
+    "message": "Registrieren & herunterladen",
+    "description": "Channel register button label"
+  },
+  "content_register_tooltip": {
+    "message": "Für periodisches Abrufen registrieren und ersten Download starten",
+    "description": "Channel register tooltip"
+  },
+  "content_feed_tooltip": {
+    "message": "Mit YouTube Video Downloader herunterladen",
+    "description": "Feed button tooltip"
+  },
+  "content_sending_channel": {
+    "message": "Kanalabruf wird an die Windows-App gesendet…",
+    "description": "Sending channel request"
+  },
+  "content_sending_register": {
+    "message": "Registrierung für periodisches Abrufen wird an die Windows-App gesendet…",
+    "description": "Sending register request"
+  },
+  "queued_message": {
+    "message": "Zur Warteschlange hinzugefügt.",
+    "description": "Queued fallback message"
+  },
+  "content_duplicate": {
+    "message": "Bereits registriert.",
+    "description": "Duplicate fallback message"
+  },
+  "content_background_error": {
+    "message": "Verbindung zum Hintergrund der Erweiterung nicht möglich: $DETAIL$",
+    "description": "Background connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_app_not_connected": {
+    "message": "Verbindung zur Windows-App nicht möglich. Registrieren Sie den Native Messaging-Host in der App auf dem Bildschirm \"Browser-Integration\" und starten Sie die App. ($DETAIL$)",
+    "description": "Native host connection error; $DETAIL$ is the browser error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_native_send_failed": {
+    "message": "Senden der Native Messaging-Anfrage fehlgeschlagen: $DETAIL$",
+    "description": "Native send failure; $DETAIL$ is the error",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": ""
+      }
+    }
+  },
+  "bg_unknown_operation": {
+    "message": "Unbekannte Operation.",
+    "description": "Unknown operation error"
+  }
+}
