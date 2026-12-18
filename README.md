@@ -55,6 +55,18 @@ Native Messagingで連携して、ブラウザからワンクリックで
 言語ファイルは `locales/` に `ja_jp.json` 形式で保存されており、
 exe隣のファイルを編集すると表示に反映されます。
 
+## ダウンロード
+
+ビルド済みの配布zipは [Releases](https://github.com/Raphy0218/YouTube-Video-Downloader/releases/tag/github-v1) から取得できます。
+
+- **Windows**: `YouTube-Video-Downloader-Windows-Github-v1.zip`（アプリ本体・CLI・Native Messaging Host・同梱エンジン）
+- **Chrome**: `YouTube-Video-Downloader-Chrome-Github-v1.zip`
+- **Firefox**: `YouTube-Video-Downloader-Firefox-Github-v1.zip`
+
+zipを展開して、Windowsアプリを起動してください（インストール不要）。
+ブラウザ連携を使う場合は、展開したChrome / Firefox拡張フォルダを
+下記の手順で読み込んでください。
+
 ## インストールと使い方
 
 必要なもの:
