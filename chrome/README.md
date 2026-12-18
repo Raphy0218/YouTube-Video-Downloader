@@ -1,5 +1,8 @@
 # YouTube Video Downloader — Chrome拡張機能 Github v1
 
+Designer: Raphy0218, Muse AI
+Creator: Muse AI
+
 > **Github v1変更点**: 48言語対応（ブラウザの表示言語に追随）と、ポップアップ下部へのソーシャルアイコン（GitHub / Hugging Face / Ko-fi）追加。内部バージョン2.1.0。拡張機能IDは従来と同一です。
 
 YouTubeの動画・チャンネル・フィードから、Windowsアプリ「YouTube Video Downloader」へ

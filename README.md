@@ -7,6 +7,9 @@
 >
 > 日本語の説明は以下をご覧ください。
 
+Designer: Raphy0218, Muse AI
+Creator: Muse AI
+
 YouTube専用のメディア管理・ダウンロードアプリです。
 Windowsデスクトップアプリを中心に、Chrome / Firefox 拡張機能と
 Native Messagingで連携して、ブラウザからワンクリックで
