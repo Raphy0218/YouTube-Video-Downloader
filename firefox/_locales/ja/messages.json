@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "不明な操作です。",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "再生リストをダウンロード"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "この再生リストを一括ダウンロード"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "定期取得に登録して最初のダウンロードを開始"
+  },
+  "content_sending_playlist": {
+    "message": "再生リストの取得をWindowsアプリへ送っています…"
+  },
+  "popup_download_playlist": {
+    "message": "再生リストをダウンロード"
+  },
+  "popup_register_playlist": {
+    "message": "登録してダウンロード"
   }
 }

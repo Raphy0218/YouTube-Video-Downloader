@@ -1,18 +1,22 @@
-# YouTube Video Downloader — Firefox拡張機能 Github v1
+# YouTube Video Downloader — Firefox拡張機能 Github v1.1.2
 
 Designer: Raphy0218, Muse AI
 Creator: Muse AI
 
-> **Github v1変更点**: 48言語対応（ブラウザの表示言語に追随）と、ポップアップ下部へのソーシャルアイコン（GitHub / Hugging Face / Ko-fi）追加。内部バージョン2.1.0。拡張機能IDは従来と同一です。
+> **Github v1.1.2変更点**: Windowsアプリ側の軽量化に合わせた版上げ（拡張機能自体の変更なし）。
+>
+> **Github v1.1.1変更点**: Windowsアプリ側のダウンロード失敗修正に合わせた版上げ（拡張機能自体の変更なし）。
+>
+> **v1.1.0変更点**: 再生リストページに「再生リストをダウンロード」「登録してダウンロード」ボタンを追加。48言語対応、ソーシャルアイコンは従来どおり。拡張機能IDは従来と同一です。
 
-YouTubeの動画・チャンネル・フィードから、Windowsアプリ「YouTube Video Downloader」へ
+YouTubeの動画・チャンネル・再生リスト・フィードから、Windowsアプリ「YouTube Video Downloader」へ
 ワンクリックでダウンロード操作を送る拡張機能です。ダウンロード処理自体はWindowsアプリが行います。
 
 ## インストール（一時的なアドオンとして読み込む）
 1. 先にWindowsアプリを起動し、「ブラウザ連携」画面で「Native Messaging Hostを登録」を押す
 2. Firefoxで `about:debugging#/runtime/this-firefox` を開く
-3. 「一時的なアドオンを読み込む」で、このフォルダ（`Firefox\Github v1`）の `manifest.json` を選ぶ
-4. YouTubeを開くと、動画ページのアクション行・フィードの各動画・チャンネルページに
+3. 「一時的なアドオンを読み込む」で、このフォルダ（`Firefox\Github v1.1.2`）の `manifest.json` を選ぶ
+4. YouTubeを開くと、動画ページのアクション行・フィードの各動画・チャンネルページ・再生リストページに
    ダウンロードボタンが表示されます
 
 注意: 一時的なアドオンはFirefoxを再起動すると外れます。恒久インストールには

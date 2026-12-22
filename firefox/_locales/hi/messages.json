@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "अज्ञात ऑपरेशन।",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "प्लेलिस्ट डाउनलोड करें"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "यह प्लेलिस्ट थोक में डाउनलोड करें"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "निर्धारित प्राप्ति के लिए पंजीकृत करें और पहला डाउनलोड शुरू करें"
+  },
+  "content_sending_playlist": {
+    "message": "प्लेलिस्ट प्राप्ति Windows ऐप को भेजी जा रही है…"
+  },
+  "popup_download_playlist": {
+    "message": "प्लेलिस्ट डाउनलोड करें"
+  },
+  "popup_register_playlist": {
+    "message": "पंजीकृत करें और डाउनलोड करें"
   }
 }

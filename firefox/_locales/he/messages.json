@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "פעולה לא ידועה.",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "הורדת רשימת השמעה"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "הורד רשימת השמעה זו במרוכז"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "רישום להבאה מחזורית והתחלת ההורדה הראשונה"
+  },
+  "content_sending_playlist": {
+    "message": "שולח את הבאת רשימת ההשמעה לאפליקציית Windows…"
+  },
+  "popup_download_playlist": {
+    "message": "הורדת רשימת השמעה"
+  },
+  "popup_register_playlist": {
+    "message": "רישום והורדה"
   }
 }

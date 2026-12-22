@@ -11,6 +11,9 @@ struct Context {
     paths: AppPaths,
     store: Store,
     settings: Settings,
+    /// Login override from --cookies / --cookies-from-browser.
+    /// When absent, the saved Settings login configuration is used.
+    auth_override: Option<AuthConfig>,
 }
 
 impl Context {
@@ -35,13 +38,24 @@ impl Context {
             paths,
             store,
             settings,
+            auth_override: None,
         })
     }
 
+    fn auth(&self) -> AuthConfig {
+        self.auth_override
+            .clone()
+            .unwrap_or_else(|| AuthConfig::from_settings(&self.settings))
+    }
+
     fn engine(&self) -> Result<YtDlpEngine, String> {
-        EngineManager::new(self.paths.clone())
+        let mut engine = EngineManager::new(self.paths.clone())
             .active_engine()
-            .ok_or_else(|| tr("cli.engine_not_found"))
+            .ok_or_else(|| tr("cli.engine_not_found"))?;
+        engine.auth = self.auth();
+        engine.include_shorts = self.settings.channel_include_shorts;
+        engine.include_streams = self.settings.channel_include_streams;
+        Ok(engine)
     }
 
     fn engine_version(&self) -> String {
@@ -273,6 +287,7 @@ fn cmd_status(ctx: &Context) -> Result<(), String> {
             &[("path", ctx.settings.save_dir.clone())]
         )
     );
+    println!("Login: {}", ctx.auth().status_text());
     println!(
         "{}",
         trf(
@@ -523,12 +538,33 @@ fn cmd_download(ctx: &Context, args: &[String]) -> Result<JobStatus, String> {
 }
 
 fn cmd_channel(ctx: &Context, args: &[String]) -> Result<(), String> {
-    let url = args.first().ok_or_else(|| tr("cli.channel_url_required"))?;
-    if !is_channel_url(url) {
+    cmd_collection(ctx, args, RegistrationKind::Channel)
+}
+
+fn cmd_playlist(ctx: &Context, args: &[String]) -> Result<(), String> {
+    cmd_collection(ctx, args, RegistrationKind::Playlist)
+}
+
+fn cmd_collection(ctx: &Context, args: &[String], kind: RegistrationKind) -> Result<(), String> {
+    let playlist = kind == RegistrationKind::Playlist;
+    let url = args.first().ok_or_else(|| {
+        if playlist {
+            tr("cli.playlist_url_required")
+        } else {
+            tr("cli.channel_url_required")
+        }
+    })?;
+    if playlist {
+        if !is_playlist_url(url) {
+            return Err(tr("cli.playlist_url_required"));
+        }
+    } else if !is_channel_url(url) {
         return Err(tr("cli.channel_url_required"));
     }
     let mut limit = 30usize;
     let mut yes = false;
+    let mut include_shorts: Option<bool> = None;
+    let mut include_streams: Option<bool> = None;
     let mut i = 1;
     while i < args.len() {
         match args[i].as_str() {
@@ -541,22 +577,40 @@ fn cmd_channel(ctx: &Context, args: &[String]) -> Result<(), String> {
                     .map_err(|_| tr("cli.limit_must_be_number"))?;
             }
             "--yes" => yes = true,
+            "--shorts" => include_shorts = Some(true),
+            "--no-shorts" => include_shorts = Some(false),
+            "--streams" => include_streams = Some(true),
+            "--no-streams" => include_streams = Some(false),
             other => return Err(trf("cli.unknown_option", &[("option", other.to_string())])),
         }
         i += 1;
     }
-    let engine = ctx.engine()?;
-    let entries = engine.list_channel(url, limit).map_err(|e| {
+    let mut engine = ctx.engine()?;
+    if let Some(v) = include_shorts {
+        engine.include_shorts = v;
+    }
+    if let Some(v) = include_streams {
+        engine.include_streams = v;
+    }
+    let collection = engine.list_collection(url, limit).map_err(|e| {
         trf(
             "msg.error_with_kind",
             &[("kind", e.kind.label()), ("message", e.message)],
         )
     })?;
+    let entries = &collection.entries;
     let archive = ctx.store.load_archive();
+    if !collection.title.is_empty() {
+        println!("{}", collection.title);
+    }
     println!(
         "{}",
         trf(
-            "cli.channel_found_count",
+            if playlist {
+                "cli.playlist_found_count"
+            } else {
+                "cli.channel_found_count"
+            },
             &[("count", entries.len().to_string())]
         )
     );
@@ -580,7 +634,7 @@ fn cmd_channel(ctx: &Context, args: &[String]) -> Result<(), String> {
         processed: ctx.store.load_processed(),
     };
     let before: Vec<String> = state.queue.iter().map(|j| j.id.clone()).collect();
-    let added = expand_channel_jobs(&entries, &mut state, JobSource::Cli, None);
+    let added = expand_collection_jobs(&collection, &mut state, JobSource::Cli, None);
     let new_ids: Vec<String> = state
         .queue
         .iter()
@@ -591,7 +645,11 @@ fn cmd_channel(ctx: &Context, args: &[String]) -> Result<(), String> {
     println!(
         "{}",
         trf(
-            "cli.channel_downloading_count",
+            if playlist {
+                "cli.playlist_downloading_count"
+            } else {
+                "cli.channel_downloading_count"
+            },
             &[("count", added.to_string())]
         )
     );
@@ -613,8 +671,27 @@ fn cmd_channel(ctx: &Context, args: &[String]) -> Result<(), String> {
 }
 
 fn cmd_register_channel(ctx: &Context, args: &[String]) -> Result<(), String> {
-    let url = args.first().ok_or_else(|| tr("cli.channel_url_required"))?;
-    if !is_channel_url(url) {
+    cmd_register(ctx, args, RegistrationKind::Channel)
+}
+
+fn cmd_register_playlist(ctx: &Context, args: &[String]) -> Result<(), String> {
+    cmd_register(ctx, args, RegistrationKind::Playlist)
+}
+
+fn cmd_register(ctx: &Context, args: &[String], kind: RegistrationKind) -> Result<(), String> {
+    let playlist = kind == RegistrationKind::Playlist;
+    let url = args.first().ok_or_else(|| {
+        if playlist {
+            tr("cli.playlist_url_required")
+        } else {
+            tr("cli.channel_url_required")
+        }
+    })?;
+    if playlist {
+        if !is_playlist_url(url) {
+            return Err(tr("cli.playlist_url_required"));
+        }
+    } else if !is_channel_url(url) {
         return Err(tr("cli.channel_url_required"));
     }
     let mut interval: Option<u32> = None;
@@ -635,10 +712,10 @@ fn cmd_register_channel(ctx: &Context, args: &[String]) -> Result<(), String> {
         i += 1;
     }
     let mut channels = ctx.store.load_channels();
-    let key = normalize_channel_url_key(url);
+    let key = normalize_registration_url_key(url);
     if let Some(existing) = channels
         .iter_mut()
-        .find(|c| normalize_channel_url_key(&c.url) == key)
+        .find(|c| normalize_registration_url_key(&c.url) == key)
     {
         existing.enabled = true;
         if let Some(hours) = interval {
@@ -659,7 +736,11 @@ fn cmd_register_channel(ctx: &Context, args: &[String]) -> Result<(), String> {
         println!(
             "{}",
             trf(
-                "cli.registered_periodic",
+                if playlist {
+                    "cli.registered_playlist"
+                } else {
+                    "cli.registered_periodic"
+                },
                 &[
                     ("url", reg.url.clone()),
                     ("hours", reg.interval_hours.to_string()),
@@ -691,7 +772,11 @@ fn cmd_check_scheduled(ctx: &Context) -> Result<(), String> {
         println!(
             "{}",
             trf(
-                "cli.checking_channel",
+                if reg.kind == RegistrationKind::Playlist {
+                    "cli.checking_playlist"
+                } else {
+                    "cli.checking_channel"
+                },
                 &[(
                     "name",
                     if reg.name.is_empty() {
@@ -702,8 +787,8 @@ fn cmd_check_scheduled(ctx: &Context) -> Result<(), String> {
                 )],
             )
         );
-        match engine.list_channel(&reg.url, 50) {
-            Ok(entries) => {
+        match engine.list_collection(&reg.url, 50) {
+            Ok(collection) => {
                 let mut state = AppState {
                     settings: ctx.settings.clone(),
                     queue: ctx.store.load_queue(),
@@ -712,8 +797,12 @@ fn cmd_check_scheduled(ctx: &Context) -> Result<(), String> {
                     processed: ctx.store.load_processed(),
                 };
                 let before: Vec<String> = state.queue.iter().map(|j| j.id.clone()).collect();
-                let added =
-                    expand_channel_jobs(&entries, &mut state, JobSource::Periodic, Some(&reg.id));
+                let added = expand_collection_jobs(
+                    &collection,
+                    &mut state,
+                    JobSource::Periodic,
+                    Some(&reg.id),
+                );
                 let new_ids: Vec<String> = state
                     .queue
                     .iter()
@@ -931,16 +1020,16 @@ fn cmd_process_inbox(ctx: &Context) -> Result<(), String> {
         let mut response = handling.response;
         if let Some(expansion) = handling.expand_channel {
             match ctx.engine().and_then(|engine| {
-                engine.list_channel(&expansion.url, 200).map_err(|e| {
+                engine.list_collection(&expansion.url, 500).map_err(|e| {
                     trf(
                         "msg.error_with_kind",
                         &[("kind", e.kind.label()), ("message", e.message)],
                     )
                 })
             }) {
-                Ok(entries) => {
-                    let added = expand_channel_jobs(
-                        &entries,
+                Ok(collection) => {
+                    let added = expand_collection_jobs(
+                        &collection,
                         &mut state,
                         expansion.source,
                         expansion.registration_id.as_deref(),
@@ -1013,6 +1102,61 @@ fn extract_lang(args: Vec<String>) -> Result<(Option<LanguageSetting>, Vec<Strin
     Ok((language, rest))
 }
 
+/// Extract global login options `--cookies <path>` /
+/// `--cookies-from-browser <name>` (also `=` forms) from anywhere.
+/// They override the saved Settings login for this run only; nothing is
+/// persisted and cookie contents are never read here.
+fn extract_auth(args: Vec<String>) -> Result<(Option<AuthConfig>, Vec<String>), (String, u8)> {
+    let mut auth: Option<AuthConfig> = None;
+    let mut rest: Vec<String> = Vec::new();
+    let mut iter = args.into_iter();
+    while let Some(arg) = iter.next() {
+        let (kind, value) = if arg == "--cookies" {
+            ("file", iter.next())
+        } else if let Some(v) = arg.strip_prefix("--cookies=") {
+            ("file", Some(v.to_string()))
+        } else if arg == "--cookies-from-browser" {
+            ("browser", iter.next())
+        } else if let Some(v) = arg.strip_prefix("--cookies-from-browser=") {
+            ("browser", Some(v.to_string()))
+        } else {
+            rest.push(arg);
+            continue;
+        };
+        let value = match value {
+            Some(v) if !v.is_empty() => v,
+            _ => {
+                let message = format!("{arg}: value required");
+                eprintln!("{message}");
+                return Err((message, 2));
+            }
+        };
+        auth = Some(if kind == "file" {
+            AuthConfig {
+                mode: AuthMode::CookiesFile,
+                cookies_file_path: value,
+                cookies_browser: CookieBrowser::Chrome,
+            }
+        } else {
+            match CookieBrowser::from_yt_dlp_name(&value) {
+                Some(browser) => AuthConfig {
+                    mode: AuthMode::Browser,
+                    cookies_file_path: String::new(),
+                    cookies_browser: browser,
+                },
+                None => {
+                    let message = format!(
+                        "unsupported browser: {value} (chrome/firefox/edge/brave/chromium/opera/vivaldi/whale)"
+                    );
+                    eprintln!("{message}");
+                    return Err((message, 2));
+                }
+            }
+        });
+    }
+    Ok((auth, rest))
+}
+
 fn run() -> Result<(), (String, u8)> {
     let raw_args: Vec<String> = std::env::args().skip(1).collect();
     // Default language for early messages (help / usage errors): the saved
@@ -1020,6 +1164,7 @@ fn run() -> Result<(), (String, u8)> {
     let saved_language = Store::new(AppPaths::discover()).load_settings().language;
     set_global_language(saved_language);
     let (language, args) = extract_lang(raw_args)?;
+    let (auth_override, args) = extract_auth(args)?;
     if let Some(setting) = language {
         set_global_language(setting);
     }
@@ -1027,11 +1172,17 @@ fn run() -> Result<(), (String, u8)> {
     match command {
         "help" | "--help" | "-h" => {
             print!("{}", tr("cli.help"));
+            println!("  playlist <url> [--limit N] [--yes]");
+            println!("  register-playlist <url> [--interval-hours N]");
+            println!(
+                "  --cookies <path> | --cookies-from-browser <name>  (login; overrides Settings)"
+            );
             return Ok(());
         }
         _ => {}
     }
-    let ctx = Context::load(language).map_err(|e| (e, 1))?;
+    let mut ctx = Context::load(language).map_err(|e| (e, 1))?;
+    ctx.auth_override = auth_override;
     let rest: Vec<String> = args.iter().skip(1).cloned().collect();
     let result: Result<(), String> = match command {
         "status" => cmd_status(&ctx),
@@ -1048,7 +1199,9 @@ fn run() -> Result<(), (String, u8)> {
             Err(e) => Err(e),
         },
         "channel" => cmd_channel(&ctx, &rest),
+        "playlist" => cmd_playlist(&ctx, &rest),
         "register-channel" => cmd_register_channel(&ctx, &rest),
+        "register-playlist" => cmd_register_playlist(&ctx, &rest),
         "check-scheduled" => cmd_check_scheduled(&ctx),
         "queue" => cmd_queue(&ctx),
         "history" => cmd_history(&ctx),

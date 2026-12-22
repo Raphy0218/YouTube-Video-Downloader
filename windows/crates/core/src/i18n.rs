@@ -11,6 +11,7 @@
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
 
 pub const LOCALE_JA: &str = "ja_jp";
 pub const LOCALE_EN: &str = "en_us";
@@ -531,8 +532,11 @@ fn external_map(dir: Option<&Path>, locale: &str) -> HashMap<String, String> {
 #[derive(Debug, Clone)]
 pub struct Translations {
     locale: String,
-    map: HashMap<String, String>,
-    fallback: HashMap<String, String>,
+    // Arc so cloning Translations (done on every tr()/trf() call via
+    // global_translations()) is cheap; cloning the raw maps per call made
+    // the GUI crawl once the queue grew to hundreds of rows.
+    map: Arc<HashMap<String, String>>,
+    fallback: Arc<HashMap<String, String>>,
 }
 
 impl Translations {
@@ -552,8 +556,8 @@ impl Translations {
         map.extend(external_map(external_dir, locale));
         Self {
             locale: locale.to_string(),
-            map,
-            fallback,
+            map: Arc::new(map),
+            fallback: Arc::new(fallback),
         }
     }
 
@@ -566,8 +570,8 @@ impl Translations {
     ) -> Self {
         Self {
             locale: locale.to_string(),
-            map,
-            fallback,
+            map: Arc::new(map),
+            fallback: Arc::new(fallback),
         }
     }
 
@@ -630,12 +634,18 @@ pub fn global_translations() -> Translations {
 
 /// 現在ロケールでキーを翻訳する。
 pub fn tr(key: &str) -> String {
-    global_translations().t(key)
+    match global_slot().lock() {
+        Ok(slot) => slot.t(key),
+        Err(_) => Translations::load(LanguageSetting::System).t(key),
+    }
 }
 
 /// 現在ロケールで `{name}` プレースホルダを置換して翻訳する。
 pub fn trf(key: &str, args: &[(&str, String)]) -> String {
-    global_translations().tf(key, args)
+    match global_slot().lock() {
+        Ok(slot) => slot.tf(key, args),
+        Err(_) => Translations::load(LanguageSetting::System).tf(key, args),
+    }
 }
 
 #[cfg(test)]

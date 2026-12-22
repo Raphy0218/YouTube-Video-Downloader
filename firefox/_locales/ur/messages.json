@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "نامعلوم عمل۔",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "پلے لسٹ ڈاؤن لوڈ کریں"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "یہ پلے لسٹ یکمشت ڈاؤن لوڈ کریں"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "وقفے سے حاصل کرنے کے لیے درج کریں اور پہلا ڈاؤن لوڈ شروع کریں"
+  },
+  "content_sending_playlist": {
+    "message": "پلے لسٹ حاصل کرنا Windows ایپ کو بھیجا جا رہا ہے…"
+  },
+  "popup_download_playlist": {
+    "message": "پلے لسٹ ڈاؤن لوڈ کریں"
+  },
+  "popup_register_playlist": {
+    "message": "درج کریں اور ڈاؤن لوڈ کریں"
   }
 }

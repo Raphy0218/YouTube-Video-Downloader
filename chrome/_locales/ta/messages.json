@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "தெரியாத செயல்பாடு.",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "பிளேலிஸ்ட்டைப் பதிவிறக்கு"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "இந்தப் பிளேலிஸ்ட்டை மொத்தமாகப் பதிவிறக்கு"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "திட்டமிட்ட பெறுதலுக்குப் பதிவு செய்து முதல் பதிவிறக்கத்தைத் தொடங்கு"
+  },
+  "content_sending_playlist": {
+    "message": "பிளேலிஸ்ட் பெறுதலை Windows செயலிக்கு அனுப்புகிறது…"
+  },
+  "popup_download_playlist": {
+    "message": "பிளேலிஸ்ட்டைப் பதிவிறக்கு"
+  },
+  "popup_register_playlist": {
+    "message": "பதிவு & பதிவிறக்கம்"
   }
 }

@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "عملیات ناشناخته.",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "دانلود فهرست پخش"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "دانلود دسته‌ای این فهرست پخش"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "ثبت برای دریافت دوره‌ای و شروع نخستین دانلود"
+  },
+  "content_sending_playlist": {
+    "message": "در حال ارسال دریافت فهرست پخش به برنامه Windows…"
+  },
+  "popup_download_playlist": {
+    "message": "دانلود فهرست پخش"
+  },
+  "popup_register_playlist": {
+    "message": "ثبت و دانلود"
   }
 }

@@ -97,6 +97,8 @@ const ALLOWED_OPERATIONS = new Set([
   "DOWNLOAD_VIDEO",
   "DOWNLOAD_CHANNEL",
   "REGISTER_CHANNEL",
+  "DOWNLOAD_PLAYLIST",
+  "REGISTER_PLAYLIST",
   "GET_APP_STATUS",
   "GET_JOB_STATUS",
 ]);
@@ -126,6 +128,7 @@ api.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   if (typeof incoming.url === "string" && incoming.url) request.url = incoming.url;
   if (typeof incoming.video_id === "string" && incoming.video_id) request.video_id = incoming.video_id;
   if (typeof incoming.channel_id === "string" && incoming.channel_id) request.channel_id = incoming.channel_id;
+  if (typeof incoming.playlist_id === "string" && incoming.playlist_id) request.playlist_id = incoming.playlist_id;
   if (typeof incoming.job_id === "string" && incoming.job_id) request.job_id = incoming.job_id;
 
   sendNative(request).then(sendResponse);

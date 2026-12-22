@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "Operasi tidak diketahui.",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "Unduh daftar putar"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "Unduh daftar putar ini secara massal"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "Daftarkan untuk pengambilan berkala dan mulai unduhan pertama"
+  },
+  "content_sending_playlist": {
+    "message": "Mengirim pengambilan daftar putar ke aplikasi Windows…"
+  },
+  "popup_download_playlist": {
+    "message": "Unduh daftar putar"
+  },
+  "popup_register_playlist": {
+    "message": "Daftarkan & unduh"
   }
 }

@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "알 수 없는 작업입니다.",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "재생목록 다운로드"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "이 재생목록을 일괄 다운로드"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "정기 가져오기에 등록하고 첫 다운로드 시작"
+  },
+  "content_sending_playlist": {
+    "message": "재생목록 가져오기를 Windows 앱으로 보내는 중…"
+  },
+  "popup_download_playlist": {
+    "message": "재생목록 다운로드"
+  },
+  "popup_register_playlist": {
+    "message": "등록하고 다운로드"
   }
 }

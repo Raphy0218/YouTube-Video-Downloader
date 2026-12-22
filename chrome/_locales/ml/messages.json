@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "അജ്ഞാത പ്രവർത്തനം.",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "പ്ലേലിസ്റ്റ് ഡൗൺലോഡ് ചെയ്യുക"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "ഈ പ്ലേലിസ്റ്റ് കൂട്ടത്തോടെ ഡൗൺലോഡ് ചെയ്യുക"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "ഇടവിട്ട് നേടാൻ രജിസ്റ്റർ ചെയ്ത് ആദ്യ ഡൗൺലോഡ് ആരംഭിക്കുക"
+  },
+  "content_sending_playlist": {
+    "message": "പ്ലേലിസ്റ്റ് നേടൽ Windows ആപ്പിലേക്ക് അയയ്ക്കുന്നു…"
+  },
+  "popup_download_playlist": {
+    "message": "പ്ലേലിസ്റ്റ് ഡൗൺലോഡ് ചെയ്യുക"
+  },
+  "popup_register_playlist": {
+    "message": "രജിസ്റ്റർ ചെയ്ത് ഡൗൺലോഡ് ചെയ്യുക"
   }
 }

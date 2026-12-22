@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "Неизвестная операция.",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "Загрузить плейлист"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "Массово загрузить этот плейлист"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "Зарегистрировать для периодического получения и начать первую загрузку"
+  },
+  "content_sending_playlist": {
+    "message": "Отправка запроса плейлиста в приложение Windows…"
+  },
+  "popup_download_playlist": {
+    "message": "Загрузить плейлист"
+  },
+  "popup_register_playlist": {
+    "message": "Зарегистрировать и загрузить"
   }
 }

@@ -4,14 +4,17 @@
 //! The extension can never specify commands, file paths or engine options;
 //! only an operation and a YouTube URL are accepted.
 
+use crate::format::{channel_folder_name, playlist_folder_name};
 use crate::i18n::{tr, trf};
 use crate::store::{atomic_write_json, cap_processed, AppPaths};
 use crate::types::{
-    now_rfc3339, ChannelEntry, ChannelRegistration, Job, JobSource, Settings, APP_VERSION,
+    now_rfc3339, ChannelEntry, ChannelRegistration, CollectionInfo, Job, JobSource,
+    RegistrationKind, Settings, APP_VERSION,
 };
 use crate::url::{
-    extract_video_id, is_valid_channel_id, is_valid_video_id, normalize_channel_url_key,
-    validate_youtube_url_https, watch_url, UrlKind,
+    extract_playlist_id, extract_video_id, is_valid_channel_id, is_valid_playlist_id,
+    is_valid_video_id, normalize_registration_url_key, validate_youtube_url_https, watch_url,
+    UrlKind,
 };
 use serde::{Deserialize, Serialize};
 use std::collections::HashSet;
@@ -20,6 +23,8 @@ use std::path::PathBuf;
 pub const OP_DOWNLOAD_VIDEO: &str = "DOWNLOAD_VIDEO";
 pub const OP_DOWNLOAD_CHANNEL: &str = "DOWNLOAD_CHANNEL";
 pub const OP_REGISTER_CHANNEL: &str = "REGISTER_CHANNEL";
+pub const OP_DOWNLOAD_PLAYLIST: &str = "DOWNLOAD_PLAYLIST";
+pub const OP_REGISTER_PLAYLIST: &str = "REGISTER_PLAYLIST";
 pub const OP_GET_APP_STATUS: &str = "GET_APP_STATUS";
 pub const OP_GET_JOB_STATUS: &str = "GET_JOB_STATUS";
 
@@ -31,6 +36,7 @@ pub struct NativeRequest {
     pub url: Option<String>,
     pub video_id: Option<String>,
     pub channel_id: Option<String>,
+    pub playlist_id: Option<String>,
     pub job_id: Option<String>,
     pub source_browser: Option<String>,
     pub preset_id: Option<String>,
@@ -95,6 +101,8 @@ pub fn validate_request(req: &NativeRequest) -> Result<(), String> {
         OP_DOWNLOAD_VIDEO,
         OP_DOWNLOAD_CHANNEL,
         OP_REGISTER_CHANNEL,
+        OP_DOWNLOAD_PLAYLIST,
+        OP_REGISTER_PLAYLIST,
         OP_GET_APP_STATUS,
         OP_GET_JOB_STATUS,
     ];
@@ -117,6 +125,11 @@ pub fn validate_request(req: &NativeRequest) -> Result<(), String> {
     if let Some(channel_id) = &req.channel_id {
         if !is_valid_channel_id(channel_id) {
             return Err(tr("core.native_bad_channel_id"));
+        }
+    }
+    if let Some(playlist_id) = &req.playlist_id {
+        if !is_valid_playlist_id(playlist_id) {
+            return Err(tr("core.native_bad_playlist_id"));
         }
     }
     if let Some(job_id) = &req.job_id {
@@ -160,6 +173,20 @@ pub fn validate_request(req: &NativeRequest) -> Result<(), String> {
             match validate_youtube_url_https(url)? {
                 UrlKind::Channel => Ok(()),
                 _ => Err(tr("core.native_not_channel_url")),
+            }
+        }
+        OP_DOWNLOAD_PLAYLIST | OP_REGISTER_PLAYLIST => {
+            let url = url.ok_or_else(|| tr("core.native_playlist_url_required"))?;
+            match validate_youtube_url_https(url)? {
+                UrlKind::Playlist { id } => {
+                    if let Some(pid) = &req.playlist_id {
+                        if pid != &id {
+                            return Err(tr("core.native_url_playlist_id_mismatch"));
+                        }
+                    }
+                    Ok(())
+                }
+                _ => Err(tr("core.native_not_playlist_url")),
             }
         }
         OP_GET_JOB_STATUS => {
@@ -361,8 +388,9 @@ pub fn handle_native_request(req: &NativeRequest, state: &mut AppState) -> Nativ
                 r
             }
         }
-        OP_DOWNLOAD_CHANNEL => {
+        OP_DOWNLOAD_CHANNEL | OP_DOWNLOAD_PLAYLIST => {
             let url = req.url.clone().unwrap_or_default();
+            let playlist = req.operation == OP_DOWNLOAD_PLAYLIST;
             expand_channel = Some(ChannelExpansion {
                 url,
                 registration_id: None,
@@ -371,18 +399,25 @@ pub fn handle_native_request(req: &NativeRequest, state: &mut AppState) -> Nativ
             NativeResponse::new(
                 &req.request_id,
                 "queued",
-                tr("core.native_channel_expanding"),
+                if playlist {
+                    tr("core.native_playlist_expanding")
+                } else {
+                    tr("core.native_channel_expanding")
+                },
             )
         }
-        OP_REGISTER_CHANNEL => {
+        OP_REGISTER_CHANNEL | OP_REGISTER_PLAYLIST => {
             let url = req.url.clone().unwrap_or_default();
-            let key = normalize_channel_url_key(&url);
+            let key = normalize_registration_url_key(&url);
             let now = chrono::Utc::now();
             let existing = state.channels.iter_mut().find(|c| {
-                normalize_channel_url_key(&c.url) == key
+                normalize_registration_url_key(&c.url) == key
                     || (req.channel_id.is_some()
                         && c.channel_id.is_some()
                         && c.channel_id == req.channel_id)
+                    || (req.playlist_id.is_some()
+                        && c.playlist_id.is_some()
+                        && c.playlist_id == req.playlist_id)
             });
             let registration_id = match existing {
                 Some(reg) => {
@@ -398,6 +433,12 @@ pub fn handle_native_request(req: &NativeRequest, state: &mut AppState) -> Nativ
                     let mut reg = ChannelRegistration::new(url.clone(), &state.settings);
                     if let Some(cid) = &req.channel_id {
                         reg.channel_id = Some(cid.clone());
+                    }
+                    if reg.playlist_id.is_none() {
+                        reg.playlist_id = req
+                            .playlist_id
+                            .clone()
+                            .or_else(|| extract_playlist_id(&url));
                     }
                     reg.last_checked_at = Some(now_rfc3339());
                     reg.next_check_at = Some(
@@ -461,9 +502,89 @@ pub fn expand_channel_jobs(
 ) -> usize {
     let registration =
         registration_id.and_then(|id| state.channels.iter().find(|c| c.id == id).cloned());
+    let collection = CollectionInfo {
+        kind: registration
+            .as_ref()
+            .map(|r| r.kind)
+            .unwrap_or(RegistrationKind::Channel),
+        id: registration
+            .as_ref()
+            .and_then(|r| r.playlist_id.clone().or_else(|| r.channel_id.clone()))
+            .unwrap_or_default(),
+        title: registration
+            .as_ref()
+            .map(|r| r.name.clone())
+            .unwrap_or_default(),
+        channel: String::new(),
+        channel_handle: String::new(),
+        entries: entries.to_vec(),
+    };
+    expand_collection_jobs(&collection, state, source, registration_id)
+}
+
+/// Enqueue collection (channel/playlist) entries, assigning each job its
+/// grouping folder: channel folder (handle or channel name per settings)
+/// or playlist folder (playlist title).
+pub fn expand_collection_jobs(
+    collection: &CollectionInfo,
+    state: &mut AppState,
+    source: JobSource,
+    registration_id: Option<&str>,
+) -> usize {
+    let registration =
+        registration_id.and_then(|id| state.channels.iter().find(|c| c.id == id).cloned());
+    // Fill in a playlist registration's display name once known.
+    if let Some(id) = registration_id {
+        if !collection.title.trim().is_empty() {
+            if let Some(reg) = state.channels.iter_mut().find(|c| c.id == id) {
+                if reg.name.trim().is_empty() || reg.name == reg.url {
+                    reg.name = collection.title.clone();
+                }
+                if reg.playlist_id.is_none() && collection.kind == RegistrationKind::Playlist {
+                    reg.playlist_id = Some(collection.id.clone());
+                }
+            }
+        }
+    }
+    let group_folder = match collection.kind {
+        RegistrationKind::Playlist => {
+            let title = if !collection.title.trim().is_empty() {
+                collection.title.clone()
+            } else {
+                registration
+                    .as_ref()
+                    .map(|r| r.name.clone())
+                    .unwrap_or_default()
+            };
+            playlist_folder_name(&title, &collection.id)
+        }
+        RegistrationKind::Channel => {
+            let name = if !collection.channel.trim().is_empty() {
+                collection.channel.clone()
+            } else if !collection.title.trim().is_empty() {
+                // Channel listing title is like "Channel Name - Videos".
+                collection
+                    .title
+                    .rsplit_once(" - ")
+                    .map(|(n, _)| n.to_string())
+                    .unwrap_or_else(|| collection.title.clone())
+            } else {
+                registration
+                    .as_ref()
+                    .map(|r| r.name.clone())
+                    .unwrap_or_default()
+            };
+            channel_folder_name(
+                state.settings.folder_name_mode,
+                &name,
+                &collection.channel_handle,
+                &collection.id,
+            )
+        }
+    };
     let mut added = 0usize;
     let mut seen: HashSet<String> = HashSet::new();
-    for entry in entries {
+    for entry in &collection.entries {
         let video_id = if !entry.video_id.is_empty() {
             entry.video_id.clone()
         } else {
@@ -473,6 +594,11 @@ pub fn expand_channel_jobs(
             }
         };
         if !seen.insert(video_id.clone()) {
+            continue;
+        }
+        // Upcoming premieres/lives cannot be downloaded yet; periodic
+        // checks will pick them up once they start or finish.
+        if entry.live_status == "is_upcoming" {
             continue;
         }
         if state.archive.contains(&video_id) {
@@ -497,8 +623,21 @@ pub fn expand_channel_jobs(
         let mut job = Job::new_video(url, format, &state.settings, source);
         job.video_id = Some(video_id);
         job.title = entry.title.clone();
+        job.channel = if !entry.channel.is_empty() {
+            entry.channel.clone()
+        } else {
+            collection.channel.clone()
+        };
+        job.channel_handle = if !entry.channel_handle.is_empty() {
+            entry.channel_handle.clone()
+        } else {
+            collection.channel_handle.clone()
+        };
+        job.group_folder = Some(group_folder.clone());
         if let Some(reg) = &registration {
-            job.channel = reg.name.clone();
+            if job.channel.is_empty() && reg.kind == RegistrationKind::Channel {
+                job.channel = reg.name.clone();
+            }
             if !reg.save_dir.trim().is_empty() {
                 job.save_dir = reg.save_dir.clone();
             }

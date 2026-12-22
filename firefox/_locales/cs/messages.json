@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "Neznámá operace.",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "Stáhnout playlist"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "Stáhnout tento playlist hromadně"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "Zaregistrovat pro pravidelné načítání a spustit první stažení"
+  },
+  "content_sending_playlist": {
+    "message": "Odesílání načtení playlistu do aplikace Windows…"
+  },
+  "popup_download_playlist": {
+    "message": "Stáhnout playlist"
+  },
+  "popup_register_playlist": {
+    "message": "Zaregistrovat a stáhnout"
   }
 }

@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "Thao tác không rõ.",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "Tải danh sách phát"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "Tải hàng loạt danh sách phát này"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "Đăng ký lấy định kỳ và bắt đầu lần tải đầu tiên"
+  },
+  "content_sending_playlist": {
+    "message": "Đang gửi việc lấy danh sách phát tới ứng dụng Windows…"
+  },
+  "popup_download_playlist": {
+    "message": "Tải danh sách phát"
+  },
+  "popup_register_playlist": {
+    "message": "Đăng ký & tải"
   }
 }

@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "نامعلوم عملیات.",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "پلې لیست ډاونلوډ کړئ"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "دا پلې لیست په ډله ییز ډول ډاونلوډ کړئ"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "د مهالویش شوي اخیستلو لپاره ثبتول او لومړی ډاونلوډ پیلول"
+  },
+  "content_sending_playlist": {
+    "message": "د پلې لیست اخیستل د Windows اپ ته لېږل کېږي…"
+  },
+  "popup_download_playlist": {
+    "message": "پلې لیست ډاونلوډ کړئ"
+  },
+  "popup_register_playlist": {
+    "message": "ثبتول او ډاونلوډ"
   }
 }

@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "અજ્ઞાત ક્રિયા.",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "પ્લેલિસ્ટ ડાઉનલોડ કરો"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "આ પ્લેલિસ્ટ જથ્થાબંધ ડાઉનલોડ કરો"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "સમયાંતરે મેળવવા નોંધો અને પહેલો ડાઉનલોડ શરૂ કરો"
+  },
+  "content_sending_playlist": {
+    "message": "પ્લેલિસ્ટ મેળવવાનું Windows એપને મોકલાઈ રહ્યું છે…"
+  },
+  "popup_download_playlist": {
+    "message": "પ્લેલિસ્ટ ડાઉનલોડ કરો"
+  },
+  "popup_register_playlist": {
+    "message": "નોંધો અને ડાઉનલોડ કરો"
   }
 }

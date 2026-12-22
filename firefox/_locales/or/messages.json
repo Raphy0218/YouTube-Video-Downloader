@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "ଅଜ୍ଞାତ କାର୍ଯ୍ୟ।",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "ପ୍ଲେଲିଷ୍ଟ ଡାଉନଲୋଡ୍ କରନ୍ତୁ"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "ଏହି ପ୍ଲେଲିଷ୍ଟ ସାମୂହିକ ଭାବେ ଡାଉନଲୋଡ୍ କରନ୍ତୁ"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "ସମୟାନ୍ତରରେ ଆଣିବା ପାଇଁ ପଞ୍ଜୀକରଣ କରି ପ୍ରଥମ ଡାଉନଲୋଡ୍ ଆରମ୍ଭ କରନ୍ତୁ"
+  },
+  "content_sending_playlist": {
+    "message": "ପ୍ଲେଲିଷ୍ଟ ଆଣିବା Windows ଆପ୍‌କୁ ପଠାଯାଉଛି…"
+  },
+  "popup_download_playlist": {
+    "message": "ପ୍ଲେଲିଷ୍ଟ ଡାଉନଲୋଡ୍ କରନ୍ତୁ"
+  },
+  "popup_register_playlist": {
+    "message": "ପଞ୍ଜୀକରଣ କରି ଡାଉନଲୋଡ୍ କରନ୍ତୁ"
   }
 }

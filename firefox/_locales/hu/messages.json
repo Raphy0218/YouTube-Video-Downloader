@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "Ismeretlen művelet.",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "Lejátszási lista letöltése"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "Lejátszási lista tömeges letöltése"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "Regisztrálás időszakos lekérésre és az első letöltés indítása"
+  },
+  "content_sending_playlist": {
+    "message": "Lejátszási lista lekérésének küldése a Windows-alkalmazásba…"
+  },
+  "popup_download_playlist": {
+    "message": "Lejátszási lista letöltése"
+  },
+  "popup_register_playlist": {
+    "message": "Regisztrálás és letöltés"
   }
 }

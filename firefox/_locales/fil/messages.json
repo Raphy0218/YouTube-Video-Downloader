@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "Hindi alam na operasyon.",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "I-download ang playlist"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "Maramihang i-download ang playlist na ito"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "Irehistro para sa pana-panahong pagkuha at simulan ang unang download"
+  },
+  "content_sending_playlist": {
+    "message": "Ipinapadala ang pagkuha ng playlist sa Windows app…"
+  },
+  "popup_download_playlist": {
+    "message": "I-download ang playlist"
+  },
+  "popup_register_playlist": {
+    "message": "Irehistro at i-download"
   }
 }

@@ -154,7 +154,8 @@ fn kind_of(parsed: &Parsed) -> Result<UrlKind, String> {
             _ => Err(tr("core.url_bad_video_id")),
         },
         Some("playlist") => match query_param(&parsed.query, "list") {
-            Some(id) if !id.is_empty() => Ok(UrlKind::Playlist { id }),
+            Some(id) if is_valid_playlist_id(&id) => Ok(UrlKind::Playlist { id }),
+            Some(_) => Err(tr("core.url_bad_playlist_id")),
             _ => Ok(UrlKind::Other),
         },
         Some(seg) if seg.starts_with('@') && seg.len() > 1 => Ok(UrlKind::Channel),
@@ -172,7 +173,7 @@ fn kind_of(parsed: &Parsed) -> Result<UrlKind, String> {
         _ => {
             // A watch URL can also carry a playlist; a bare list= is a playlist.
             if let Some(id) = query_param(&parsed.query, "list") {
-                if !id.is_empty() {
+                if is_valid_playlist_id(&id) {
                     return Ok(UrlKind::Playlist { id });
                 }
             }
@@ -287,4 +288,73 @@ pub fn normalize_channel_url_key(url: &str) -> String {
         }
     }
     key
+}
+
+/// Playlist ids: PL..., UU..., OL..., RD..., or the special lists
+/// (WL = Watch Later, LL = Liked videos, etc.).
+pub fn is_valid_playlist_id(id: &str) -> bool {
+    (2..=64).contains(&id.len())
+        && id
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
+}
+
+/// Extract a playlist id from any YouTube URL carrying `list=`
+/// (playlist page or watch page inside a playlist).
+pub fn extract_playlist_id(url: &str) -> Option<String> {
+    let parsed = parse_url(url).ok()?;
+    if !is_youtube_host(&parsed.host) {
+        return None;
+    }
+    let id = query_param(&parsed.query, "list")?;
+    if is_valid_playlist_id(&id) {
+        Some(id)
+    } else {
+        None
+    }
+}
+
+pub fn is_playlist_url(url: &str) -> bool {
+    matches!(validate_youtube_url(url), Ok(UrlKind::Playlist { .. }))
+}
+
+/// Canonical playlist URL for a playlist id.
+pub fn playlist_url(playlist_id: &str) -> String {
+    format!("https://www.youtube.com/playlist?list={}", playlist_id)
+}
+
+/// Normalize any playlist-carrying URL to the canonical playlist page URL.
+pub fn normalize_playlist_url(url: &str) -> String {
+    match extract_playlist_id(url) {
+        Some(id) => playlist_url(&id),
+        None => url.trim().to_string(),
+    }
+}
+
+/// Normalize a registration URL for duplicate comparison (channel or playlist).
+pub fn normalize_registration_url_key(url: &str) -> String {
+    if let Some(id) = extract_playlist_id(url) {
+        if is_playlist_url(url) {
+            return format!("playlist:{}", id);
+        }
+    }
+    normalize_channel_url_key(url)
+}
+
+/// Channel base URL without tab suffix (for /shorts, /streams tabs).
+pub fn channel_base_url(url: &str) -> Option<String> {
+    if !is_channel_url(url) {
+        return None;
+    }
+    let trimmed = url.trim().trim_end_matches('/');
+    let base = trimmed.split('?').next().unwrap_or(trimmed);
+    let mut base = base.trim_end_matches('/').to_string();
+    for tab in CHANNEL_TABS {
+        let suffix = format!("/{}", tab);
+        if base.to_ascii_lowercase().ends_with(&suffix) {
+            base.truncate(base.len() - suffix.len());
+            break;
+        }
+    }
+    Some(base)
 }

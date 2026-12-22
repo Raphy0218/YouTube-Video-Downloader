@@ -2,16 +2,16 @@
 //!
 //! Original implementation. Layout spirit (simple/detail toggle, big start
 //! button) is inspired by common downloader UX; no copied assets/branding.
-//! Lawful use only: no cookie handling, no DRM/access-control bypass.
+//! Lawful use only: login cookies are the user's own and stay on this PC;
+//! no DRM/access-control bypass.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::mpsc::{channel, Receiver, Sender};
 use std::sync::Arc;
-use std::time::{Duration, Instant, SystemTime};
+use std::time::{Duration, Instant};
 
 use eframe::egui;
 use yvd_core::*;
@@ -68,6 +68,15 @@ fn folder_label(f: FolderStructure) -> String {
         FolderStructure::ByChannel => tr("opt.folder_by_channel"),
         FolderStructure::ByChannelYear => tr("opt.folder_by_channel_year"),
     }
+}
+fn auth_mode_label(m: AuthMode) -> String {
+    m.label()
+}
+fn cookie_browser_label(b: CookieBrowser) -> String {
+    b.label()
+}
+fn folder_name_mode_label(m: FolderNameMode) -> String {
+    m.label()
 }
 fn existing_label(e: ExistingPolicy) -> String {
     match e {
@@ -180,16 +189,6 @@ fn fmt_rfc3339_local(s: &Option<String>) -> String {
 fn now_rfc3339() -> String {
     chrono::Utc::now().to_rfc3339()
 }
-static ID_COUNTER: AtomicU64 = AtomicU64::new(0);
-fn unique_id(prefix: &str) -> String {
-    let n = ID_COUNTER.fetch_add(1, Ordering::Relaxed);
-    let t = SystemTime::now()
-        .duration_since(SystemTime::UNIX_EPOCH)
-        .map(|d| d.as_millis())
-        .unwrap_or(0);
-    format!("{prefix}-{t:x}-{n:x}")
-}
-
 /// Social links shown at the bottom of the left navigation.
 const GITHUB_URL: &str = "https://github.com/Raphy0218/YouTube-Video-Downloader";
 const HUGGINGFACE_URL: &str = "https://huggingface.co/Raphy0218/YouTube-Video-Downloader";
@@ -285,11 +284,14 @@ enum TargetKind {
     Video,
     Channel,
     Periodic,
+    Playlist,
+    PlaylistPeriodic,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum SettingsCategory {
     General,
+    Login,
     Download,
     Quality,
     Save,
@@ -304,6 +306,7 @@ impl SettingsCategory {
     fn label(self) -> String {
         match self {
             SettingsCategory::General => tr("settings_cat.general"),
+            SettingsCategory::Login => tr("settings_cat.login"),
             SettingsCategory::Download => tr("settings_cat.download"),
             SettingsCategory::Quality => tr("settings_cat.quality"),
             SettingsCategory::Save => tr("settings_cat.save"),
@@ -315,8 +318,9 @@ impl SettingsCategory {
             SettingsCategory::Diagnostics => tr("settings_cat.diagnostics"),
         }
     }
-    const ALL: [SettingsCategory; 10] = [
+    const ALL: [SettingsCategory; 11] = [
         SettingsCategory::General,
+        SettingsCategory::Login,
         SettingsCategory::Download,
         SettingsCategory::Quality,
         SettingsCategory::Save,
@@ -335,7 +339,7 @@ enum Msg {
         result: Result<VideoInfo, String>,
         thumb: Option<(usize, usize, Vec<u8>)>,
     },
-    ChannelPreview(Result<Vec<ChannelEntry>, String>),
+    ChannelPreview(Result<CollectionInfo, String>),
     JobProgress {
         id: String,
         percent: f32,
@@ -353,7 +357,7 @@ enum Msg {
         result: Result<String, String>,
     },
     Expand {
-        entries: Vec<ChannelEntry>,
+        collection: CollectionInfo,
         source: JobSource,
         registration_id: Option<String>,
         label: String,
@@ -378,6 +382,7 @@ struct App {
     tx: Sender<Msg>,
     rx: Receiver<Msg>,
     running: HashMap<String, Arc<StopSignal>>,
+    queue_visible_limit: usize,
     dirty: bool,
     last_save: Instant,
     message: String,
@@ -399,12 +404,14 @@ struct App {
 
     // channel screen
     channel_url: String,
+    channel_collection: Option<CollectionInfo>,
     channel_entries: Vec<(ChannelEntry, bool)>,
     channel_loading: bool,
     channel_error: Option<String>,
     exclude_downloaded: bool,
 
     // periodic screen
+    periodic_kind: RegistrationKind,
     periodic_url: String,
     periodic_name: String,
     periodic_interval: u32,
@@ -468,10 +475,19 @@ impl App {
             state,
             history,
             tab,
-            settings_category: SettingsCategory::General,
+            settings_category: match std::env::var("YVD_START_SETTINGS")
+                .unwrap_or_default()
+                .to_ascii_lowercase()
+                .as_str()
+            {
+                "login" => SettingsCategory::Login,
+                "save" => SettingsCategory::Save,
+                _ => SettingsCategory::General,
+            },
             tx,
             rx,
             running: HashMap::new(),
+            queue_visible_limit: 50,
             dirty: true,
             last_save: Instant::now(),
             message: String::new(),
@@ -489,10 +505,12 @@ impl App {
             thumb_texture: None,
             pending_thumb: None,
             channel_url: String::new(),
+            channel_collection: None,
             channel_entries: Vec::new(),
             channel_loading: false,
             channel_error: None,
             exclude_downloaded: true,
+            periodic_kind: RegistrationKind::Channel,
             periodic_url: String::new(),
             periodic_name: String::new(),
             periodic_interval: 24,
@@ -620,11 +638,10 @@ impl App {
         self.info_loading = true;
         self.info_error = None;
         self.fetched_url = url.clone();
+        let settings_snapshot = self.state.settings.clone();
         let tx = self.tx.clone();
         std::thread::spawn(move || {
-            let engine = YtDlpEngine {
-                exe_path: engine_path,
-            };
+            let engine = YtDlpEngine::with_settings(engine_path, &settings_snapshot);
             let result = engine.fetch_info(&url).map_err(|e| {
                 trf(
                     "msg.error_with_kind",
@@ -651,12 +668,11 @@ impl App {
         };
         self.channel_loading = true;
         self.channel_error = None;
+        let settings_snapshot = self.state.settings.clone();
         let tx = self.tx.clone();
         std::thread::spawn(move || {
-            let engine = YtDlpEngine {
-                exe_path: engine_path,
-            };
-            let result = engine.list_channel(&url, 200).map_err(|e| {
+            let engine = YtDlpEngine::with_settings(engine_path, &settings_snapshot);
+            let result = engine.list_collection(&url, 200).map_err(|e| {
                 trf(
                     "msg.error_with_kind",
                     &[("kind", error_kind_label(e.kind)), ("message", e.message)],
@@ -685,15 +701,14 @@ impl App {
             self.set_message(tr("msg.engine_not_found_channel"));
             return;
         };
+        let settings_snapshot = self.state.settings.clone();
         let tx = self.tx.clone();
         std::thread::spawn(move || {
-            let engine = YtDlpEngine {
-                exe_path: engine_path,
-            };
-            match engine.list_channel(&url, 200) {
-                Ok(entries) => {
+            let engine = YtDlpEngine::with_settings(engine_path, &settings_snapshot);
+            match engine.list_collection(&url, 500) {
+                Ok(collection) => {
                     let _ = tx.send(Msg::Expand {
-                        entries,
+                        collection,
                         source,
                         registration_id,
                         label,
@@ -796,11 +811,10 @@ impl App {
             self.running.insert(job_id.clone(), stop.clone());
             let paths = self.paths.clone();
             let settings = self.state.settings.clone();
+            let settings_snapshot = settings.clone();
             let tx = self.tx.clone();
             std::thread::spawn(move || {
-                let engine = YtDlpEngine {
-                    exe_path: engine_path,
-                };
+                let engine = YtDlpEngine::with_settings(engine_path, &settings_snapshot);
                 let tx2 = tx.clone();
                 let jid = job_id.clone();
                 let progress = move |p: Progress| {
@@ -892,15 +906,17 @@ impl App {
                 Msg::ChannelPreview(result) => {
                     self.channel_loading = false;
                     match result {
-                        Ok(entries) => {
+                        Ok(collection) => {
                             let archive = &self.state.archive;
-                            self.channel_entries = entries
-                                .into_iter()
+                            self.channel_entries = collection
+                                .entries
+                                .iter()
                                 .map(|e| {
                                     let checked = !archive.contains(&e.video_id);
-                                    (e, checked)
+                                    (e.clone(), checked)
                                 })
                                 .collect();
+                            self.channel_collection = Some(collection);
                             self.set_message(trf(
                                 "msg.channel_fetched",
                                 &[("count", self.channel_entries.len().to_string())],
@@ -996,7 +1012,7 @@ impl App {
                     self.refresh_ffmpeg();
                 }
                 Msg::Expand {
-                    entries,
+                    collection,
                     source,
                     registration_id,
                     label,
@@ -1004,8 +1020,9 @@ impl App {
                     if let Some(rid) = &registration_id {
                         self.expanding_regs.remove(rid);
                     }
-                    let count = expand_channel_jobs(
-                        &entries,
+                    let fetched = collection.entries.len();
+                    let count = expand_collection_jobs(
+                        &collection,
                         &mut self.state,
                         source,
                         registration_id.as_deref(),
@@ -1026,7 +1043,7 @@ impl App {
                         &[
                             ("label", label.clone()),
                             ("count", count.to_string()),
-                            ("fetched", entries.len().to_string()),
+                            ("fetched", fetched.to_string()),
                         ],
                     ));
                     self.mark_dirty();
@@ -1768,7 +1785,15 @@ impl App {
                 .then(jb.priority.cmp(&ja.priority))
                 .then(ja.created_at.cmp(&jb.created_at))
         });
-        let jobs: Vec<Job> = order.iter().map(|&i| self.state.queue[i].clone()).collect();
+        // Cap rendered rows: laying out hundreds of job cards every frame
+        // made the whole app crawl. Running/queued jobs sort first, so the
+        // cap hides only finished history unless the user expands it.
+        let total = order.len();
+        let shown = total.min(self.queue_visible_limit);
+        let jobs: Vec<Job> = order[..shown]
+            .iter()
+            .map(|&i| self.state.queue[i].clone())
+            .collect();
         for job in jobs {
             egui::Frame::group(ui.style()).show(ui, |ui| {
                 ui.horizontal(|ui| {
@@ -1900,6 +1925,18 @@ impl App {
             });
             ui.add_space(4.0);
         }
+        if shown < total {
+            let remaining = total - shown;
+            if ui
+                .button(trf(
+                    "queue.show_more",
+                    &[("count", remaining.to_string())],
+                ))
+                .clicked()
+            {
+                self.queue_visible_limit += 100;
+            }
+        }
     }
 
     // -- download screen -------------------------------------------------------
@@ -1918,6 +1955,7 @@ impl App {
             if pasted {
                 match validate_youtube_url(self.url.trim()) {
                     Ok(UrlKind::Channel) => self.target = TargetKind::Channel,
+                    Ok(UrlKind::Playlist { .. }) => self.target = TargetKind::Playlist,
                     Ok(UrlKind::Video { .. }) => self.target = TargetKind::Video,
                     _ => {}
                 }
@@ -1987,6 +2025,16 @@ impl App {
                 &mut self.target,
                 TargetKind::Periodic,
                 tr("download.target_periodic"),
+            );
+            ui.selectable_value(
+                &mut self.target,
+                TargetKind::Playlist,
+                tr("download.target_playlist"),
+            );
+            ui.selectable_value(
+                &mut self.target,
+                TargetKind::PlaylistPeriodic,
+                tr("download.target_playlist_periodic"),
             );
         });
 
@@ -2128,6 +2176,8 @@ impl App {
             TargetKind::Video => tr("download.start_video"),
             TargetKind::Channel => tr("download.start_channel"),
             TargetKind::Periodic => tr("download.start_periodic"),
+            TargetKind::Playlist => tr("download.start_playlist"),
+            TargetKind::PlaylistPeriodic => tr("download.start_playlist_periodic"),
         };
         let btn = egui::Button::new(
             egui::RichText::new(start_label)
@@ -2190,6 +2240,7 @@ impl App {
                     if self.fetched_url == url {
                         job.title = info.title.clone();
                         job.channel = info.channel.clone();
+                        job.channel_handle = info.channel_handle.clone();
                         job.video_id = Some(info.id.clone());
                     }
                 }
@@ -2220,6 +2271,25 @@ impl App {
                     tr("msg.periodic_label"),
                 );
             }
+            TargetKind::Playlist => {
+                self.set_message(tr("msg.fetching_playlist_list"));
+                self.spawn_expand(url, JobSource::Channel, None, tr("msg.playlist_bulk_label"));
+            }
+            TargetKind::PlaylistPeriodic => {
+                let rid = self.register_periodic(
+                    &url,
+                    "",
+                    self.state.settings.periodic_default_interval_hours,
+                    true,
+                );
+                self.set_message(tr("msg.periodic_registered_starting"));
+                self.spawn_expand(
+                    url,
+                    JobSource::Periodic,
+                    Some(rid),
+                    tr("msg.periodic_label"),
+                );
+            }
         }
     }
 
@@ -2231,7 +2301,13 @@ impl App {
         interval_hours: u32,
         enabled: bool,
     ) -> String {
-        if let Some(reg) = self.state.channels.iter_mut().find(|c| c.url == url) {
+        let key = normalize_registration_url_key(url);
+        if let Some(reg) = self
+            .state
+            .channels
+            .iter_mut()
+            .find(|c| normalize_registration_url_key(&c.url) == key)
+        {
             reg.interval_hours = interval_hours;
             reg.enabled = enabled;
             reg.format = self.state.settings.format.clone();
@@ -2243,26 +2319,18 @@ impl App {
             self.mark_dirty();
             return id;
         }
-        let id = unique_id("reg");
         let now = chrono::Utc::now();
-        self.state.channels.push(ChannelRegistration {
-            id: id.clone(),
-            name: if name.is_empty() {
-                url.to_string()
-            } else {
-                name.to_string()
-            },
-            url: url.to_string(),
-            channel_id: None,
-            interval_hours,
-            enabled,
-            last_checked_at: None,
-            next_check_at: Some(next_check_time(interval_hours, now).to_rfc3339()),
-            last_downloaded_at: None,
-            save_dir: self.state.settings.save_dir.clone(),
-            format: self.state.settings.format.clone(),
-            created_at: now.to_rfc3339(),
-        });
+        let mut reg = ChannelRegistration::new(url.to_string(), &self.state.settings);
+        if !name.is_empty() {
+            reg.name = name.to_string();
+        }
+        reg.interval_hours = interval_hours;
+        reg.enabled = enabled;
+        reg.next_check_at = Some(next_check_time(interval_hours, now).to_rfc3339());
+        reg.save_dir = self.state.settings.save_dir.clone();
+        reg.format = self.state.settings.format.clone();
+        let id = reg.id.clone();
+        self.state.channels.push(reg);
         self.mark_dirty();
         id
     }
@@ -2284,13 +2352,25 @@ fn status_color(s: JobStatus) -> egui::Color32 {
 
 impl App {
     fn ui_channel(&mut self, ui: &mut egui::Ui) {
-        section(ui, &tr("channel.title"));
-        ui.label(tr("channel.description"));
+        let is_playlist = is_playlist_url(self.channel_url.trim());
+        if is_playlist {
+            section(ui, &tr("channel.playlist_title"));
+            ui.label(tr("channel.playlist_description"));
+        } else {
+            section(ui, &tr("channel.title"));
+            ui.label(tr("channel.description"));
+        }
         ui.add_sized(
             [ui.available_width(), 28.0],
-            egui::TextEdit::singleline(&mut self.channel_url)
-                .hint_text("https://www.youtube.com/@channel"),
+            egui::TextEdit::singleline(&mut self.channel_url).hint_text(
+                "https://www.youtube.com/@channel  /  https://www.youtube.com/playlist?list=PL...",
+            ),
         );
+        if let Some(collection) = &self.channel_collection {
+            if !collection.title.is_empty() {
+                ui.label(egui::RichText::new(&collection.title).strong().size(15.0));
+            }
+        }
         ui.horizontal(|ui| {
             if ui
                 .add_enabled(
@@ -2394,7 +2474,10 @@ impl App {
                 })
                 .map(|(e, _)| e.clone())
                 .collect();
-            let count = expand_channel_jobs(&entries, &mut self.state, JobSource::Channel, None);
+            let mut collection = self.channel_collection.clone().unwrap_or_default();
+            collection.entries = entries;
+            let count =
+                expand_collection_jobs(&collection, &mut self.state, JobSource::Channel, None);
             self.set_message(trf(
                 "msg.channel_added_count",
                 &[("count", count.to_string())],
@@ -2408,13 +2491,38 @@ impl App {
     fn ui_periodic(&mut self, ui: &mut egui::Ui) {
         section(ui, &tr("periodic.title"));
         ui.label(tr("periodic.description"));
-        labeled(ui, &tr("periodic.channel_url"), |ui| {
-            ui.add_sized(
-                [420.0, 20.0],
-                egui::TextEdit::singleline(&mut self.periodic_url)
-                    .hint_text("https://www.youtube.com/@channel"),
+        labeled(ui, &tr("periodic.kind"), |ui| {
+            ui.selectable_value(
+                &mut self.periodic_kind,
+                RegistrationKind::Channel,
+                tr("enum.registration_kind.channel"),
+            );
+            ui.selectable_value(
+                &mut self.periodic_kind,
+                RegistrationKind::Playlist,
+                tr("enum.registration_kind.playlist"),
             );
         });
+        labeled(
+            ui,
+            &if self.periodic_kind == RegistrationKind::Playlist {
+                tr("periodic.playlist_url")
+            } else {
+                tr("periodic.channel_url")
+            },
+            |ui| {
+                ui.add_sized(
+                    [420.0, 20.0],
+                    egui::TextEdit::singleline(&mut self.periodic_url).hint_text(
+                        if self.periodic_kind == RegistrationKind::Playlist {
+                            "https://www.youtube.com/playlist?list=PL..."
+                        } else {
+                            "https://www.youtube.com/@channel"
+                        },
+                    ),
+                );
+            },
+        );
         labeled(ui, &tr("periodic.name_optional"), |ui| {
             ui.add_sized(
                 [320.0, 20.0],
@@ -2441,8 +2549,12 @@ impl App {
         });
         if ui.button(tr("periodic.register")).clicked() {
             let url = self.periodic_url.trim().to_string();
+            let kind_ok = match self.periodic_kind {
+                RegistrationKind::Channel => is_channel_url(&url),
+                RegistrationKind::Playlist => is_playlist_url(&url),
+            };
             match validate_youtube_url(&url) {
-                Ok(_) => {
+                Ok(_) if kind_ok => {
                     let name = self.periodic_name.clone();
                     let rid = self.register_periodic(
                         &url,
@@ -2460,6 +2572,7 @@ impl App {
                     self.periodic_url.clear();
                     self.periodic_name.clear();
                 }
+                Ok(_) => self.set_message(tr("core.native_not_playlist_url")),
                 Err(e) => self.set_message(e),
             }
         }
@@ -2474,6 +2587,7 @@ impl App {
             egui::Frame::group(ui.style()).show(ui, |ui| {
                 ui.horizontal(|ui| {
                     ui.label(egui::RichText::new(&reg.name).strong());
+                    ui.label(egui::RichText::new(reg.kind.label()).weak().small());
                     let mut enabled = reg.enabled;
                     if ui.checkbox(&mut enabled, tr("periodic.enabled")).changed() {
                         if let Some(r) = self.state.channels.iter_mut().find(|c| c.id == reg.id) {
@@ -2590,13 +2704,13 @@ impl App {
             ui.label(tr("history.empty"));
             return;
         }
-        let entries: Vec<HistoryEntry> = self.history.iter().rev().cloned().collect();
+        let total = self.history.len();
         let row_height = 52.0;
         egui::ScrollArea::vertical()
             .max_height((ui.available_height() - 20.0).max(160.0))
-            .show_rows(ui, row_height, entries.len(), |ui, range| {
+            .show_rows(ui, row_height, total, |ui, range| {
                 for i in range {
-                    let e = &entries[i];
+                    let e = &self.history[total - 1 - i];
                     ui.horizontal(|ui| {
                         ui.vertical(|ui| {
                             ui.label(egui::RichText::new(&e.title).strong());
@@ -3126,8 +3240,114 @@ impl App {
                     open_in_explorer(&self.paths.data_dir);
                 }
             }
+            SettingsCategory::Login => {
+                section(ui, &tr("login.title"));
+                ui.label(tr("login.description"));
+                ui.add_space(4.0);
+                labeled(ui, &tr("login.method"), |ui| {
+                    let mut v = self.state.settings.auth_mode;
+                    if combo(
+                        ui,
+                        "settings-auth-mode",
+                        &mut v,
+                        &simple_options(
+                            &[AuthMode::None, AuthMode::CookiesFile, AuthMode::Browser],
+                            auth_mode_label,
+                        ),
+                    ) {
+                        self.state.settings.auth_mode = v;
+                        self.mark_dirty();
+                    }
+                });
+                match self.state.settings.auth_mode {
+                    AuthMode::CookiesFile => {
+                        labeled(ui, &tr("login.cookies_file"), |ui| {
+                            let mut path = self.state.settings.cookies_file_path.clone();
+                            if ui
+                                .add_sized([360.0, 20.0], egui::TextEdit::singleline(&mut path))
+                                .changed()
+                            {
+                                self.state.settings.cookies_file_path = path;
+                                self.mark_dirty();
+                            }
+                            if ui.button(tr("common.browse")).clicked() {
+                                if let Some(picked) = rfd::FileDialog::new()
+                                    .add_filter("cookies.txt", &["txt"])
+                                    .pick_file()
+                                {
+                                    self.state.settings.cookies_file_path =
+                                        picked.to_string_lossy().into_owned();
+                                    self.mark_dirty();
+                                }
+                            }
+                        });
+                    }
+                    AuthMode::Browser => {
+                        labeled(ui, &tr("login.browser"), |ui| {
+                            let mut v = self.state.settings.cookies_browser;
+                            if combo(
+                                ui,
+                                "settings-cookies-browser",
+                                &mut v,
+                                &simple_options(CookieBrowser::all(), cookie_browser_label),
+                            ) {
+                                self.state.settings.cookies_browser = v;
+                                self.mark_dirty();
+                            }
+                        });
+                    }
+                    AuthMode::None => {}
+                }
+                labeled(ui, &tr("login.status"), |ui| {
+                    ui.label(AuthConfig::from_settings(&self.state.settings).status_text());
+                });
+                ui.add_space(6.0);
+                ui.label(tr("login.howto"));
+                ui.add_space(4.0);
+                ui.label(
+                    egui::RichText::new(tr("login.note"))
+                        .color(egui::Color32::from_rgb(220, 160, 40)),
+                );
+                ui.add_space(4.0);
+                ui.label(
+                    egui::RichText::new(tr("login.no_password_note"))
+                        .weak()
+                        .small(),
+                );
+            }
             SettingsCategory::Download => {
                 section(ui, &tr("settings_cat.download"));
+                ui.horizontal(|ui| {
+                    ui.add_sized([190.0, 20.0], egui::Label::new(""));
+                    let mut v = self.state.settings.channel_include_shorts;
+                    if ui.checkbox(&mut v, tr("settings.include_shorts")).changed() {
+                        self.state.settings.channel_include_shorts = v;
+                        self.mark_dirty();
+                    }
+                });
+                ui.horizontal(|ui| {
+                    ui.add_sized([190.0, 20.0], egui::Label::new(""));
+                    let mut v = self.state.settings.channel_include_streams;
+                    if ui
+                        .checkbox(&mut v, tr("settings.include_streams"))
+                        .changed()
+                    {
+                        self.state.settings.channel_include_streams = v;
+                        self.mark_dirty();
+                    }
+                });
+                ui.horizontal(|ui| {
+                    ui.add_sized([190.0, 20.0], egui::Label::new(""));
+                    let mut v = self.state.settings.live_from_start;
+                    if ui
+                        .checkbox(&mut v, tr("settings.live_from_start"))
+                        .changed()
+                    {
+                        self.state.settings.live_from_start = v;
+                        self.mark_dirty();
+                    }
+                });
+                ui.label(egui::RichText::new(tr("settings.live_note")).weak().small());
                 self.detail_extra_controls(ui, "settings-dl");
             }
             SettingsCategory::Quality => {
@@ -3171,6 +3391,37 @@ impl App {
                         self.mark_dirty();
                     }
                 });
+                labeled(ui, &tr("settings.folder_name_mode"), |ui| {
+                    let mut v = self.state.settings.folder_name_mode;
+                    if combo(
+                        ui,
+                        "settings-folder-name-mode",
+                        &mut v,
+                        &simple_options(
+                            &[FolderNameMode::ChannelName, FolderNameMode::Handle],
+                            folder_name_mode_label,
+                        ),
+                    ) {
+                        self.state.settings.folder_name_mode = v;
+                        self.mark_dirty();
+                    }
+                });
+                ui.horizontal(|ui| {
+                    ui.add_sized([190.0, 20.0], egui::Label::new(""));
+                    let mut group = self.state.settings.group_single_by_channel;
+                    if ui
+                        .checkbox(&mut group, tr("settings.group_single"))
+                        .changed()
+                    {
+                        self.state.settings.group_single_by_channel = group;
+                        self.mark_dirty();
+                    }
+                });
+                ui.label(
+                    egui::RichText::new(tr("settings.group_note"))
+                        .weak()
+                        .small(),
+                );
                 labeled(ui, &tr("detail.filename_template"), |ui| {
                     let mut t = self.state.settings.filename_template.clone();
                     if ui
@@ -3595,7 +3846,15 @@ impl eframe::App for App {
             });
         }
 
-        ctx.request_repaint_after(Duration::from_millis(500));
+        // Repaint fast only while something is actually moving; when idle
+        // a 1s tick is enough for heartbeat/inbox/scheduler and keeps CPU
+        // near zero instead of redrawing the whole window twice a second.
+        let active = !self.running.is_empty()
+            || self.info_loading
+            || self.channel_loading
+            || !self.expanding_regs.is_empty()
+            || self.engine_busy.is_some();
+        ctx.request_repaint_after(Duration::from_millis(if active { 250 } else { 1000 }));
     }
 
     fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {

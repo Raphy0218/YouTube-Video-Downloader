@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "မသိသော လုပ်ဆောင်ချက်။",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "playlist ဒေါင်းလုဒ်ပါ"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "ဤ playlist ကို အများအပြား ဒေါင်းလုဒ်ပါ"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "အချိန်မှန် ရယူမှုအတွက် မှတ်ပုံတင်ပြီး ပထမ ဒေါင်းလုဒ် စတင်ပါ"
+  },
+  "content_sending_playlist": {
+    "message": "playlist ရယူမှုကို Windows အက်ပ်သို့ ပို့နေသည်…"
+  },
+  "popup_download_playlist": {
+    "message": "playlist ဒေါင်းလုဒ်ပါ"
+  },
+  "popup_register_playlist": {
+    "message": "မှတ်ပုံတင်ပြီး ဒေါင်းလုဒ်ပါ"
   }
 }

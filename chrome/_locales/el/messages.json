@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "Άγνωστη λειτουργία.",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "Λήψη λίστας αναπαραγωγής"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "Μαζική λήψη αυτής της λίστας αναπαραγωγής"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "Καταχώριση για περιοδική λήψη και έναρξη πρώτης λήψης"
+  },
+  "content_sending_playlist": {
+    "message": "Αποστολή λήψης λίστας αναπαραγωγής στην εφαρμογή Windows…"
+  },
+  "popup_download_playlist": {
+    "message": "Λήψη λίστας αναπαραγωγής"
+  },
+  "popup_register_playlist": {
+    "message": "Καταχώριση και λήψη"
   }
 }

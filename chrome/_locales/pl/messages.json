@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "Nieznana operacja.",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "Pobierz playlistę"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "Pobierz tę playlistę masowo"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "Zarejestruj do okresowego pobierania i rozpocznij pierwsze pobieranie"
+  },
+  "content_sending_playlist": {
+    "message": "Wysyłanie pobierania playlisty do aplikacji Windows…"
+  },
+  "popup_download_playlist": {
+    "message": "Pobierz playlistę"
+  },
+  "popup_register_playlist": {
+    "message": "Zarejestruj i pobierz"
   }
 }

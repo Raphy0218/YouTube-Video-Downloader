@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "Unknown operation.",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "Download playlist"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "Download this playlist in bulk"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "Register for periodic fetching and start the first download"
+  },
+  "content_sending_playlist": {
+    "message": "Sending the playlist fetch to the Windows app…"
+  },
+  "popup_download_playlist": {
+    "message": "Download playlist"
+  },
+  "popup_register_playlist": {
+    "message": "Register & download"
   }
 }

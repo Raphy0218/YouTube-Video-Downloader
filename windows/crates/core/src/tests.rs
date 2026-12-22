@@ -616,18 +616,21 @@ fn native_handle_register_and_expand() {
             title: "old".into(),
             url: watch_url("archived001"),
             duration_secs: None,
+            ..Default::default()
         },
         ChannelEntry {
             video_id: "newvideo001".into(),
             title: "new".into(),
             url: watch_url("newvideo001"),
             duration_secs: Some(60.0),
+            ..Default::default()
         },
         ChannelEntry {
             video_id: "newvideo001".into(),
             title: "dup".into(),
             url: watch_url("newvideo001"),
             duration_secs: None,
+            ..Default::default()
         },
     ];
     let added = expand_channel_jobs(
@@ -1114,4 +1117,306 @@ fn job_temp_dir_relative_resolves_next_to_exe() {
         paths.temp_root.join(&job.id)
     );
     let _ = std::fs::remove_dir_all(&paths.data_dir);
+}
+
+// ---------- v1.1.0: login / playlist / folder grouping ----------
+
+#[test]
+fn url_playlist_forms() {
+    assert_eq!(
+        validate_youtube_url("https://www.youtube.com/playlist?list=PLabcDEF123_-"),
+        Ok(UrlKind::Playlist {
+            id: "PLabcDEF123_-".to_string()
+        })
+    );
+    assert!(is_playlist_url(
+        "https://www.youtube.com/playlist?list=UUabcDEF123"
+    ));
+    // Watch URL inside a playlist is a video, but carries the playlist id.
+    assert_eq!(
+        extract_playlist_id("https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=PLxyz123"),
+        Some("PLxyz123".to_string())
+    );
+    assert!(!is_playlist_url(
+        "https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=PLxyz123"
+    ));
+    assert_eq!(
+        normalize_playlist_url("https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=PLxyz123"),
+        "https://www.youtube.com/playlist?list=PLxyz123"
+    );
+    assert!(validate_youtube_url("https://www.youtube.com/playlist?list=!!bad!!").is_err());
+    assert_eq!(
+        normalize_registration_url_key("https://www.youtube.com/playlist?list=PLxyz123"),
+        "playlist:PLxyz123"
+    );
+}
+
+#[test]
+fn folder_name_modes_and_sanitize() {
+    assert_eq!(
+        channel_folder_name(FolderNameMode::ChannelName, "My Channel", "@mych", "UC123"),
+        "My Channel"
+    );
+    assert_eq!(
+        channel_folder_name(FolderNameMode::Handle, "My Channel", "@mych", "UC123"),
+        "@mych"
+    );
+    assert_eq!(
+        channel_folder_name(FolderNameMode::Handle, "My Channel", "mych", "UC123"),
+        "@mych"
+    );
+    // Fallbacks: handle missing -> channel name; both missing -> id.
+    assert_eq!(
+        channel_folder_name(FolderNameMode::Handle, "My Channel", "", "UC123"),
+        "My Channel"
+    );
+    assert_eq!(
+        channel_folder_name(FolderNameMode::ChannelName, "", "", "UC123"),
+        "UC123"
+    );
+    assert_eq!(
+        playlist_folder_name("My / List: 2026", "PL123"),
+        "My _ List_ 2026"
+    );
+    assert_eq!(playlist_folder_name("", "PL123"), "PL123");
+    assert_eq!(sanitize_folder_name("CON"), "CON_");
+    assert_eq!(sanitize_folder_name("name..."), "name");
+    assert!(sanitize_folder_name(&"a".repeat(200)).chars().count() <= 80);
+    assert_eq!(sanitize_folder_name(""), "");
+}
+
+#[test]
+fn auth_config_args_and_validation() {
+    let none = AuthConfig::default();
+    assert!(none.engine_args().is_empty());
+    assert!(none.validate().is_ok());
+
+    let browser = AuthConfig {
+        mode: AuthMode::Browser,
+        cookies_file_path: String::new(),
+        cookies_browser: CookieBrowser::Firefox,
+    };
+    assert_eq!(
+        browser.engine_args(),
+        vec!["--cookies-from-browser".to_string(), "firefox".to_string()]
+    );
+    assert!(browser.validate().is_ok());
+
+    let missing = AuthConfig {
+        mode: AuthMode::CookiesFile,
+        cookies_file_path: "/definitely/not/here/cookies.txt".to_string(),
+        cookies_browser: CookieBrowser::Chrome,
+    };
+    assert!(missing.validate().is_err());
+    assert_eq!(missing.engine_args()[0], "--cookies");
+
+    let unset = AuthConfig {
+        mode: AuthMode::CookiesFile,
+        ..AuthConfig::default()
+    };
+    assert!(unset.validate().is_err());
+
+    // Existing file passes; contents are never read by the app.
+    let dir = std::env::temp_dir().join(generate_id("yvd-cookies"));
+    std::fs::create_dir_all(&dir).unwrap();
+    let file = dir.join("cookies.txt");
+    std::fs::write(&file, "# Netscape HTTP Cookie File\n").unwrap();
+    let ok = AuthConfig {
+        mode: AuthMode::CookiesFile,
+        cookies_file_path: file.to_string_lossy().into_owned(),
+        cookies_browser: CookieBrowser::Chrome,
+    };
+    assert!(ok.validate().is_ok());
+    let _ = std::fs::remove_dir_all(&dir);
+
+    assert_eq!(
+        CookieBrowser::from_yt_dlp_name("brave"),
+        Some(CookieBrowser::Brave)
+    );
+    assert_eq!(CookieBrowser::from_yt_dlp_name("netscape"), None);
+}
+
+#[test]
+fn settings_and_registration_backward_compat() {
+    // Old settings.json without v1.1.0 fields loads with defaults.
+    let old = r#"{"save_dir":"downloads","mode":"simple"}"#;
+    let settings: Settings = serde_json::from_str(old).unwrap();
+    assert_eq!(settings.auth_mode, AuthMode::None);
+    assert_eq!(settings.folder_name_mode, FolderNameMode::ChannelName);
+    assert!(!settings.group_single_by_channel);
+
+    // Old channel registration without kind defaults to Channel.
+    let old_reg = r#"{"id":"r1","name":"@ch","url":"https://www.youtube.com/@ch"}"#;
+    let reg: ChannelRegistration = serde_json::from_str(old_reg).unwrap();
+    assert_eq!(reg.kind, RegistrationKind::Channel);
+    assert_eq!(reg.playlist_id, None);
+
+    // New playlist registration round-trips.
+    let reg = ChannelRegistration::new(
+        "https://www.youtube.com/playlist?list=PLxyz123",
+        &Settings::default(),
+    );
+    assert_eq!(reg.kind, RegistrationKind::Playlist);
+    assert_eq!(reg.playlist_id.as_deref(), Some("PLxyz123"));
+}
+
+#[test]
+fn native_playlist_ops_and_group_folder() {
+    let mut state = AppState::default();
+    let mut req = native_req(
+        OP_REGISTER_PLAYLIST,
+        Some("https://www.youtube.com/playlist?list=PLxyz123"),
+    );
+    req.playlist_id = Some("PLxyz123".to_string());
+    let handling = handle_native_request(&req, &mut state);
+    assert_eq!(handling.response.status, "started");
+    assert_eq!(state.channels.len(), 1);
+    assert_eq!(state.channels[0].kind, RegistrationKind::Playlist);
+    let rid = handling.expand_channel.unwrap().registration_id.unwrap();
+
+    // Mismatched playlist id is rejected.
+    let mut bad = native_req(
+        OP_DOWNLOAD_PLAYLIST,
+        Some("https://www.youtube.com/playlist?list=PLxyz123"),
+    );
+    bad.playlist_id = Some("PLother999".to_string());
+    assert!(validate_request(&bad).is_err());
+
+    let collection = CollectionInfo {
+        kind: RegistrationKind::Playlist,
+        id: "PLxyz123".to_string(),
+        title: "My List".to_string(),
+        channel: "Chan".to_string(),
+        channel_handle: "@chan".to_string(),
+        entries: vec![ChannelEntry {
+            video_id: "newvideo001".into(),
+            title: "song".into(),
+            url: watch_url("newvideo001"),
+            ..Default::default()
+        }],
+    };
+    let added = expand_collection_jobs(&collection, &mut state, JobSource::Periodic, Some(&rid));
+    assert_eq!(added, 1);
+    assert_eq!(state.queue[0].group_folder.as_deref(), Some("My List"));
+    assert_eq!(state.channels[0].name, "My List");
+
+    // Channel collection groups by handle when so configured.
+    state.settings.folder_name_mode = FolderNameMode::Handle;
+    let collection = CollectionInfo {
+        kind: RegistrationKind::Channel,
+        id: "UC123".to_string(),
+        title: "Chan Name - Videos".to_string(),
+        channel: "Chan Name".to_string(),
+        channel_handle: "@chan".to_string(),
+        entries: vec![ChannelEntry {
+            video_id: "newvideo002".into(),
+            title: "v".into(),
+            url: watch_url("newvideo002"),
+            ..Default::default()
+        }],
+    };
+    let added = expand_collection_jobs(&collection, &mut state, JobSource::Channel, None);
+    assert_eq!(added, 1);
+    assert_eq!(state.queue[1].group_folder.as_deref(), Some("@chan"));
+}
+
+#[test]
+fn shorts_live_urls_and_merge_dedupe() {
+    assert_eq!(
+        extract_video_id("https://www.youtube.com/shorts/abcDEF123_-"),
+        Some("abcDEF123_-".to_string())
+    );
+    assert_eq!(
+        extract_video_id("https://www.youtube.com/live/abcDEF123_-"),
+        Some("abcDEF123_-".to_string())
+    );
+    assert_eq!(
+        channel_base_url("https://www.youtube.com/@chan/shorts").as_deref(),
+        Some("https://www.youtube.com/@chan")
+    );
+    assert_eq!(
+        channel_base_url("https://www.youtube.com/@chan/streams").as_deref(),
+        Some("https://www.youtube.com/@chan")
+    );
+    let mut entries = vec![ChannelEntry {
+        video_id: "aaaaaaaaaaa".into(),
+        ..Default::default()
+    }];
+    merge_entries(
+        &mut entries,
+        vec![
+            ChannelEntry {
+                video_id: "aaaaaaaaaaa".into(),
+                ..Default::default()
+            },
+            ChannelEntry {
+                video_id: "bbbbbbbbbbb".into(),
+                live_status: "was_live".into(),
+                ..Default::default()
+            },
+        ],
+    );
+    assert_eq!(entries.len(), 2);
+    // Upcoming entries are skipped by expansion; archives are kept.
+    let mut state = AppState::default();
+    let collection = CollectionInfo {
+        kind: RegistrationKind::Channel,
+        entries: vec![
+            ChannelEntry {
+                video_id: "upcoming001".into(),
+                url: watch_url("upcoming001"),
+                live_status: "is_upcoming".into(),
+                ..Default::default()
+            },
+            ChannelEntry {
+                video_id: "archive0001".into(),
+                url: watch_url("archive0001"),
+                live_status: "was_live".into(),
+                ..Default::default()
+            },
+        ],
+        ..Default::default()
+    };
+    assert_eq!(
+        expand_collection_jobs(&collection, &mut state, JobSource::Channel, None),
+        1
+    );
+    assert_eq!(state.queue[0].video_id.as_deref(), Some("archive0001"));
+    // Settings defaults for shorts/streams/live.
+    let settings = Settings::default();
+    assert!(settings.channel_include_shorts);
+    assert!(settings.channel_include_streams);
+    assert!(settings.live_from_start);
+}
+
+// ---------- v1.1.1: login format fallback ----------
+
+#[test]
+fn selector_av1_original_falls_back() {
+    // User settings from the v1.1.0 failure report: container original,
+    // AV1 preferred, auto off. AV1 must be tried first, but the chain
+    // must relax to any codec so a video without AV1 still downloads.
+    let mut fmt = fmt_video();
+    fmt.container = Container::Original;
+    fmt.video_codec = VideoCodec::Av1;
+    fmt.audio_codec = AudioCodec::Any;
+    fmt.max_height = None;
+    fmt.max_fps = None;
+    let plan = build_format_selector(&fmt, false);
+    assert!(
+        plan.selector.starts_with("bv*[vcodec^=av01]+ba/"),
+        "{}",
+        plan.selector
+    );
+    assert!(plan.selector.contains("/bv*+ba/b"), "{}", plan.selector);
+    assert_eq!(plan.merge_output_format, None);
+}
+
+#[test]
+fn retry_without_auth_only_for_no_format_with_login() {
+    assert!(should_retry_without_auth(ErrorKind::NoFormat, true));
+    assert!(!should_retry_without_auth(ErrorKind::NoFormat, false));
+    assert!(!should_retry_without_auth(ErrorKind::Auth, true));
+    assert!(!should_retry_without_auth(ErrorKind::Network, true));
+    assert!(!should_retry_without_auth(ErrorKind::Cancelled, true));
 }

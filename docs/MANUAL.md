@@ -1,4 +1,4 @@
-# YouTube Video Downloader ユーザーマニュアル（Github v1）
+# YouTube Video Downloader ユーザーマニュアル（v1.1.0）
 
 > **Github v1変更点**: 48言語対応とソーシャルアイコン（GitHub / Hugging Face / Ko-fi）追加。内部バージョン2.1.0。
 
@@ -56,13 +56,20 @@ Windowsアプリです。Chrome / Firefox 拡張機能と連携できます。
 （例: WebMにH.264、MP4にFLAC）は、理由が表示されて選択できません。
 元のストリームを無劣化で結合できる場合はそれを優先し、不要な再エンコードはしません。
 
-## 5. チャンネル単位の取得
-「チャンネル」画面でチャンネルURLを入力し、「動画一覧を取得」を押します。
+## 5. チャンネル・再生リスト単位の取得
+「チャンネル」画面でチャンネルURLまたは再生リストURLを入力し、「動画一覧を取得」を押します。
 一覧から取得したい動画にチェックを入れて「選択した動画をキューに追加」を押します。
 取得済みの動画は自動で除外できます（動画IDで判定）。
+保存先は、チャンネルならチャンネルごとのフォルダ、再生リストなら再生リスト名の
+フォルダになります。チャンネル取得では既定でショート一覧（/shorts）と
+ライブ一覧（/streams、アーカイブ含む）も対象です（Settings → ダウンロードで
+OFF可）。ショートURL・ライブURLの単体ダウンロードもできます。配信中ライブは
+既定で最初から取得し、配信終了までダウンロードが続きます（長時間配信は
+容量に注意）。ダウンロード画面の対象選択でも再生リスト／再生リスト定期取得を
+選べます。
 
-## 6. チャンネル定期取得
-「定期取得」画面でチャンネルを登録すると、設定した間隔で新しい動画を確認し、
+## 6. チャンネル・再生リスト定期取得
+「定期取得」画面で種別（チャンネル／再生リスト）を選んで登録すると、設定した間隔で新しい動画を確認し、
 未取得のものだけを自動でキューに追加します。
 アプリが起動している間は自動で確認します。アプリを閉じている間も確認したい場合は、
 Windowsのタスクスケジューラから
@@ -98,9 +105,13 @@ Windowsのタスクスケジューラから
 自動更新確認・自動更新は設定でON/OFFできます。
 
 ## 10. 設定
-「設定」画面には 一般 / ダウンロード / 画質・音声 / 保存先 / エンジン管理 /
-自動更新 / チャンネル定期取得 / ブラウザ連携 / 履歴 / ログ・診断 の
-カテゴリがあります。設定はJSONでエクスポート/インポートできます。
+「設定」画面には 一般 / ログイン / ダウンロード / 画質・音声 / 保存先 /
+エンジン管理 / 自動更新 / チャンネル定期取得 / ブラウザ連携 / 履歴 /
+ログ・診断 のカテゴリがあります。
+ログインは cookies.txt 指定か、ブラウザからCookieを読み取る方式です
+（パスワードは保存しません。Cookieはパスワード同等の秘密情報として
+扱ってください）。保存先カテゴリで、チャンネルフォルダ名を
+「チャンネル名」か「ハンドル名（@handle）」か選べます。設定はJSONでエクスポート/インポートできます。
 
 データは `%APPDATA%\YouTubeVideoDownloader\` に保存されます。
 バックアップしたい場合はこのフォルダをコピーしてください。
@@ -114,7 +125,11 @@ YouTubeVideoDownloaderCLI.exe status
 YouTubeVideoDownloaderCLI.exe info <URL>
 YouTubeVideoDownloaderCLI.exe download <URL> [--audio] [--height 1080] [--container mp4]
 YouTubeVideoDownloaderCLI.exe channel <URL> [--limit 50] [--yes]
+YouTubeVideoDownloaderCLI.exe playlist <URL> [--limit 50] [--yes]
 YouTubeVideoDownloaderCLI.exe register-channel <URL> [--interval-hours 24]
+YouTubeVideoDownloaderCLI.exe register-playlist <URL> [--interval-hours 24]
+（ログイン: --cookies <path> / --cookies-from-browser <name> を付けると
+ その実行だけSettingsのログイン設定を上書きします）
 YouTubeVideoDownloaderCLI.exe check-scheduled
 YouTubeVideoDownloaderCLI.exe queue
 YouTubeVideoDownloaderCLI.exe history

@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "Operesheni isiyojulikana.",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "Pakua orodha ya video"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "Pakua orodha hii ya video kwa jumla"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "Sajili kwa upatikanaji uliopangwa na uanze upakuaji wa kwanza"
+  },
+  "content_sending_playlist": {
+    "message": "Inatuma upatikanaji wa orodha ya video kwenye programu ya Windows…"
+  },
+  "popup_download_playlist": {
+    "message": "Pakua orodha ya video"
+  },
+  "popup_register_playlist": {
+    "message": "Sajili na upakue"
   }
 }

@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "Operasi henteu dipikanyaho.",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "Unduh daptar puter"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "Unduh daptar puter ieu sacara seueur"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "Daptarkeun keur panyandakan rutin sareng mimitian unduhan kahiji"
+  },
+  "content_sending_playlist": {
+    "message": "Nuju ngirim panyandakan daptar puter kana aplikasi Windows…"
+  },
+  "popup_download_playlist": {
+    "message": "Unduh daptar puter"
+  },
+  "popup_register_playlist": {
+    "message": "Daptarkeun & unduh"
   }
 }

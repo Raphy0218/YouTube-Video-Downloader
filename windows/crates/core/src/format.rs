@@ -582,3 +582,65 @@ pub fn render_filename(
         .replace("{codec}", codec.unwrap_or(""));
     sanitize_filename(&rendered)
 }
+
+/// Maximum length (chars) for a grouping folder name, so deep save paths
+/// stay well under Windows path limits.
+pub const MAX_FOLDER_NAME_CHARS: usize = 80;
+
+/// Make a string safe as a single Windows folder name: invalid characters
+/// replaced, trailing dots/spaces trimmed, reserved names escaped, length
+/// capped. Returns an empty string when nothing usable remains (callers
+/// then fall back to an id).
+pub fn sanitize_folder_name(name: &str) -> String {
+    let cleaned = sanitize_filename(name);
+    if cleaned == tr("common.untitled") && name.trim().is_empty() {
+        return String::new();
+    }
+    let mut result: String = cleaned.chars().take(MAX_FOLDER_NAME_CHARS).collect();
+    result = result.trim_matches(|c| c == ' ' || c == '.').to_string();
+    result
+}
+
+/// Folder name for a channel, honoring the handle/channel-name setting.
+/// Falls back: chosen name -> other name -> channel id -> localized
+/// "unknown channel".
+pub fn channel_folder_name(
+    mode: crate::types::FolderNameMode,
+    channel_name: &str,
+    channel_handle: &str,
+    channel_id: &str,
+) -> String {
+    use crate::types::FolderNameMode;
+    let handle = channel_handle.trim();
+    let handle = if handle.is_empty() {
+        String::new()
+    } else if handle.starts_with('@') {
+        handle.to_string()
+    } else {
+        format!("@{}", handle)
+    };
+    let (first, second) = match mode {
+        FolderNameMode::Handle => (handle.as_str(), channel_name),
+        FolderNameMode::ChannelName => (channel_name, handle.as_str()),
+    };
+    for candidate in [first, second, channel_id] {
+        let name = sanitize_folder_name(candidate);
+        if !name.is_empty() {
+            return name;
+        }
+    }
+    sanitize_folder_name(&tr("core.unknown_channel"))
+}
+
+/// Folder name for a playlist: playlist title, falling back to playlist id.
+pub fn playlist_folder_name(playlist_title: &str, playlist_id: &str) -> String {
+    let name = sanitize_folder_name(playlist_title);
+    if !name.is_empty() {
+        return name;
+    }
+    let name = sanitize_folder_name(playlist_id);
+    if !name.is_empty() {
+        return name;
+    }
+    sanitize_folder_name(&tr("core.unknown_playlist"))
+}

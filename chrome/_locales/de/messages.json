@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "Unbekannte Operation.",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "Playlist herunterladen"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "Diese Playlist gesammelt herunterladen"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "Für periodisches Abrufen registrieren und ersten Download starten"
+  },
+  "content_sending_playlist": {
+    "message": "Playlist-Abruf wird an die Windows-App gesendet…"
+  },
+  "popup_download_playlist": {
+    "message": "Playlist herunterladen"
+  },
+  "popup_register_playlist": {
+    "message": "Registrieren & herunterladen"
   }
 }

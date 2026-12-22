@@ -69,7 +69,8 @@ core を GUI/CLI/Host で共有でき、エンジン分離の境界を型で守�
   `%APPDATA%\YouTubeVideoDownloader\native-host\` 配下のマニフェストで行います。
   管理者権限は不要です。
 - メッセージ: リクエストID / 操作種別（DOWNLOAD_VIDEO, DOWNLOAD_CHANNEL,
-  REGISTER_CHANNEL, GET_APP_STATUS, GET_JOB_STATUS）/ URL / 動画・チャンネルID /
+  REGISTER_CHANNEL, DOWNLOAD_PLAYLIST, REGISTER_PLAYLIST,
+  GET_APP_STATUS, GET_JOB_STATUS）/ URL / 動画・チャンネル・再生リストID /
   送信元ブラウザ / プリセットID / タイムスタンプ。
   ホストとアプリの両方で入力検証を行い、YouTubeドメイン以外のURL、
   不正なID、未知の操作は拒否します。拡張機能からコマンドやファイルパスを
@@ -99,7 +100,8 @@ core を GUI/CLI/Host で共有でき、エンジン分離の境界を型で守�
 ## セキュリティ / コンプライアンス
 - 取得は権利を有する・許可を得ているコンテンツなど適法な範囲を想定し、
   アプリ内とREADMEに明示しています。
-- DRM・アクセス制御の回避機能はありません。Cookieの収集・取り込みは行いません。
+- DRM・アクセス制御の回避機能はありません。ログインはユーザーのCookie
+  （cookies.txt指定／ブラウザから読み取り）のみで、PC内でのみ使います。
   非公開/会員限定コンテンツへの無許可アクセス手段は提供しません。
 - エンジン更新は公式リリース＋ハッシュ検証のみ。エンジンを管理者権限で実行しません。
 - Native Messaging の送信元は拡張ID固定で制限し、入力検証を必須としています。

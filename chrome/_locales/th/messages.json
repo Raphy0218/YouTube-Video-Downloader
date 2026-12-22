@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "การดำเนินการไม่ทราบ",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "ดาวน์โหลดเพลย์ลิสต์"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "ดาวน์โหลดเพลย์ลิสต์นี้แบบกลุ่ม"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "ลงทะเบียนการรับเป็นระยะและเริ่มดาวน์โหลดครั้งแรก"
+  },
+  "content_sending_playlist": {
+    "message": "กำลังส่งการรับเพลย์ลิสต์ไปยังแอป Windows…"
+  },
+  "popup_download_playlist": {
+    "message": "ดาวน์โหลดเพลย์ลิสต์"
+  },
+  "popup_register_playlist": {
+    "message": "ลงทะเบียนและดาวน์โหลด"
   }
 }

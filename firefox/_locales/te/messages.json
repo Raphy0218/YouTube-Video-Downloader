@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "తెలియని ఆపరేషన్.",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "ప్లేలిస్ట్‌ను డౌన్‌లోడ్ చేయండి"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "ఈ ప్లేలిస్ట్‌ను పెద్ద మొత్తంలో డౌన్‌లోడ్ చేయండి"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "షెడ్యూల్ చేసిన తేవడం కోసం నమోదు చేసి మొదటి డౌన్‌లోడ్‌ను ప్రారంభించండి"
+  },
+  "content_sending_playlist": {
+    "message": "ప్లేలిస్ట్ తేవడాన్ని Windows యాప్‌కు పంపుతోంది…"
+  },
+  "popup_download_playlist": {
+    "message": "ప్లేలిస్ట్‌ను డౌన్‌లోడ్ చేయండి"
+  },
+  "popup_register_playlist": {
+    "message": "నమోదు & డౌన్‌లోడ్"
   }
 }

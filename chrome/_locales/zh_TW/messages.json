@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "未知操作。",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "下載播放清單"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "批次下載此播放清單"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "註冊為排程取得並開始首次下載"
+  },
+  "content_sending_playlist": {
+    "message": "正在將播放清單取得要求傳送到 Windows 應用程式…"
+  },
+  "popup_download_playlist": {
+    "message": "下載播放清單"
+  },
+  "popup_register_playlist": {
+    "message": "註冊並下載"
   }
 }

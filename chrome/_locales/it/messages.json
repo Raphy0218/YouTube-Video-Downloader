@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "Operazione sconosciuta.",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "Scarica playlist"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "Scarica questa playlist in blocco"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "Registra per il recupero periodico e avvia il primo download"
+  },
+  "content_sending_playlist": {
+    "message": "Invio del recupero della playlist all’app Windows…"
+  },
+  "popup_download_playlist": {
+    "message": "Scarica playlist"
+  },
+  "popup_register_playlist": {
+    "message": "Registra e scarica"
   }
 }

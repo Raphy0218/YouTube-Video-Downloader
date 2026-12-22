@@ -166,6 +166,13 @@
     return null;
   }
 
+  function currentPlaylistId() {
+    const url = new URL(location.href);
+    if (url.pathname !== "/playlist") return null;
+    const id = url.searchParams.get("list");
+    return id && /^[A-Za-z0-9_-]{2,64}$/.test(id) ? id : null;
+  }
+
   function currentChannelUrl() {
     const base = channelBasePath(location.pathname);
     if (!base) return null;
@@ -231,6 +238,62 @@
         {
           operation: "DOWNLOAD_VIDEO",
           url: "https://www.youtube.com/watch?v=" + id,
+          video_id: id,
+        },
+        t("sending_to_app", null, "Sending to the Windows app…")
+      );
+    });
+    anchor.appendChild(button);
+  }
+
+  // ---------- ショートページ ----------
+
+  const SHORTS_ANCHORS = [
+    "ytd-reel-video-renderer[is-active] #actions",
+    "ytd-reel-video-renderer #actions",
+    "ytd-shorts #actions",
+    "#shorts-container #actions",
+  ];
+
+  function ensureShortsButton() {
+    const url = new URL(location.href);
+    const m = url.pathname.match(/^\/shorts\/([A-Za-z0-9_-]{6,20})/);
+    const existing = document.getElementById("yvd-shorts-btn");
+    if (!m) {
+      if (existing) existing.remove();
+      return;
+    }
+    const videoId = m[1];
+    let anchor = null;
+    for (const selector of SHORTS_ANCHORS) {
+      anchor = document.querySelector(selector);
+      if (anchor) break;
+    }
+    if (!anchor) return; // DOMが特殊で挿入先がなければ無理に表示しない
+    if (existing && existing.parentElement === anchor) {
+      existing.dataset.videoId = videoId;
+      return;
+    }
+    if (existing) existing.remove();
+    const button = makeButton(
+      "yvd-btn yvd-btn-pill",
+      DOWNLOAD_SVG,
+      t("content_download", null, "Download"),
+      t("content_download_video_tooltip", null,
+        "Download this video with YouTube Video Downloader")
+    );
+    button.id = "yvd-shorts-btn";
+    button.dataset.videoId = videoId;
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      const id = button.dataset.videoId;
+      if (!id) return;
+      runOperation(
+        button,
+        {
+          operation: "DOWNLOAD_VIDEO",
+          url: "https://www.youtube.com/shorts/" + id,
           video_id: id,
         },
         t("sending_to_app", null, "Sending to the Windows app…")
@@ -315,6 +378,89 @@
     anchor.appendChild(wrap);
   }
 
+  // ---------- 再生リストページ ----------
+
+  const PLAYLIST_ANCHORS = [
+    "ytd-playlist-header-renderer #actions",
+    "ytd-playlist-header-renderer .metadata-action-bar",
+    "#header ytd-playlist-header-renderer",
+    "ytd-browse[page-subtype='playlist'] #header",
+    "yt-page-header-renderer",
+  ];
+
+  function ensurePlaylistButtons() {
+    const playlistId = currentPlaylistId();
+    const existingWrap = document.getElementById("yvd-playlist-btns");
+    if (!playlistId) {
+      if (existingWrap) existingWrap.remove();
+      return;
+    }
+    let anchor = null;
+    for (const selector of PLAYLIST_ANCHORS) {
+      anchor = document.querySelector(selector);
+      if (anchor) break;
+    }
+    if (!anchor) return;
+    if (existingWrap && existingWrap.parentElement === anchor) {
+      existingWrap.dataset.playlistId = playlistId;
+      return;
+    }
+    if (existingWrap) existingWrap.remove();
+
+    const wrap = document.createElement("span");
+    wrap.id = "yvd-playlist-btns";
+    wrap.className = "yvd-channel-btns";
+    wrap.dataset.playlistId = playlistId;
+    const playlistUrl = () =>
+      "https://www.youtube.com/playlist?list=" + wrap.dataset.playlistId;
+
+    const downloadBtn = makeButton(
+      "yvd-btn yvd-btn-pill yvd-btn-channel",
+      DOWNLOAD_SVG,
+      t("download_playlist", null, "Download playlist"),
+      t("content_download_playlist_tooltip", null, "Download this playlist in bulk")
+    );
+    downloadBtn.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      runOperation(
+        downloadBtn,
+        {
+          operation: "DOWNLOAD_PLAYLIST",
+          url: playlistUrl(),
+          playlist_id: wrap.dataset.playlistId,
+        },
+        t("content_sending_playlist", null, "Sending the playlist fetch to the Windows app…")
+      );
+    });
+
+    const registerBtn = makeButton(
+      "yvd-btn yvd-btn-pill yvd-btn-register",
+      REGISTER_SVG,
+      t("content_register", null, "Register & download"),
+      t("content_register_playlist_tooltip", null,
+        "Register for periodic fetching and start the first download")
+    );
+    registerBtn.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      runOperation(
+        registerBtn,
+        {
+          operation: "REGISTER_PLAYLIST",
+          url: playlistUrl(),
+          playlist_id: wrap.dataset.playlistId,
+        },
+        t("content_sending_register", null,
+          "Sending the periodic-fetch registration to the Windows app…")
+      );
+    });
+
+    wrap.appendChild(downloadBtn);
+    wrap.appendChild(registerBtn);
+    anchor.appendChild(wrap);
+  }
+
   // ---------- 動画フィード ----------
 
   const CARD_SELECTORS = [
@@ -383,7 +529,9 @@
     scanScheduled = false;
     try {
       ensureWatchButton();
+      ensureShortsButton();
       ensureChannelButtons();
+      ensurePlaylistButtons();
       ensureFeedButtons();
     } catch (_e) {
       // YouTube側のDOM変更で失敗してもページ動作を妨げない

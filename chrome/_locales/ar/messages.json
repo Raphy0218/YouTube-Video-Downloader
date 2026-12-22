@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "عملية غير معروفة.",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "تنزيل قائمة التشغيل"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "تنزيل قائمة التشغيل هذه بالجملة"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "التسجيل للجلب الدوري وبدء التنزيل الأول"
+  },
+  "content_sending_playlist": {
+    "message": "جارٍ إرسال جلب قائمة التشغيل إلى تطبيق Windows…"
+  },
+  "popup_download_playlist": {
+    "message": "تنزيل قائمة التشغيل"
+  },
+  "popup_register_playlist": {
+    "message": "التسجيل والتنزيل"
   }
 }

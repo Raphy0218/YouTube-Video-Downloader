@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "Operasi ora dingerteni.",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "Ngundhuh dhaptar puter"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "Ngundhuh dhaptar puter iki kanthi akeh"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "Dhaptarake kanggo pangjupukan ajeg lan miwiti undhuhan pisanan"
+  },
+  "content_sending_playlist": {
+    "message": "Lagi ngirim pangjupukan dhaptar puter menyang aplikasi Windows…"
+  },
+  "popup_download_playlist": {
+    "message": "Ngundhuh dhaptar puter"
+  },
+  "popup_register_playlist": {
+    "message": "Dhaptarake & undhuh"
   }
 }

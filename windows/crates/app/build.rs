@@ -38,7 +38,11 @@ fn stage_asset(out_dir: &Path, src: &str, dest_name: &str) {
 fn main() {
     let out_dir = PathBuf::from(std::env::var("OUT_DIR").expect("OUT_DIR set by cargo"));
     stage_asset(&out_dir, "assets/icon.png", "icon.png");
-    stage_asset(&out_dir, "assets/social/social-github.png", "social-github.png");
+    stage_asset(
+        &out_dir,
+        "assets/social/social-github.png",
+        "social-github.png",
+    );
     stage_asset(
         &out_dir,
         "assets/social/social-huggingface.png",

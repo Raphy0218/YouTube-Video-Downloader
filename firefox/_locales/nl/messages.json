@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "Onbekende bewerking.",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "Afspeellijst downloaden"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "Deze afspeellijst in bulk downloaden"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "Registreren voor periodiek ophalen en eerste download starten"
+  },
+  "content_sending_playlist": {
+    "message": "Ophalen van afspeellijst verzenden naar de Windows-app…"
+  },
+  "popup_download_playlist": {
+    "message": "Afspeellijst downloaden"
+  },
+  "popup_register_playlist": {
+    "message": "Registreren & downloaden"
   }
 }

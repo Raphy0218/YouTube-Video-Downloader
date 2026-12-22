@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "Operación desconocida.",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "Descargar lista de reproducción"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "Descargar esta lista de reproducción en bloque"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "Registrar para obtención periódica e iniciar la primera descarga"
+  },
+  "content_sending_playlist": {
+    "message": "Enviando la obtención de la lista de reproducción a la aplicación de Windows…"
+  },
+  "popup_download_playlist": {
+    "message": "Descargar lista de reproducción"
+  },
+  "popup_register_playlist": {
+    "message": "Registrar y descargar"
   }
 }

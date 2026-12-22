@@ -1,6 +1,6 @@
 [package]
 name = "yvd-app"
-version = "2.1.0"
+version = "1.1.2"
 edition = "2021"
 description = "YouTube Video Downloader GUI"
 license = "GPL-3.0-or-later"

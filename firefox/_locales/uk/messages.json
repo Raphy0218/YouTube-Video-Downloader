@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "Невідома операція.",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "Завантажити список відтворення"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "Масово завантажити цей список відтворення"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "Зареєструвати для періодичного отримання й почати перше завантаження"
+  },
+  "content_sending_playlist": {
+    "message": "Надсилання запиту списку відтворення до застосунку Windows…"
+  },
+  "popup_download_playlist": {
+    "message": "Завантажити список відтворення"
+  },
+  "popup_register_playlist": {
+    "message": "Зареєструвати й завантажити"
   }
 }

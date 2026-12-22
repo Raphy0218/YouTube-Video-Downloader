@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "Bilinmeyen işlem.",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "Oynatma listesini indir"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "Bu oynatma listesini toplu indir"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "Dönemsel alma için kaydet ve ilk indirmeyi başlat"
+  },
+  "content_sending_playlist": {
+    "message": "Oynatma listesi alma isteği Windows uygulamasına gönderiliyor…"
+  },
+  "popup_download_playlist": {
+    "message": "Oynatma listesini indir"
+  },
+  "popup_register_playlist": {
+    "message": "Kaydet ve indir"
   }
 }

@@ -1,6 +1,6 @@
 [package]
 name = "yvd-cli"
-version = "2.1.0"
+version = "1.1.2"
 edition = "2021"
 description = "YouTube Video Downloader CLI"
 license = "GPL-3.0-or-later"

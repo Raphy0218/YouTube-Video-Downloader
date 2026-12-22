@@ -104,6 +104,12 @@ function classifyTabUrl(rawUrl) {
   if (!(host === "youtube.com" || host.endsWith(".youtube.com") || host === "youtu.be")) {
     return { kind: "other" };
   }
+  if (url.pathname === "/playlist") {
+    const list = url.searchParams.get("list");
+    if (list && /^[A-Za-z0-9_-]{2,64}$/.test(list)) {
+      return { kind: "playlist", playlistId: list };
+    }
+  }
   if (url.pathname === "/watch" && url.searchParams.get("v")) {
     return { kind: "video", videoId: url.searchParams.get("v") };
   }
@@ -203,6 +209,27 @@ async function refreshStatus() {
     addAction(
       t("popup_register_channel", null, "Register & download (periodic fetching)"),
       { operation: "REGISTER_CHANNEL", url: info.channelUrl },
+      false
+    );
+  } else if (info.kind === "playlist") {
+    pageInfo.textContent = t("popup_page_youtube", null,
+      "Use the download buttons on YouTube video/channel pages or in the feed.");
+    addAction(
+      t("popup_download_playlist", null, "Download playlist"),
+      {
+        operation: "DOWNLOAD_PLAYLIST",
+        url: "https://www.youtube.com/playlist?list=" + info.playlistId,
+        playlist_id: info.playlistId,
+      },
+      true
+    );
+    addAction(
+      t("popup_register_playlist", null, "Register & download"),
+      {
+        operation: "REGISTER_PLAYLIST",
+        url: "https://www.youtube.com/playlist?list=" + info.playlistId,
+        playlist_id: info.playlistId,
+      },
       false
     );
   } else if (info.kind === "youtube") {

@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "Okänd åtgärd.",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "Ladda ned spellista"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "Ladda ned den här spellistan i bulk"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "Registrera för periodisk hämtning och starta första nedladdningen"
+  },
+  "content_sending_playlist": {
+    "message": "Skickar hämtning av spellista till Windows-appen…"
+  },
+  "popup_download_playlist": {
+    "message": "Ladda ned spellista"
+  },
+  "popup_register_playlist": {
+    "message": "Registrera & ladda ned"
   }
 }

@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "ያልታወቀ ሥራ።",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "የቪዲዮ ዝርዝር አውርድ"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "ይህን የቪዲዮ ዝርዝር በአጠቃላይ አውርድ"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "ለተያዘ ማምጣት መዝግብ እና የመጀመሪያውን ማውረድ ጀምር"
+  },
+  "content_sending_playlist": {
+    "message": "የቪዲዮ ዝርዝር ማምጣቱን ወደ Windows መተግበሪያ በመላክ ላይ…"
+  },
+  "popup_download_playlist": {
+    "message": "የቪዲዮ ዝርዝር አውርድ"
+  },
+  "popup_register_playlist": {
+    "message": "መዝግብ እና አውርድ"
   }
 }

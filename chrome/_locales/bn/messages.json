@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "অজানা অপারেশন।",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "প্লেলিস্ট ডাউনলোড করুন"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "এই প্লেলিস্ট একসঙ্গে ডাউনলোড করুন"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "নির্ধারিত আনার জন্য নিবন্ধন করে প্রথম ডাউনলোড শুরু করুন"
+  },
+  "content_sending_playlist": {
+    "message": "প্লেলিস্ট আনা Windows অ্যাপে পাঠানো হচ্ছে…"
+  },
+  "popup_download_playlist": {
+    "message": "প্লেলিস্ট ডাউনলোড করুন"
+  },
+  "popup_register_playlist": {
+    "message": "নিবন্ধন ও ডাউনলোড"
   }
 }

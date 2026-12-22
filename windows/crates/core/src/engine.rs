@@ -1,16 +1,21 @@
 //! Download engine abstraction and the yt-dlp implementation.
 //!
 //! Compliance: the engine is only ever invoked with a validated YouTube URL
-//! and fixed option sets built here. No cookie options are ever passed, no
-//! DRM / access-control bypass is attempted, and the engine process is never
-//! elevated.
+//! and fixed option sets built here. Login cookies (the user's own, via
+//! `auth::AuthConfig`) are passed only to the local engine process; no DRM /
+//! access-control bypass is attempted, and the engine is never elevated.
 
+use crate::auth::AuthConfig;
 use crate::format::build_format_selector;
 use crate::i18n::{tr, trf};
 use crate::types::{
-    classify_engine_error, ChannelEntry, ErrorKind, FormatInfo, FormatSettings, VideoInfo,
+    classify_engine_error, ChannelEntry, CollectionInfo, ErrorKind, FormatInfo, FormatSettings,
+    RegistrationKind, VideoInfo,
 };
-use crate::url::{normalize_channel_videos_url, watch_url};
+use crate::url::{
+    extract_playlist_id, is_playlist_url, normalize_channel_videos_url, normalize_playlist_url,
+    watch_url,
+};
 use serde_json::Value;
 use std::io::{BufRead, BufReader};
 use std::path::{Path, PathBuf};
@@ -54,6 +59,7 @@ pub struct DownloadRequest {
     pub download_thumbnail: bool,
     pub embed_metadata: bool,
     pub ffmpeg_path: Option<PathBuf>,
+    pub live_from_start: bool,
 }
 
 #[derive(Debug, Clone, Default)]
@@ -115,6 +121,13 @@ pub trait Engine: Send + Sync {
     }
     fn fetch_info(&self, url: &str) -> Result<VideoInfo, EngineError>;
     fn list_channel(&self, url: &str, limit: usize) -> Result<Vec<ChannelEntry>, EngineError>;
+    /// List a channel or playlist, with collection metadata (title/handle).
+    fn list_collection(&self, url: &str, limit: usize) -> Result<CollectionInfo, EngineError> {
+        Ok(CollectionInfo {
+            entries: self.list_channel(url, limit)?,
+            ..CollectionInfo::default()
+        })
+    }
     fn download(
         &self,
         req: &DownloadRequest,
@@ -126,11 +139,149 @@ pub trait Engine: Send + Sync {
 #[derive(Debug, Clone)]
 pub struct YtDlpEngine {
     pub exe_path: PathBuf,
+    pub auth: AuthConfig,
+    pub include_shorts: bool,
+    pub include_streams: bool,
+}
+
+
+/// With login cookies, YouTube sometimes returns no downloadable formats
+/// at all for a video (PO-token/SABR restriction on the logged-in web
+/// client), which surfaces as "Requested format is not available" even
+/// though the selector already falls back to `bv*+ba/b`. The same video
+/// usually downloads anonymously (the pre-login behaviour), so a
+/// NoFormat failure with auth enabled is retried once without cookies.
+/// Members-only/age-restricted videos still fail anonymously, in which
+/// case the original error is reported.
+pub fn should_retry_without_auth(kind: ErrorKind, auth_enabled: bool) -> bool {
+    auth_enabled && kind == ErrorKind::NoFormat
 }
 
 impl YtDlpEngine {
     pub fn new(exe_path: PathBuf) -> Self {
-        Self { exe_path }
+        Self {
+            exe_path,
+            auth: AuthConfig::default(),
+            include_shorts: true,
+            include_streams: true,
+        }
+    }
+
+    pub fn with_auth(exe_path: PathBuf, auth: AuthConfig) -> Self {
+        Self {
+            exe_path,
+            auth,
+            include_shorts: true,
+            include_streams: true,
+        }
+    }
+
+    pub fn with_settings(exe_path: PathBuf, settings: &crate::types::Settings) -> Self {
+        Self {
+            exe_path,
+            auth: AuthConfig::from_settings(settings),
+            include_shorts: settings.channel_include_shorts,
+            include_streams: settings.channel_include_streams,
+        }
+    }
+
+    fn list_collection_once(&self, url: &str, limit: usize) -> Result<CollectionInfo, EngineError> {
+        let playlist = is_playlist_url(url);
+        let normalized = if playlist {
+            normalize_playlist_url(url)
+        } else {
+            normalize_channel_videos_url(url)
+        };
+        let limit_str = limit.max(1).to_string();
+        let stdout = self.run_capture(&[
+            "--flat-playlist",
+            "--dump-single-json",
+            "--no-warnings",
+            "--no-progress",
+            "--playlist-end",
+            &limit_str,
+            &normalized,
+        ])?;
+        let value: Value = serde_json::from_str(&stdout).map_err(|e| {
+            EngineError::new(
+                ErrorKind::EngineIncompatible,
+                trf(
+                    "core.channel_info_parse_failed",
+                    &[("error", e.to_string())],
+                ),
+            )
+        })?;
+        let collection_channel = json_str(&value, "channel")
+            .or_else(|| json_str(&value, "uploader"))
+            .unwrap_or_default();
+        let collection_handle = extract_handle(&value);
+        let mut entries = Vec::new();
+        if let Some(arr) = value.get("entries").and_then(|e| e.as_array()) {
+            for entry in arr {
+                let video_id = json_str(entry, "id").unwrap_or_default();
+                if video_id.is_empty() {
+                    continue;
+                }
+                // Skip nested playlists/tabs (no duration and a playlist URL).
+                let entry_url = json_str(entry, "webpage_url")
+                    .or_else(|| json_str(entry, "url"))
+                    .unwrap_or_else(|| watch_url(&video_id));
+                if !crate::url::is_valid_video_id(&video_id)
+                    && crate::url::extract_video_id(&entry_url).is_none()
+                {
+                    continue;
+                }
+                let url = if crate::url::extract_video_id(&entry_url).is_some() {
+                    entry_url
+                } else {
+                    watch_url(&video_id)
+                };
+                let entry_handle = extract_handle(entry);
+                entries.push(ChannelEntry {
+                    video_id,
+                    title: json_str(entry, "title").unwrap_or_default(),
+                    url,
+                    duration_secs: json_f64(entry, "duration"),
+                    channel: json_str(entry, "channel")
+                        .or_else(|| json_str(entry, "uploader"))
+                        .unwrap_or_else(|| collection_channel.clone()),
+                    channel_handle: if entry_handle.is_empty() {
+                        collection_handle.clone()
+                    } else {
+                        entry_handle
+                    },
+                    live_status: json_str(entry, "live_status").unwrap_or_default(),
+                });
+            }
+        }
+        Ok(CollectionInfo {
+            kind: if playlist {
+                RegistrationKind::Playlist
+            } else {
+                RegistrationKind::Channel
+            },
+            id: if playlist {
+                extract_playlist_id(url)
+                    .or_else(|| json_str(&value, "id"))
+                    .unwrap_or_default()
+            } else {
+                json_str(&value, "channel_id")
+                    .or_else(|| json_str(&value, "id"))
+                    .unwrap_or_default()
+            },
+            title: json_str(&value, "title").unwrap_or_default(),
+            channel: collection_channel,
+            channel_handle: collection_handle,
+            entries,
+        })
+    }
+
+    /// Login arguments, validated (missing cookies file = early error).
+    fn auth_args(&self) -> Result<Vec<String>, EngineError> {
+        self.auth
+            .validate()
+            .map_err(|e| EngineError::new(ErrorKind::Auth, e))?;
+        Ok(self.auth.engine_args())
     }
 
     fn base_command(&self) -> Command {
@@ -146,8 +297,30 @@ impl YtDlpEngine {
     }
 
     fn run_capture(&self, args: &[&str]) -> Result<String, EngineError> {
+        match self.run_capture_with_auth(args, true) {
+            Err(e) if should_retry_without_auth(e.kind, self.auth.is_enabled()) => {
+                match self.run_capture_with_auth(args, false) {
+                    Ok(out) => Ok(out),
+                    Err(_) => Err(e),
+                }
+            }
+            other => other,
+        }
+    }
+
+    fn run_capture_with_auth(
+        &self,
+        args: &[&str],
+        use_auth: bool,
+    ) -> Result<String, EngineError> {
+        let auth = if use_auth {
+            self.auth_args()?
+        } else {
+            Vec::new()
+        };
         let output = self
             .base_command()
+            .args(&auth)
             .args(args)
             .output()
             .map_err(|e| spawn_error(&self.exe_path, e))?;
@@ -155,7 +328,13 @@ impl YtDlpEngine {
             Ok(String::from_utf8_lossy(&output.stdout).into_owned())
         } else {
             let stderr = String::from_utf8_lossy(&output.stderr).into_owned();
-            Err(engine_failure(&stderr))
+            let stdout = String::from_utf8_lossy(&output.stdout).into_owned();
+            let combined = if stderr.trim().is_empty() {
+                stdout
+            } else {
+                format!("{}\n{}", stderr, stdout)
+            };
+            Err(engine_failure(&combined))
         }
     }
 }
@@ -223,6 +402,26 @@ fn json_u32(v: &Value, key: &str) -> Option<u32> {
         .and_then(|n| u32::try_from(n).ok())
 }
 
+/// "@handle" from yt-dlp JSON (uploader_id / channel_url / uploader_url).
+pub fn extract_handle(v: &Value) -> String {
+    if let Some(id) = json_str(v, "uploader_id") {
+        if id.starts_with('@') && id.len() > 1 {
+            return id;
+        }
+    }
+    for key in ["channel_url", "uploader_url"] {
+        if let Some(url) = json_str(v, key) {
+            for segment in url.split('/') {
+                let segment = segment.split('?').next().unwrap_or("");
+                if segment.starts_with('@') && segment.len() > 1 {
+                    return segment.to_string();
+                }
+            }
+        }
+    }
+    String::new()
+}
+
 pub fn parse_video_info(v: &Value) -> VideoInfo {
     let formats = v
         .get("formats")
@@ -259,14 +458,14 @@ pub fn parse_video_info(v: &Value) -> VideoInfo {
         channel: json_str(v, "channel")
             .or_else(|| json_str(v, "uploader"))
             .unwrap_or_default(),
-        channel_id: json_str(v, "channel_id")
-            .or_else(|| json_str(v, "uploader_id"))
-            .unwrap_or_default(),
+        channel_id: json_str(v, "channel_id").unwrap_or_default(),
+        channel_handle: extract_handle(v),
         upload_date: json_str(v, "upload_date"),
         duration_secs: json_f64(v, "duration"),
         thumbnail_url: json_str(v, "thumbnail"),
         view_count: json_i64(v, "view_count"),
         is_live,
+        live_status: json_str(v, "live_status").unwrap_or_default(),
         formats,
         subtitle_langs,
     }
@@ -308,6 +507,17 @@ fn parse_progress_line(line: &str) -> Option<Progress> {
             tr("core.stage_downloading")
         },
     })
+}
+
+/// Merge extra entries into `entries`, skipping duplicate video ids.
+pub fn merge_entries(entries: &mut Vec<ChannelEntry>, extra: Vec<ChannelEntry>) {
+    let mut seen: std::collections::HashSet<String> =
+        entries.iter().map(|e| e.video_id.clone()).collect();
+    for entry in extra {
+        if seen.insert(entry.video_id.clone()) {
+            entries.push(entry);
+        }
+    }
 }
 
 impl Engine for YtDlpEngine {
@@ -366,56 +576,35 @@ impl Engine for YtDlpEngine {
     }
 
     fn list_channel(&self, url: &str, limit: usize) -> Result<Vec<ChannelEntry>, EngineError> {
-        let normalized = normalize_channel_videos_url(url);
-        let limit_str = limit.max(1).to_string();
-        let stdout = self.run_capture(&[
-            "--flat-playlist",
-            "--dump-single-json",
-            "--no-warnings",
-            "--no-progress",
-            "--playlist-end",
-            &limit_str,
-            &normalized,
-        ])?;
-        let value: Value = serde_json::from_str(&stdout).map_err(|e| {
-            EngineError::new(
-                ErrorKind::EngineIncompatible,
-                trf(
-                    "core.channel_info_parse_failed",
-                    &[("error", e.to_string())],
-                ),
-            )
-        })?;
-        let mut entries = Vec::new();
-        if let Some(arr) = value.get("entries").and_then(|e| e.as_array()) {
-            for entry in arr {
-                let video_id = json_str(entry, "id").unwrap_or_default();
-                if video_id.is_empty() {
-                    continue;
+        Ok(self.list_collection(url, limit)?.entries)
+    }
+
+    fn list_collection(&self, url: &str, limit: usize) -> Result<CollectionInfo, EngineError> {
+        let mut collection = self.list_collection_once(url, limit)?;
+        // Channel bulk/periodic also covers the /shorts and /streams tabs
+        // (deduplicated by video id; a missing tab never fails the listing).
+        if collection.kind == RegistrationKind::Channel
+            && (self.include_shorts || self.include_streams)
+        {
+            let base = crate::url::channel_base_url(url);
+            if let Some(base) = base {
+                let mut tabs: Vec<&str> = Vec::new();
+                if self.include_shorts {
+                    tabs.push("shorts");
                 }
-                // Skip nested playlists/tabs (no duration and a playlist URL).
-                let entry_url = json_str(entry, "webpage_url")
-                    .or_else(|| json_str(entry, "url"))
-                    .unwrap_or_else(|| watch_url(&video_id));
-                if !crate::url::is_valid_video_id(&video_id)
-                    && crate::url::extract_video_id(&entry_url).is_none()
-                {
-                    continue;
+                if self.include_streams {
+                    tabs.push("streams");
                 }
-                let url = if crate::url::extract_video_id(&entry_url).is_some() {
-                    entry_url
-                } else {
-                    watch_url(&video_id)
-                };
-                entries.push(ChannelEntry {
-                    video_id,
-                    title: json_str(entry, "title").unwrap_or_default(),
-                    url,
-                    duration_secs: json_f64(entry, "duration"),
-                });
+                for tab in tabs {
+                    let tab_url = format!("{}/{}", base, tab);
+                    if let Ok(extra) = self.list_collection_once(&tab_url, limit) {
+                        merge_entries(&mut collection.entries, extra.entries);
+                    }
+                }
+                // Limit applies per tab; merged list may exceed it.
             }
         }
-        Ok(entries)
+        Ok(collection)
     }
 
     fn download(
@@ -423,6 +612,35 @@ impl Engine for YtDlpEngine {
         req: &DownloadRequest,
         progress: &dyn Fn(Progress),
         stop: &StopSignal,
+    ) -> Result<DownloadOutcome, EngineError> {
+        match self.download_attempt(req, progress, stop, true) {
+            Err(e)
+                if should_retry_without_auth(e.kind, self.auth.is_enabled())
+                    && !stop.is_stopped() =>
+            {
+                progress(Progress {
+                    percent: 0.0,
+                    speed_text: String::new(),
+                    eta_text: String::new(),
+                    stage_text: tr("core.stage_retry_without_login"),
+                });
+                match self.download_attempt(req, progress, stop, false) {
+                    Ok(outcome) => Ok(outcome),
+                    Err(_) => Err(e),
+                }
+            }
+            other => other,
+        }
+    }
+}
+
+impl YtDlpEngine {
+    fn download_attempt(
+        &self,
+        req: &DownloadRequest,
+        progress: &dyn Fn(Progress),
+        stop: &StopSignal,
+        use_auth: bool,
     ) -> Result<DownloadOutcome, EngineError> {
         std::fs::create_dir_all(&req.temp_dir).map_err(|e| {
             EngineError::new(
@@ -502,6 +720,12 @@ impl Engine for YtDlpEngine {
         if req.embed_metadata {
             args.push("--embed-metadata".into());
         }
+        if req.live_from_start {
+            args.push("--live-from-start".into());
+        }
+        if use_auth {
+            args.extend(self.auth_args()?);
+        }
         args.push(req.url.clone());
 
         let mut child: Child = self
@@ -537,8 +761,8 @@ impl Engine for YtDlpEngine {
                 for line in reader.lines().map_while(Result::ok) {
                     {
                         if let Ok(mut buf) = lines.lock() {
-                            // No cap: the poller indexes into this buffer
-                            // to forward new progress lines.
+                            // The poller drains processed lines and caps
+                            // the buffer; see the forwarding loop below.
                             buf.push(line);
                         }
                     }
@@ -563,6 +787,15 @@ impl Engine for YtDlpEngine {
                     }
                 }
                 seen_lines = buf.len();
+            }
+            // Cap retained stdout: progress lines arrive constantly during
+            // a download and only the tail is needed for error reporting.
+            if let Ok(mut buf) = stdout_lines.lock() {
+                if buf.len() > 400 {
+                    let drop = buf.len() - 200;
+                    buf.drain(..drop);
+                    seen_lines = seen_lines.saturating_sub(drop);
+                }
             }
             match child.try_wait() {
                 Ok(Some(status)) => break status,

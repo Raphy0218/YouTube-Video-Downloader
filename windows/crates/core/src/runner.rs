@@ -3,7 +3,7 @@
 //! existing-file policy.
 
 use crate::engine::{DownloadRequest, Engine, EngineError, Progress, StopReason, StopSignal};
-use crate::format::{render_filename, sanitize_filename};
+use crate::format::{channel_folder_name, render_filename, sanitize_folder_name};
 use crate::i18n::{tr, trf};
 use crate::store::{exe_dir, resolve_path_in, resolve_save_dir, AppPaths};
 use crate::types::{
@@ -207,22 +207,39 @@ fn resolve_final_location(
         codec.as_deref(),
     );
     let mut final_dir = save_dir.to_path_buf();
+    // Channel/playlist grouping folder (v1.1.0) wins over the generic
+    // folder-structure setting; single videos only group when enabled.
+    let handle = info
+        .map(|i| i.channel_handle.clone())
+        .filter(|h| !h.is_empty())
+        .unwrap_or_else(|| job.channel_handle.clone());
+    let channel_id = info.map(|i| i.channel_id.clone()).unwrap_or_default();
+    if let Some(group) = job.group_folder.as_deref().filter(|g| !g.trim().is_empty()) {
+        final_dir = final_dir.join(sanitize_folder_name(group));
+        return (final_dir, base_name);
+    }
+    if settings.group_single_by_channel {
+        final_dir = final_dir.join(channel_folder_name(
+            settings.folder_name_mode,
+            &channel,
+            &handle,
+            &channel_id,
+        ));
+        return (final_dir, base_name);
+    }
     match job.folder_structure {
         FolderStructure::Flat => {}
         FolderStructure::ByChannel => {
-            let name = if channel.trim().is_empty() {
-                tr("core.unknown_channel")
-            } else {
-                sanitize_filename(&channel)
-            };
-            final_dir = final_dir.join(name);
+            final_dir = final_dir.join(channel_folder_name(
+                settings.folder_name_mode,
+                &channel,
+                &handle,
+                &channel_id,
+            ));
         }
         FolderStructure::ByChannelYear => {
-            let name = if channel.trim().is_empty() {
-                tr("core.unknown_channel")
-            } else {
-                sanitize_filename(&channel)
-            };
+            let name =
+                channel_folder_name(settings.folder_name_mode, &channel, &handle, &channel_id);
             let year = upload_date
                 .as_deref()
                 .filter(|d| d.len() >= 4)
@@ -326,6 +343,7 @@ pub fn execute_job(
         download_thumbnail: settings.download_thumbnail,
         embed_metadata: settings.embed_metadata,
         ffmpeg_path: crate::engine_manager::detect_ffmpeg(&settings.ffmpeg_path),
+        live_from_start: settings.live_from_start,
     };
 
     let outcome = match engine.download(&request, progress_cb, stop) {

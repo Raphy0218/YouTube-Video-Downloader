@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "ಅಜ್ಞಾತ ಕಾರ್ಯ.",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "ಪ್ಲೇಲಿಸ್ಟ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "ಈ ಪ್ಲೇಲಿಸ್ಟ್ ಅನ್ನು ಸಾಮೂಹಿಕವಾಗಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "ನಿಯತಕಾಲಿಕ ಪಡೆಯುವಿಕೆಗೆ ನೋಂದಾಯಿಸಿ ಮೊದಲ ಡೌನ್‌ಲೋಡ್ ಪ್ರಾರಂಭಿಸಿ"
+  },
+  "content_sending_playlist": {
+    "message": "ಪ್ಲೇಲಿಸ್ಟ್ ಪಡೆಯುವಿಕೆಯನ್ನು Windows ಅಪ್ಲಿಕೇಶನ್‌ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ…"
+  },
+  "popup_download_playlist": {
+    "message": "ಪ್ಲೇಲಿಸ್ಟ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ"
+  },
+  "popup_register_playlist": {
+    "message": "ನೋಂದಾಯಿಸಿ ಮತ್ತು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ"
   }
 }

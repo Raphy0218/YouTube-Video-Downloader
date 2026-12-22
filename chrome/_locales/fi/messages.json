@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "Tuntematon toiminto.",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "Lataa soittolista"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "Lataa tämä soittolista eränä"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "Rekisteröi jaksottaiseen hakuun ja aloita ensimmäinen lataus"
+  },
+  "content_sending_playlist": {
+    "message": "Lähetetään soittolistan hakua Windows-sovellukseen…"
+  },
+  "popup_download_playlist": {
+    "message": "Lataa soittolista"
+  },
+  "popup_register_playlist": {
+    "message": "Rekisteröi ja lataa"
   }
 }

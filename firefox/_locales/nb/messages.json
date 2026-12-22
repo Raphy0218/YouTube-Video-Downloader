@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "Ukjent handling.",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "Last ned spilleliste"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "Last ned denne spillelisten i bulk"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "Registrer for periodisk henting og start den første nedlastingen"
+  },
+  "content_sending_playlist": {
+    "message": "Sender henting av spilleliste til Windows-appen…"
+  },
+  "popup_download_playlist": {
+    "message": "Last ned spilleliste"
+  },
+  "popup_register_playlist": {
+    "message": "Registrer og last ned"
   }
 }

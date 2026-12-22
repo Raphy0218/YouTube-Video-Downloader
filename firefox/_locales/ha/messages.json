@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "Aiki marar sani.",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "Sauke jerin bidiyo"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "Sauke wannan jerin bidiyo gaba ɗaya"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "Yi rajista don samo na lokaci-lokaci ka fara saukewa na farko"
+  },
+  "content_sending_playlist": {
+    "message": "Ana aika samo jerin bidiyo zuwa manhajar Windows…"
+  },
+  "popup_download_playlist": {
+    "message": "Sauke jerin bidiyo"
+  },
+  "popup_register_playlist": {
+    "message": "Yi rajista & sauke"
   }
 }

@@ -4,7 +4,7 @@ use crate::i18n::{tr, LanguageSetting, Translations};
 use serde::{Deserialize, Serialize};
 use std::sync::atomic::{AtomicU64, Ordering};
 
-pub const APP_VERSION: &str = "2.1.0";
+pub const APP_VERSION: &str = "1.1.2";
 pub const HOST_NAME: &str = "com.rafy.youtube_video_downloader";
 pub const CHROME_EXTENSION_ID: &str = "hkjaellboaemdohlfoiefimopbmgemnf";
 pub const FIREFOX_EXTENSION_ID: &str = "youtube-video-downloader@rafy.local";
@@ -133,6 +133,37 @@ labeled_enum!(
     (ByChannelYear, "enum.folder.by_channel_year")
 );
 labeled_enum!(
+    AuthMode,
+    None,
+    (None, "enum.auth_mode.none"),
+    (CookiesFile, "enum.auth_mode.cookies_file"),
+    (Browser, "enum.auth_mode.browser")
+);
+labeled_enum!(
+    CookieBrowser,
+    Chrome,
+    (Chrome, "enum.cookie_browser.chrome"),
+    (Firefox, "enum.cookie_browser.firefox"),
+    (Edge, "enum.cookie_browser.edge"),
+    (Brave, "enum.cookie_browser.brave"),
+    (Chromium, "enum.cookie_browser.chromium"),
+    (Opera, "enum.cookie_browser.opera"),
+    (Vivaldi, "enum.cookie_browser.vivaldi"),
+    (Whale, "enum.cookie_browser.whale")
+);
+labeled_enum!(
+    FolderNameMode,
+    ChannelName,
+    (ChannelName, "enum.folder_name.channel_name"),
+    (Handle, "enum.folder_name.handle")
+);
+labeled_enum!(
+    RegistrationKind,
+    Channel,
+    (Channel, "enum.registration_kind.channel"),
+    (Playlist, "enum.registration_kind.playlist")
+);
+labeled_enum!(
     ExistingPolicy,
     Skip,
     (Skip, "enum.existing.skip"),
@@ -180,6 +211,28 @@ labeled_enum!(
     (Cancelled, "enum.error_kind.cancelled"),
     (Unknown, "enum.error_kind.unknown")
 );
+
+impl CookieBrowser {
+    /// Name accepted by yt-dlp `--cookies-from-browser`.
+    pub fn yt_dlp_name(&self) -> &'static str {
+        match self {
+            CookieBrowser::Chrome => "chrome",
+            CookieBrowser::Firefox => "firefox",
+            CookieBrowser::Edge => "edge",
+            CookieBrowser::Brave => "brave",
+            CookieBrowser::Chromium => "chromium",
+            CookieBrowser::Opera => "opera",
+            CookieBrowser::Vivaldi => "vivaldi",
+            CookieBrowser::Whale => "whale",
+        }
+    }
+    pub fn from_yt_dlp_name(name: &str) -> Option<Self> {
+        Self::all()
+            .iter()
+            .copied()
+            .find(|b| b.yt_dlp_name() == name.trim().to_ascii_lowercase())
+    }
+}
 
 impl Container {
     pub fn extension(&self) -> Option<&'static str> {
@@ -495,6 +548,22 @@ pub struct Settings {
     pub embed_metadata: bool,
     pub periodic_default_interval_hours: u32,
     pub lawful_notice_acknowledged: bool,
+    /// Login (cookies) settings. Added in v1.1.0; old settings files
+    /// default to no login. Cookie contents are never stored here — only
+    /// the chosen method and, for a cookies.txt, its file path.
+    pub auth_mode: AuthMode,
+    pub cookies_file_path: String,
+    pub cookies_browser: CookieBrowser,
+    /// Folder naming for channel/playlist grouping (v1.1.0).
+    pub folder_name_mode: FolderNameMode,
+    /// Also put single-video downloads into a channel folder (v1.1.0).
+    pub group_single_by_channel: bool,
+    /// Include the channel /shorts tab in channel bulk/periodic (v1.1.0).
+    pub channel_include_shorts: bool,
+    /// Include the channel /streams tab (live archives) (v1.1.0).
+    pub channel_include_streams: bool,
+    /// Download ongoing live streams from the start (v1.1.0).
+    pub live_from_start: bool,
 }
 
 impl Default for Settings {
@@ -524,6 +593,14 @@ impl Default for Settings {
             embed_metadata: true,
             periodic_default_interval_hours: 24,
             lawful_notice_acknowledged: false,
+            auth_mode: AuthMode::None,
+            cookies_file_path: String::new(),
+            cookies_browser: CookieBrowser::Chrome,
+            folder_name_mode: FolderNameMode::ChannelName,
+            group_single_by_channel: false,
+            channel_include_shorts: true,
+            channel_include_streams: true,
+            live_from_start: true,
         }
     }
 }
@@ -586,11 +663,15 @@ pub struct VideoInfo {
     pub title: String,
     pub channel: String,
     pub channel_id: String,
+    /// "@handle" when the engine reports one (empty otherwise).
+    pub channel_handle: String,
     pub upload_date: Option<String>,
     pub duration_secs: Option<f64>,
     pub thumbnail_url: Option<String>,
     pub view_count: Option<i64>,
     pub is_live: bool,
+    /// yt-dlp live_status: is_live / was_live / is_upcoming / post_live...
+    pub live_status: String,
     pub formats: Vec<FormatInfo>,
     pub subtitle_langs: Vec<String>,
 }
@@ -611,6 +692,23 @@ pub struct ChannelEntry {
     pub title: String,
     pub url: String,
     pub duration_secs: Option<f64>,
+    pub channel: String,
+    pub channel_handle: String,
+    pub live_status: String,
+}
+
+/// A listed collection: a channel's videos or a playlist's videos.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CollectionInfo {
+    pub kind: RegistrationKind,
+    /// Channel id or playlist id (may be empty if unknown).
+    pub id: String,
+    /// Channel name or playlist title.
+    pub title: String,
+    pub channel: String,
+    pub channel_handle: String,
+    pub entries: Vec<ChannelEntry>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -639,6 +737,11 @@ pub struct Job {
     pub priority: i64,
     pub source: JobSource,
     pub temp_dir: String,
+    /// Channel "@handle" if known (folder naming).
+    pub channel_handle: String,
+    /// Precomputed grouping folder name (channel or playlist folder).
+    /// When set, the file is saved under save_dir/<group_folder>/.
+    pub group_folder: Option<String>,
 }
 
 impl Default for Job {
@@ -667,6 +770,8 @@ impl Default for Job {
             priority: 0,
             source: JobSource::Manual,
             temp_dir: String::new(),
+            channel_handle: String::new(),
+            group_folder: None,
         }
     }
 }
@@ -728,6 +833,9 @@ pub struct HistoryEntry {
 #[serde(default)]
 pub struct ChannelRegistration {
     pub id: String,
+    /// Channel or playlist (v1.1.0; old data defaults to Channel).
+    pub kind: RegistrationKind,
+    pub playlist_id: Option<String>,
     pub name: String,
     pub url: String,
     pub channel_id: Option<String>,
@@ -745,6 +853,8 @@ impl Default for ChannelRegistration {
     fn default() -> Self {
         Self {
             id: generate_id("channel"),
+            kind: RegistrationKind::Channel,
+            playlist_id: None,
             name: String::new(),
             url: String::new(),
             channel_id: None,
@@ -763,10 +873,26 @@ impl Default for ChannelRegistration {
 impl ChannelRegistration {
     pub fn new(url: impl Into<String>, settings: &Settings) -> Self {
         let url = url.into();
+        let playlist_id = crate::url::extract_playlist_id(&url);
+        let kind = if playlist_id.is_some()
+            && matches!(
+                crate::url::validate_youtube_url(&url),
+                Ok(crate::url::UrlKind::Playlist { .. })
+            ) {
+            RegistrationKind::Playlist
+        } else {
+            RegistrationKind::Channel
+        };
         let channel_id = crate::url::extract_channel_id(&url);
-        let name = crate::url::channel_display_name(&url).unwrap_or_default();
+        let name = if kind == RegistrationKind::Playlist {
+            String::new()
+        } else {
+            crate::url::channel_display_name(&url).unwrap_or_default()
+        };
         Self {
             url,
+            kind,
+            playlist_id,
             channel_id,
             name,
             interval_hours: settings.periodic_default_interval_hours.max(1),

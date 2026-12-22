@@ -192,5 +192,23 @@
   "bg_unknown_operation": {
     "message": "Operație necunoscută.",
     "description": "Unknown operation error"
+  },
+  "download_playlist": {
+    "message": "Descarcă playlistul"
+  },
+  "content_download_playlist_tooltip": {
+    "message": "Descarcă acest playlist în masă"
+  },
+  "content_register_playlist_tooltip": {
+    "message": "Înregistrează pentru preluare periodică și începe prima descărcare"
+  },
+  "content_sending_playlist": {
+    "message": "Se trimite preluarea playlistului către aplicația Windows…"
+  },
+  "popup_download_playlist": {
+    "message": "Descarcă playlistul"
+  },
+  "popup_register_playlist": {
+    "message": "Înregistrează și descarcă"
   }
 }
