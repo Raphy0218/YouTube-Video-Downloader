@@ -1,8 +1,10 @@
-# YouTube Video Downloader — Chrome拡張機能 Github v1.1.2
+# YouTube Video Downloader — Chrome拡張機能 Github v1.2.0
 
 Designer: Raphy0218, Muse AI
 Creator: Muse AI
 
+> **Github v1.2.0変更点**: Windowsアプリ側のGUI整備に合わせた版上げ（拡張機能自体の変更なし）。
+>
 > **Github v1.1.2変更点**: Windowsアプリ側の軽量化に合わせた版上げ（拡張機能自体の変更なし）。
 >
 > **Github v1.1.1変更点**: Windowsアプリ側のダウンロード失敗修正に合わせた版上げ（拡張機能自体の変更なし）。
@@ -16,7 +18,7 @@ YouTubeの動画・チャンネル・再生リスト・フィードから、Wind
 1. 先にWindowsアプリを起動し、「ブラウザ連携」画面で「Native Messaging Hostを登録」を押す
 2. Chromeで `chrome://extensions` を開く
 3. 右上の「デベロッパーモード」をONにする
-4. 「パッケージ化されていない拡張機能を読み込む」で、このフォルダ（`Chrome\Github v1.1.2`）を選ぶ
+4. 「パッケージ化されていない拡張機能を読み込む」で、このフォルダ（`Chrome\Github v1.2.0`）を選ぶ
 5. YouTubeを開くと、動画ページのアクション行・フィードの各動画・チャンネルページ・再生リストページに
    ダウンロードボタンが表示されます
 

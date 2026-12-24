@@ -62,11 +62,11 @@ exe隣のファイルを編集すると表示に反映されます。
 
 ## ダウンロード
 
-ビルド済みの配布zipは [Releases](https://github.com/Raphy0218/YouTube-Video-Downloader/releases/tag/github-v1.1.2) から取得できます。
+ビルド済みの配布zipは [Releases](https://github.com/Raphy0218/YouTube-Video-Downloader/releases/tag/github-v1.2.0) から取得できます。
 
-- **Windows**: `YouTube-Video-Downloader-Windows-Github-v1.1.2.zip`（アプリ本体・CLI・Native Messaging Host・同梱エンジン）
-- **Chrome**: `YouTube-Video-Downloader-Chrome-Github-v1.1.2.zip`
-- **Firefox**: `YouTube-Video-Downloader-Firefox-Github-v1.1.2.zip`
+- **Windows**: `YouTube-Video-Downloader-Windows-Github-v1.2.0.zip`（アプリ本体・CLI・Native Messaging Host・同梱エンジン）
+- **Chrome**: `YouTube-Video-Downloader-Chrome-Github-v1.2.0.zip`
+- **Firefox**: `YouTube-Video-Downloader-Firefox-Github-v1.2.0.zip`
 
 zipを展開して、Windowsアプリを起動してください（インストール不要）。
 ブラウザ連携を使う場合は、展開したChrome / Firefox拡張フォルダを
@@ -221,6 +221,20 @@ GitHub / Hugging Face / Ko-fi の公式ブランドアイコン（各社の商�
 - Ko-fi（ドネート）: https://ko-fi.com/raphymain
 
 ---
+
+## Github v1.2.0 変更点
+
+> **Github v1.2.0変更点（GUI整備）**: 機能はそのままに、画面構成と
+> デザインを整えました。左サイドバーに件数バッジ（キュー／定期取得／
+> 履歴）とエンジン・ログイン状態表示を追加し、ダウンロード画面は
+> 「1 URL → 2 ダウンロード設定 → 3 保存先」のカード分けに、開始ボタンは
+> 下部固定のアクションバーに移しました。キュー・履歴・定期取得は
+> 状態バッジ付きカード表示、設定画面はカテゴリー＋カード表示に統一。
+> アクセント色はYouTubeらしい赤で、**テーマ切替（ダーク／ライト）は
+> そのまま維持**し、両テーマで配色・角丸・余白を統一しました。
+> キュー215件相当の合成データでアイドル時CPUは1コア換算0.21〜1.41%
+> （v1.1.2の0.36%と同水準）で、軽量化は維持されています。
+> Chrome / Firefox拡張は版上げのみで、機能変更はありません。
 
 ## Github v1.1.2 変更点
 

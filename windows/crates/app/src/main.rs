@@ -1379,9 +1379,84 @@ fn labeled(ui: &mut egui::Ui, label: &str, add: impl FnOnce(&mut egui::Ui)) {
 
 fn section(ui: &mut egui::Ui, title: &str) {
     ui.add_space(10.0);
-    ui.label(egui::RichText::new(title).strong().size(15.0));
-    ui.separator();
+    ui.horizontal(|ui| {
+        let (rect, _) = ui.allocate_exact_size(egui::vec2(4.0, 18.0), egui::Sense::hover());
+        ui.painter().rect_filled(rect, 2.0, accent());
+        ui.label(egui::RichText::new(title).strong().size(15.0));
+    });
     ui.add_space(4.0);
+}
+
+/// Card container: rounded, bordered, faint fill. Works in both themes
+/// because every color comes from the active visuals.
+fn card(ui: &mut egui::Ui, add: impl FnOnce(&mut egui::Ui)) {
+    let visuals = ui.visuals().clone();
+    egui::Frame::new()
+        .fill(visuals.faint_bg_color)
+        .stroke(egui::Stroke::new(
+            1.0_f32,
+            visuals.widgets.noninteractive.bg_stroke.color,
+        ))
+        .corner_radius(10)
+        .inner_margin(egui::Margin::same(14))
+        .show(ui, |ui| {
+            ui.set_width(ui.available_width());
+            add(ui);
+        });
+    ui.add_space(10.0);
+}
+
+/// Card heading with an optional numbered accent pill (1/2/3 steps).
+fn card_title(ui: &mut egui::Ui, step: Option<&str>, title: &str) {
+    ui.horizontal(|ui| {
+        if let Some(step) = step {
+            egui::Frame::new()
+                .fill(accent())
+                .corner_radius(9)
+                .inner_margin(egui::Margin::symmetric(7, 1))
+                .show(ui, |ui| {
+                    ui.label(
+                        egui::RichText::new(step)
+                            .strong()
+                            .small()
+                            .color(egui::Color32::WHITE),
+                    );
+                });
+        }
+        ui.label(egui::RichText::new(title).strong().size(15.0));
+    });
+    ui.add_space(6.0);
+}
+
+/// Small pill badge: tinted fill + colored text (status / counts).
+fn badge(ui: &mut egui::Ui, text: &str, color: egui::Color32) {
+    egui::Frame::new()
+        .fill(egui::Color32::from_rgba_unmultiplied(
+            color.r(),
+            color.g(),
+            color.b(),
+            if ui.visuals().dark_mode { 44 } else { 30 },
+        ))
+        .stroke(egui::Stroke::new(
+            1.0_f32,
+            egui::Color32::from_rgba_unmultiplied(color.r(), color.g(), color.b(), 110),
+        ))
+        .corner_radius(9)
+        .inner_margin(egui::Margin::symmetric(7, 1))
+        .show(ui, |ui| {
+            ui.label(egui::RichText::new(text).small().strong().color(color));
+        });
+}
+
+fn ok_color() -> egui::Color32 {
+    egui::Color32::from_rgb(46, 160, 84)
+}
+fn warn_color() -> egui::Color32 {
+    egui::Color32::from_rgb(196, 138, 20)
+}
+fn error_color() -> egui::Color32 {
+    // Distinct from the brand accent: deeper, less saturated red.
+    egui::Color32::from_rgb(204, 62, 48)
 }
 
 fn quality_options() -> [(Option<u32>, String); 8] {
@@ -1587,7 +1662,7 @@ impl App {
             // Compatibility reason for the current combination.
             if let Err(reason) = compatibility(f.container, f.video_codec, f.audio_codec, f.kind) {
                 ui.colored_label(
-                    egui::Color32::from_rgb(230, 80, 60),
+                    error_color(),
                     trf("format.incompatible", &[("reason", reason.clone())]),
                 );
             }
@@ -1795,21 +1870,20 @@ impl App {
             .map(|&i| self.state.queue[i].clone())
             .collect();
         for job in jobs {
-            egui::Frame::group(ui.style()).show(ui, |ui| {
+            card(ui, |ui| {
                 ui.horizontal(|ui| {
+                    badge(ui, &status_label(job.status), status_color(job.status));
                     let title = if job.title.is_empty() {
                         job.url.clone()
                     } else {
                         job.title.clone()
                     };
                     ui.label(egui::RichText::new(title).strong());
-                    ui.label(
-                        egui::RichText::new(status_label(job.status))
-                            .color(status_color(job.status)),
-                    );
-                    ui.label(egui::RichText::new(source_label(job.source)).weak());
+                });
+                ui.horizontal(|ui| {
+                    ui.label(egui::RichText::new(source_label(job.source)).weak().small());
                     if !job.channel.is_empty() {
-                        ui.label(egui::RichText::new(&job.channel).weak());
+                        ui.label(egui::RichText::new(&job.channel).weak().small());
                     }
                 });
                 ui.label(
@@ -1841,13 +1915,14 @@ impl App {
                     ui.add(
                         egui::ProgressBar::new(job.progress_percent / 100.0)
                             .text(text)
+                            .fill(status_color(job.status))
                             .desired_width(ui.available_width()),
                     );
                 }
                 if let Some(kind) = job.error_kind {
                     if job.status == JobStatus::Failed {
                         ui.colored_label(
-                            egui::Color32::from_rgb(230, 80, 60),
+                            error_color(),
                             format!(
                                 "{}: {}",
                                 error_kind_label(kind),
@@ -1857,7 +1932,7 @@ impl App {
                     }
                 } else if let Some(err) = &job.error {
                     if job.status == JobStatus::Failed {
-                        ui.colored_label(egui::Color32::from_rgb(230, 80, 60), err);
+                        ui.colored_label(error_color(), err);
                     }
                 }
                 if let Some(out) = &job.output_path {
@@ -1923,15 +1998,11 @@ impl App {
                     }
                 });
             });
-            ui.add_space(4.0);
         }
         if shown < total {
             let remaining = total - shown;
             if ui
-                .button(trf(
-                    "queue.show_more",
-                    &[("count", remaining.to_string())],
-                ))
+                .button(trf("queue.show_more", &[("count", remaining.to_string())]))
                 .clicked()
             {
                 self.queue_visible_limit += 100;
@@ -1941,230 +2012,9 @@ impl App {
 
     // -- download screen -------------------------------------------------------
 
-    fn ui_download(&mut self, ui: &mut egui::Ui) {
-        section(ui, &tr("download.url_section"));
-        let resp = ui.add_sized(
-            [ui.available_width(), 28.0],
-            egui::TextEdit::singleline(&mut self.url).hint_text(tr("download.url_hint")),
-        );
-        if resp.changed() {
-            let new_len = self.url.chars().count();
-            let pasted = new_len > self.last_url_len + 5;
-            self.last_url_len = new_len;
-            self.url_changed_at = Some(Instant::now());
-            if pasted {
-                match validate_youtube_url(self.url.trim()) {
-                    Ok(UrlKind::Channel) => self.target = TargetKind::Channel,
-                    Ok(UrlKind::Playlist { .. }) => self.target = TargetKind::Playlist,
-                    Ok(UrlKind::Video { .. }) => self.target = TargetKind::Video,
-                    _ => {}
-                }
-            }
-        }
-        ui.horizontal(|ui| {
-            // Auto-detected URL kind badge.
-            let url = self.url.trim();
-            if !url.is_empty() {
-                match validate_youtube_url(url) {
-                    Ok(UrlKind::Video { .. }) => {
-                        ui.colored_label(accent(), tr("download.badge_video"));
-                    }
-                    Ok(UrlKind::Channel) => {
-                        ui.colored_label(accent(), tr("download.badge_channel"));
-                    }
-                    Ok(UrlKind::Playlist { .. }) => {
-                        ui.colored_label(accent(), tr("download.badge_playlist"));
-                    }
-                    Ok(UrlKind::Other) => {
-                        ui.colored_label(
-                            egui::Color32::from_rgb(220, 160, 40),
-                            tr("download.badge_unknown"),
-                        );
-                    }
-                    Err(e) => {
-                        ui.colored_label(egui::Color32::from_rgb(230, 80, 60), e);
-                    }
-                }
-            }
-            if ui
-                .add_enabled(
-                    !self.info_loading,
-                    egui::Button::new(tr("download.fetch_info")),
-                )
-                .clicked()
-            {
-                let url = self.url.trim().to_string();
-                match validate_youtube_url(&url) {
-                    Ok(_) => self.spawn_info_fetch(url),
-                    Err(e) => self.info_error = Some(e),
-                }
-            }
-            if self.info_loading {
-                ui.spinner();
-                ui.label(tr("download.fetching_info"));
-            }
-        });
-        if let Some(err) = &self.info_error {
-            ui.colored_label(egui::Color32::from_rgb(230, 80, 60), err);
-        }
-
-        // Target kind selector (used when starting).
-        ui.horizontal(|ui| {
-            ui.add_sized([190.0, 20.0], egui::Label::new(tr("download.target")));
-            ui.selectable_value(
-                &mut self.target,
-                TargetKind::Video,
-                tr("download.target_video"),
-            );
-            ui.selectable_value(
-                &mut self.target,
-                TargetKind::Channel,
-                tr("download.target_channel"),
-            );
-            ui.selectable_value(
-                &mut self.target,
-                TargetKind::Periodic,
-                tr("download.target_periodic"),
-            );
-            ui.selectable_value(
-                &mut self.target,
-                TargetKind::Playlist,
-                tr("download.target_playlist"),
-            );
-            ui.selectable_value(
-                &mut self.target,
-                TargetKind::PlaylistPeriodic,
-                tr("download.target_playlist_periodic"),
-            );
-        });
-
-        // Info card.
-        if let Some(info) = self.info.clone() {
-            section(ui, &tr("download.info_section"));
-            ui.horizontal(|ui| {
-                if let Some(tex) = &self.thumb_texture {
-                    ui.image((tex.id(), egui::vec2(240.0, 135.0)));
-                }
-                ui.vertical(|ui| {
-                    ui.label(egui::RichText::new(&info.title).strong().size(16.0));
-                    ui.label(trf(
-                        "download.info_channel",
-                        &[("channel", info.channel.clone())],
-                    ));
-                    ui.label(trf(
-                        "download.info_meta",
-                        &[
-                            ("duration", fmt_duration(info.duration_secs)),
-                            (
-                                "date",
-                                info.upload_date
-                                    .clone()
-                                    .unwrap_or_else(|| tr("common.unknown")),
-                            ),
-                            (
-                                "views",
-                                info.view_count
-                                    .map(|v| v.to_string())
-                                    .unwrap_or_else(|| tr("common.unknown")),
-                            ),
-                        ],
-                    ));
-                    if info.is_live {
-                        ui.colored_label(accent(), tr("download.live_now"));
-                    }
-                    let max_h = info.formats.iter().filter_map(|f| f.height).max();
-                    let hdr = info.formats.iter().any(|f| {
-                        f.dynamic_range
-                            .as_deref()
-                            .map(|d| d.to_ascii_uppercase().contains("HDR"))
-                            .unwrap_or(false)
-                    });
-                    ui.label(trf(
-                        "download.info_formats",
-                        &[
-                            ("count", info.formats.len().to_string()),
-                            (
-                                "resolution",
-                                max_h
-                                    .map(|h| trf("fmt.height_p", &[("height", h.to_string())]))
-                                    .unwrap_or_else(|| tr("common.unknown")),
-                            ),
-                            (
-                                "hdr",
-                                if hdr {
-                                    tr("common.present")
-                                } else {
-                                    tr("common.absent")
-                                },
-                            ),
-                            (
-                                "subtitles",
-                                if info.subtitle_langs.is_empty() {
-                                    tr("common.none")
-                                } else {
-                                    info.subtitle_langs.join(", ")
-                                },
-                            ),
-                        ],
-                    ));
-                    if self.state.settings.auto_setting {
-                        let baseline = self
-                            .state
-                            .settings
-                            .auto_baseline
-                            .clone()
-                            .unwrap_or_else(|| self.state.settings.format.clone());
-                        if let Some(choice) = choose_format_auto(&info.formats, &baseline) {
-                            ui.label(trf(
-                                "download.auto_choice",
-                                &[("summary", choice.summary.clone())],
-                            ));
-                        }
-                    }
-                });
-            });
-        }
-
-        section(ui, &tr("download.settings_section"));
-        self.format_controls(ui, "dl", false);
-        self.save_dir_control(ui);
-
-        // Auto-setting switch (snapshots baseline when turned ON).
-        ui.horizontal(|ui| {
-            ui.add_sized([190.0, 20.0], egui::Label::new(tr("download.auto_setting")));
-            let mut auto = self.state.settings.auto_setting;
-            if ui
-                .checkbox(&mut auto, tr("download.auto_setting_check"))
-                .changed()
-            {
-                self.state.settings.auto_setting = auto;
-                if auto {
-                    self.state.settings.auto_baseline = Some(self.state.settings.format.clone());
-                    self.set_message(tr("msg.auto_setting_enabled"));
-                }
-                self.mark_dirty();
-            }
-        });
-        if self.state.settings.auto_setting {
-            if let Some(base) = &self.state.settings.auto_baseline {
-                ui.label(
-                    egui::RichText::new(trf(
-                        "download.auto_baseline",
-                        &[("summary", format_summary(base))],
-                    ))
-                    .weak()
-                    .small(),
-                );
-            }
-        }
-
-        if self.state.settings.mode == UiMode::Detail {
-            section(ui, &tr("download.detail_section"));
-            self.format_controls(ui, "dl-detail", true);
-            self.detail_extra_controls(ui, "dl-detail");
-        }
-
-        ui.add_space(10.0);
+    /// Fixed bottom action bar on the download screen: big start button,
+    /// compatibility error beside it. Always reachable without scrolling.
+    fn ui_start_action(&mut self, ui: &mut egui::Ui) {
         let compat_err = compatibility(
             self.state.settings.format.container,
             self.state.settings.format.video_codec,
@@ -2179,23 +2029,258 @@ impl App {
             TargetKind::Playlist => tr("download.start_playlist"),
             TargetKind::PlaylistPeriodic => tr("download.start_playlist_periodic"),
         };
-        let btn = egui::Button::new(
-            egui::RichText::new(start_label)
-                .size(18.0)
-                .strong()
-                .color(egui::Color32::WHITE),
-        )
-        .fill(accent())
-        .min_size(egui::vec2(340.0, 44.0));
-        if ui.add_enabled(compat_err.is_none(), btn).clicked() {
-            self.start_download();
-        }
-        if let Some(reason) = compat_err {
-            ui.colored_label(
-                egui::Color32::from_rgb(230, 80, 60),
-                trf("download.cannot_start", &[("reason", reason.clone())]),
+        ui.horizontal(|ui| {
+            let btn = egui::Button::new(
+                egui::RichText::new(start_label)
+                    .size(17.0)
+                    .strong()
+                    .color(egui::Color32::WHITE),
+            )
+            .fill(accent())
+            .corner_radius(9)
+            .min_size(egui::vec2(360.0, 42.0));
+            if ui.add_enabled(compat_err.is_none(), btn).clicked() {
+                self.start_download();
+            }
+            if let Some(reason) = compat_err {
+                ui.colored_label(
+                    error_color(),
+                    trf("download.cannot_start", &[("reason", reason.clone())]),
+                );
+            }
+        });
+    }
+
+    fn ui_download(&mut self, ui: &mut egui::Ui) {
+        card(ui, |ui| {
+            card_title(ui, Some("1"), &tr("download.url_section"));
+            let resp = ui.add_sized(
+                [ui.available_width(), 28.0],
+                egui::TextEdit::singleline(&mut self.url).hint_text(tr("download.url_hint")),
             );
+            if resp.changed() {
+                let new_len = self.url.chars().count();
+                let pasted = new_len > self.last_url_len + 5;
+                self.last_url_len = new_len;
+                self.url_changed_at = Some(Instant::now());
+                if pasted {
+                    match validate_youtube_url(self.url.trim()) {
+                        Ok(UrlKind::Channel) => self.target = TargetKind::Channel,
+                        Ok(UrlKind::Playlist { .. }) => self.target = TargetKind::Playlist,
+                        Ok(UrlKind::Video { .. }) => self.target = TargetKind::Video,
+                        _ => {}
+                    }
+                }
+            }
+            ui.horizontal(|ui| {
+                // Auto-detected URL kind badge.
+                let url = self.url.trim();
+                if !url.is_empty() {
+                    match validate_youtube_url(url) {
+                        Ok(UrlKind::Video { .. }) => {
+                            badge(ui, &tr("download.badge_video"), accent());
+                        }
+                        Ok(UrlKind::Channel) => {
+                            badge(ui, &tr("download.badge_channel"), accent());
+                        }
+                        Ok(UrlKind::Playlist { .. }) => {
+                            badge(ui, &tr("download.badge_playlist"), accent());
+                        }
+                        Ok(UrlKind::Other) => {
+                            badge(ui, &tr("download.badge_unknown"), warn_color());
+                        }
+                        Err(e) => {
+                            ui.colored_label(error_color(), e);
+                        }
+                    }
+                }
+                if ui
+                    .add_enabled(
+                        !self.info_loading,
+                        egui::Button::new(tr("download.fetch_info")),
+                    )
+                    .clicked()
+                {
+                    let url = self.url.trim().to_string();
+                    match validate_youtube_url(&url) {
+                        Ok(_) => self.spawn_info_fetch(url),
+                        Err(e) => self.info_error = Some(e),
+                    }
+                }
+                if self.info_loading {
+                    ui.spinner();
+                    ui.label(tr("download.fetching_info"));
+                }
+            });
+            if let Some(err) = &self.info_error {
+                ui.colored_label(error_color(), err);
+            }
+
+            // Target kind selector (used when starting).
+            ui.horizontal(|ui| {
+                ui.add_sized([190.0, 20.0], egui::Label::new(tr("download.target")));
+                ui.selectable_value(
+                    &mut self.target,
+                    TargetKind::Video,
+                    tr("download.target_video"),
+                );
+                ui.selectable_value(
+                    &mut self.target,
+                    TargetKind::Channel,
+                    tr("download.target_channel"),
+                );
+                ui.selectable_value(
+                    &mut self.target,
+                    TargetKind::Periodic,
+                    tr("download.target_periodic"),
+                );
+                ui.selectable_value(
+                    &mut self.target,
+                    TargetKind::Playlist,
+                    tr("download.target_playlist"),
+                );
+                ui.selectable_value(
+                    &mut self.target,
+                    TargetKind::PlaylistPeriodic,
+                    tr("download.target_playlist_periodic"),
+                );
+            });
+        });
+
+        // Info card.
+        if let Some(info) = self.info.clone() {
+            card(ui, |ui| {
+                card_title(ui, None, &tr("download.info_section"));
+                ui.horizontal(|ui| {
+                    if let Some(tex) = &self.thumb_texture {
+                        ui.image((tex.id(), egui::vec2(240.0, 135.0)));
+                    }
+                    ui.vertical(|ui| {
+                        ui.label(egui::RichText::new(&info.title).strong().size(16.0));
+                        ui.label(trf(
+                            "download.info_channel",
+                            &[("channel", info.channel.clone())],
+                        ));
+                        ui.label(trf(
+                            "download.info_meta",
+                            &[
+                                ("duration", fmt_duration(info.duration_secs)),
+                                (
+                                    "date",
+                                    info.upload_date
+                                        .clone()
+                                        .unwrap_or_else(|| tr("common.unknown")),
+                                ),
+                                (
+                                    "views",
+                                    info.view_count
+                                        .map(|v| v.to_string())
+                                        .unwrap_or_else(|| tr("common.unknown")),
+                                ),
+                            ],
+                        ));
+                        if info.is_live {
+                            badge(ui, &tr("download.live_now"), accent());
+                        }
+                        let max_h = info.formats.iter().filter_map(|f| f.height).max();
+                        let hdr = info.formats.iter().any(|f| {
+                            f.dynamic_range
+                                .as_deref()
+                                .map(|d| d.to_ascii_uppercase().contains("HDR"))
+                                .unwrap_or(false)
+                        });
+                        ui.label(trf(
+                            "download.info_formats",
+                            &[
+                                ("count", info.formats.len().to_string()),
+                                (
+                                    "resolution",
+                                    max_h
+                                        .map(|h| trf("fmt.height_p", &[("height", h.to_string())]))
+                                        .unwrap_or_else(|| tr("common.unknown")),
+                                ),
+                                (
+                                    "hdr",
+                                    if hdr {
+                                        tr("common.present")
+                                    } else {
+                                        tr("common.absent")
+                                    },
+                                ),
+                                (
+                                    "subtitles",
+                                    if info.subtitle_langs.is_empty() {
+                                        tr("common.none")
+                                    } else {
+                                        info.subtitle_langs.join(", ")
+                                    },
+                                ),
+                            ],
+                        ));
+                        if self.state.settings.auto_setting {
+                            let baseline = self
+                                .state
+                                .settings
+                                .auto_baseline
+                                .clone()
+                                .unwrap_or_else(|| self.state.settings.format.clone());
+                            if let Some(choice) = choose_format_auto(&info.formats, &baseline) {
+                                ui.label(trf(
+                                    "download.auto_choice",
+                                    &[("summary", choice.summary.clone())],
+                                ));
+                            }
+                        }
+                    });
+                });
+            });
         }
+
+        card(ui, |ui| {
+            card_title(ui, Some("2"), &tr("download.settings_section"));
+            self.format_controls(ui, "dl", false);
+
+            // Auto-setting switch (snapshots baseline when turned ON).
+            ui.horizontal(|ui| {
+                ui.add_sized([190.0, 20.0], egui::Label::new(tr("download.auto_setting")));
+                let mut auto = self.state.settings.auto_setting;
+                if ui
+                    .checkbox(&mut auto, tr("download.auto_setting_check"))
+                    .changed()
+                {
+                    self.state.settings.auto_setting = auto;
+                    if auto {
+                        self.state.settings.auto_baseline =
+                            Some(self.state.settings.format.clone());
+                        self.set_message(tr("msg.auto_setting_enabled"));
+                    }
+                    self.mark_dirty();
+                }
+            });
+            if self.state.settings.auto_setting {
+                if let Some(base) = &self.state.settings.auto_baseline {
+                    ui.label(
+                        egui::RichText::new(trf(
+                            "download.auto_baseline",
+                            &[("summary", format_summary(base))],
+                        ))
+                        .weak()
+                        .small(),
+                    );
+                }
+            }
+
+            if self.state.settings.mode == UiMode::Detail {
+                section(ui, &tr("download.detail_section"));
+                self.format_controls(ui, "dl-detail", true);
+                self.detail_extra_controls(ui, "dl-detail");
+            }
+        });
+
+        card(ui, |ui| {
+            card_title(ui, Some("3"), &tr("settings_cat.save"));
+            self.save_dir_control(ui);
+        });
 
         section(ui, &tr("download.queue_section"));
         self.queue_rows(ui);
@@ -2341,12 +2426,12 @@ fn accent() -> egui::Color32 {
 }
 fn status_color(s: JobStatus) -> egui::Color32 {
     match s {
-        JobStatus::Running => egui::Color32::from_rgb(60, 170, 80),
-        JobStatus::Queued => egui::Color32::from_rgb(220, 160, 40),
-        JobStatus::Paused => egui::Color32::from_rgb(150, 150, 150),
-        JobStatus::Completed => egui::Color32::from_rgb(60, 170, 80),
-        JobStatus::Failed => egui::Color32::from_rgb(230, 80, 60),
-        _ => egui::Color32::from_rgb(150, 150, 150),
+        JobStatus::Running => egui::Color32::from_rgb(52, 152, 219),
+        JobStatus::Queued => warn_color(),
+        JobStatus::Paused => egui::Color32::from_rgb(140, 140, 140),
+        JobStatus::Completed => ok_color(),
+        JobStatus::Failed => error_color(),
+        _ => egui::Color32::from_rgb(140, 140, 140),
     }
 }
 
@@ -2403,7 +2488,7 @@ impl App {
             }
         });
         if let Some(err) = &self.channel_error {
-            ui.colored_label(egui::Color32::from_rgb(230, 80, 60), err);
+            ui.colored_label(error_color(), err);
         }
         let visible: Vec<usize> = self
             .channel_entries
@@ -2584,10 +2669,10 @@ impl App {
         }
         let regs = self.state.channels.clone();
         for reg in regs {
-            egui::Frame::group(ui.style()).show(ui, |ui| {
+            card(ui, |ui| {
                 ui.horizontal(|ui| {
+                    badge(ui, &reg.kind.label(), egui::Color32::from_rgb(52, 152, 219));
                     ui.label(egui::RichText::new(&reg.name).strong());
-                    ui.label(egui::RichText::new(reg.kind.label()).weak().small());
                     let mut enabled = reg.enabled;
                     if ui.checkbox(&mut enabled, tr("periodic.enabled")).changed() {
                         if let Some(r) = self.state.channels.iter_mut().find(|c| c.id == reg.id) {
@@ -2641,7 +2726,6 @@ impl App {
                     }
                 });
             });
-            ui.add_space(4.0);
         }
     }
 
@@ -2658,6 +2742,26 @@ impl App {
                     _ => {}
                 }
             }
+            badge(
+                ui,
+                &format!("{} {}", tr("status.running"), r),
+                status_color(JobStatus::Running),
+            );
+            badge(
+                ui,
+                &format!("{} {}", tr("status.queued"), q),
+                status_color(JobStatus::Queued),
+            );
+            badge(
+                ui,
+                &format!("{} {}", tr("status.completed"), done),
+                status_color(JobStatus::Completed),
+            );
+            badge(
+                ui,
+                &format!("{} {}", tr("status.failed"), failed),
+                status_color(JobStatus::Failed),
+            );
             ui.label(trf(
                 "queue.counts",
                 &[
@@ -2712,12 +2816,12 @@ impl App {
                 for i in range {
                     let e = &self.history[total - 1 - i];
                     ui.horizontal(|ui| {
+                        badge(ui, &e.result, egui::Color32::from_rgb(52, 152, 219));
                         ui.vertical(|ui| {
                             ui.label(egui::RichText::new(&e.title).strong());
                             ui.label(
                                 egui::RichText::new(format!(
-                                    "{} / {} / {} / {} / {}",
-                                    e.result,
+                                    "{} / {} / {} / {}",
                                     fmt_rfc3339_local(&e.finished_at),
                                     e.channel,
                                     e.format_summary,
@@ -2783,10 +2887,7 @@ impl App {
             ui.label(tr("engine.loading_info"));
         }
         if self.engine_path().is_none() {
-            ui.colored_label(
-                egui::Color32::from_rgb(230, 80, 60),
-                tr("engine.not_found_hint"),
-            );
+            ui.colored_label(error_color(), tr("engine.not_found_hint"));
         }
         ui.add_space(6.0);
         labeled(ui, &tr("engine.update_channel"), |ui| {
@@ -2896,10 +2997,7 @@ impl App {
                 ));
             }
             None => {
-                ui.colored_label(
-                    egui::Color32::from_rgb(220, 160, 40),
-                    tr("engine.ffmpeg_missing"),
-                );
+                ui.colored_label(warn_color(), tr("engine.ffmpeg_missing"));
                 ui.label(tr("engine.ffmpeg_install_hint"));
             }
         }
@@ -2935,28 +3033,16 @@ impl App {
         if let Some(st) = &self.browser_status {
             labeled(ui, &tr("common.chrome"), |ui| {
                 if st.chrome_registered {
-                    ui.colored_label(
-                        egui::Color32::from_rgb(60, 170, 80),
-                        tr("common.registered"),
-                    );
+                    ui.colored_label(ok_color(), tr("common.registered"));
                 } else {
-                    ui.colored_label(
-                        egui::Color32::from_rgb(220, 160, 40),
-                        tr("common.unregistered"),
-                    );
+                    ui.colored_label(warn_color(), tr("common.unregistered"));
                 }
             });
             labeled(ui, &tr("common.firefox"), |ui| {
                 if st.firefox_registered {
-                    ui.colored_label(
-                        egui::Color32::from_rgb(60, 170, 80),
-                        tr("common.registered"),
-                    );
+                    ui.colored_label(ok_color(), tr("common.registered"));
                 } else {
-                    ui.colored_label(
-                        egui::Color32::from_rgb(220, 160, 40),
-                        tr("common.unregistered"),
-                    );
+                    ui.colored_label(warn_color(), tr("common.unregistered"));
                 }
             });
             labeled(ui, &tr("browser.manifest_dir"), |ui| {
@@ -3145,12 +3231,14 @@ impl App {
             ui.vertical(|ui| {
                 ui.set_width(190.0);
                 for cat in SettingsCategory::ALL {
-                    if ui
-                        .selectable_label(self.settings_category == cat, cat.label())
-                        .clicked()
-                    {
+                    let resp = ui.add_sized(
+                        [ui.available_width(), 32.0],
+                        egui::Button::selectable(self.settings_category == cat, cat.label()),
+                    );
+                    if resp.clicked() {
                         self.settings_category = cat;
                     }
+                    ui.add_space(2.0);
                 }
             });
             ui.separator();
@@ -3159,7 +3247,9 @@ impl App {
                 egui::ScrollArea::vertical()
                     .max_height((ui.available_height() - 10.0).max(200.0))
                     .show(ui, |ui| {
-                        self.ui_settings_category(ui);
+                        card(ui, |ui| {
+                            self.ui_settings_category(ui);
+                        });
                     });
             });
         });
@@ -3304,10 +3394,7 @@ impl App {
                 ui.add_space(6.0);
                 ui.label(tr("login.howto"));
                 ui.add_space(4.0);
-                ui.label(
-                    egui::RichText::new(tr("login.note"))
-                        .color(egui::Color32::from_rgb(220, 160, 40)),
-                );
+                ui.label(egui::RichText::new(tr("login.note")).color(warn_color()));
                 ui.add_space(4.0);
                 ui.label(
                     egui::RichText::new(tr("login.no_password_note"))
@@ -3658,17 +3745,46 @@ impl eframe::App for App {
 
         // Top bar: title + simple/detail toggle (always visible) + engine dot.
         egui::TopBottomPanel::top("topbar").show(ctx, |ui| {
+            ui.add_space(4.0);
             ui.horizontal(|ui| {
+                egui::Frame::new()
+                    .fill(accent())
+                    .corner_radius(7)
+                    .inner_margin(egui::Margin::symmetric(9, 3))
+                    .show(ui, |ui| {
+                        ui.label(
+                            egui::RichText::new("\u{25b6}")
+                                .strong()
+                                .color(egui::Color32::WHITE),
+                        );
+                    });
                 ui.label(
                     egui::RichText::new("YouTube Video Downloader")
                         .strong()
                         .size(17.0),
                 );
+                ui.label(
+                    egui::RichText::new(concat!("v", env!("CARGO_PKG_VERSION")))
+                        .small()
+                        .weak(),
+                );
                 ui.add_space(16.0);
                 let mut mode = self.state.settings.mode;
                 let before = mode;
-                ui.selectable_value(&mut mode, UiMode::Simple, tr("mode.simple"));
-                ui.selectable_value(&mut mode, UiMode::Detail, tr("mode.detail"));
+                egui::Frame::new()
+                    .fill(ui.visuals().faint_bg_color)
+                    .stroke(egui::Stroke::new(
+                        1.0_f32,
+                        ui.visuals().widgets.noninteractive.bg_stroke.color,
+                    ))
+                    .corner_radius(9)
+                    .inner_margin(egui::Margin::symmetric(4, 2))
+                    .show(ui, |ui| {
+                        ui.horizontal(|ui| {
+                            ui.selectable_value(&mut mode, UiMode::Simple, tr("mode.simple"));
+                            ui.selectable_value(&mut mode, UiMode::Detail, tr("mode.detail"));
+                        });
+                    });
                 if mode != before {
                     self.state.settings.mode = mode;
                     self.mark_dirty();
@@ -3676,20 +3792,18 @@ impl eframe::App for App {
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     if self.engine_path().is_some() {
                         ui.colored_label(
-                            egui::Color32::from_rgb(60, 170, 80),
+                            ok_color(),
                             trf(
                                 "topbar.engine_ok",
                                 &[("version", self.engine_version_text())],
                             ),
                         );
                     } else {
-                        ui.colored_label(
-                            egui::Color32::from_rgb(230, 80, 60),
-                            tr("topbar.engine_missing"),
-                        );
+                        ui.colored_label(error_color(), tr("topbar.engine_missing"));
                     }
                 });
             });
+            ui.add_space(4.0);
         });
 
         // Bottom status bar.
@@ -3738,12 +3852,37 @@ impl eframe::App for App {
             });
         });
 
-        // Left navigation.
+        // Fixed action bar (download tab only), above the status bar.
+        if self.tab == Tab::Download {
+            egui::TopBottomPanel::bottom("actionbar").show(ctx, |ui| {
+                ui.add_space(6.0);
+                ui.horizontal(|ui| {
+                    // Align with the central panel, past the sidebar.
+                    ui.add_space(216.0);
+                    self.ui_start_action(ui);
+                });
+                ui.add_space(6.0);
+            });
+        }
+
+        // Left navigation: category list with count badges; engine/login
+        // status and social icons pinned at the bottom.
         egui::SidePanel::left("nav")
             .resizable(false)
-            .exact_width(168.0)
+            .exact_width(200.0)
             .show(ctx, |ui| {
-                ui.add_space(6.0);
+                ui.add_space(8.0);
+                let queue_active = self
+                    .state
+                    .queue
+                    .iter()
+                    .filter(|j| {
+                        matches!(
+                            j.status,
+                            JobStatus::Running | JobStatus::Queued | JobStatus::Paused
+                        )
+                    })
+                    .count();
                 for tab in [
                     Tab::Download,
                     Tab::Channel,
@@ -3754,10 +3893,88 @@ impl eframe::App for App {
                     Tab::Browser,
                     Tab::Settings,
                 ] {
-                    let resp = ui.add_sized(
-                        [ui.available_width(), 36.0],
-                        egui::Button::selectable(self.tab == tab, tab.label()),
+                    let count = match tab {
+                        Tab::Queue => queue_active,
+                        Tab::Periodic => self.state.channels.len(),
+                        Tab::History => self.history.len(),
+                        Tab::Channel => self.channel_entries.len(),
+                        _ => 0,
+                    };
+                    let selected = self.tab == tab;
+                    let (rect, resp) = ui.allocate_exact_size(
+                        egui::vec2(ui.available_width(), 38.0),
+                        egui::Sense::click(),
                     );
+                    if ui.is_rect_visible(rect) {
+                        let visuals = ui.visuals().clone();
+                        let fill = if selected {
+                            egui::Color32::from_rgba_unmultiplied(
+                                230,
+                                33,
+                                23,
+                                if visuals.dark_mode { 52 } else { 30 },
+                            )
+                        } else if resp.hovered() {
+                            visuals.widgets.hovered.weak_bg_fill
+                        } else {
+                            egui::Color32::TRANSPARENT
+                        };
+                        ui.painter().rect_filled(rect, 8.0, fill);
+                        if selected {
+                            let bar = egui::Rect::from_min_size(
+                                rect.min + egui::vec2(0.0, 7.0),
+                                egui::vec2(4.0, rect.height() - 14.0),
+                            );
+                            ui.painter().rect_filled(bar, 2.0, accent());
+                        }
+                        ui.painter().text(
+                            rect.min + egui::vec2(16.0, rect.height() / 2.0),
+                            egui::Align2::LEFT_CENTER,
+                            tab.label(),
+                            egui::FontId::proportional(14.5),
+                            if selected {
+                                visuals.text_color()
+                            } else {
+                                visuals.weak_text_color()
+                            },
+                        );
+                        if count > 0 {
+                            let text = count.to_string();
+                            let font = egui::FontId::proportional(11.5);
+                            let galley = ui.painter().layout_no_wrap(
+                                text.clone(),
+                                font.clone(),
+                                egui::Color32::WHITE,
+                            );
+                            let pill = egui::Rect::from_center_size(
+                                egui::pos2(
+                                    rect.max.x - 14.0 - galley.size().x / 2.0,
+                                    rect.center().y,
+                                ),
+                                egui::vec2(galley.size().x + 14.0, 19.0),
+                            );
+                            ui.painter().rect_filled(
+                                pill,
+                                9.5,
+                                if tab == Tab::Queue && queue_active > 0 {
+                                    accent()
+                                } else {
+                                    visuals.widgets.inactive.bg_fill
+                                },
+                            );
+                            ui.painter().text(
+                                pill.center(),
+                                egui::Align2::CENTER_CENTER,
+                                text,
+                                font,
+                                if tab == Tab::Queue && queue_active > 0 {
+                                    egui::Color32::WHITE
+                                } else {
+                                    visuals.weak_text_color()
+                                },
+                            );
+                        }
+                    }
                     if resp.clicked() {
                         self.tab = tab;
                         if tab == Tab::Engine {
@@ -3768,8 +3985,9 @@ impl eframe::App for App {
                             self.browser_status = Some(native_host_status(&self.paths));
                         }
                     }
+                    ui.add_space(2.0);
                 }
-                // Social icons, small and out of the way at the nav bottom.
+                // Bottom block: engine + login status, then social icons.
                 ui.with_layout(egui::Layout::bottom_up(egui::Align::LEFT), |ui| {
                     ui.add_space(8.0);
                     if let Some(textures) = &self.social_textures {
@@ -3788,40 +4006,75 @@ impl eframe::App for App {
                             }
                         });
                     }
+                    ui.add_space(6.0);
+                    let auth = AuthConfig::from_settings(&self.state.settings);
+                    ui.label(egui::RichText::new(auth.status_text()).small().color(
+                        if auth.is_enabled() {
+                            ok_color()
+                        } else {
+                            ui.visuals().weak_text_color()
+                        },
+                    ));
+                    if self.engine_path().is_some() {
+                        ui.colored_label(
+                            ok_color(),
+                            egui::RichText::new(trf(
+                                "topbar.engine_ok",
+                                &[("version", self.engine_version_text())],
+                            ))
+                            .small(),
+                        );
+                    } else {
+                        ui.colored_label(
+                            error_color(),
+                            egui::RichText::new(tr("topbar.engine_missing")).small(),
+                        );
+                    }
+                    ui.separator();
                 });
             });
 
-        egui::CentralPanel::default().show(ctx, |ui| {
-            // ffmpeg-missing banner.
-            if self.ffmpeg.is_none() {
-                egui::Frame::group(ui.style())
-                    .fill(egui::Color32::from_rgba_unmultiplied(220, 160, 40, 36))
-                    .show(ui, |ui| {
-                        ui.horizontal(|ui| {
-                            ui.label(tr("banner.ffmpeg_missing"));
-                            if ui.button(tr("banner.go_engine_tab")).clicked() {
-                                self.tab = Tab::Engine;
-                            }
+        egui::CentralPanel::default()
+            .frame(
+                egui::Frame::new()
+                    .fill(if self.state.settings.theme == ThemeChoice::Dark {
+                        egui::Color32::from_rgb(15, 15, 15)
+                    } else {
+                        egui::Color32::from_rgb(249, 249, 249)
+                    })
+                    .inner_margin(egui::Margin::same(16)),
+            )
+            .show(ctx, |ui| {
+                // ffmpeg-missing banner.
+                if self.ffmpeg.is_none() {
+                    egui::Frame::group(ui.style())
+                        .fill(egui::Color32::from_rgba_unmultiplied(220, 160, 40, 36))
+                        .show(ui, |ui| {
+                            ui.horizontal(|ui| {
+                                ui.label(tr("banner.ffmpeg_missing"));
+                                if ui.button(tr("banner.go_engine_tab")).clicked() {
+                                    self.tab = Tab::Engine;
+                                }
+                            });
                         });
-                    });
-                ui.add_space(6.0);
-            }
-            match self.tab {
-                Tab::Channel => self.ui_channel(ui),
-                Tab::History => self.ui_history(ui),
-                Tab::Settings => self.ui_settings(ui),
-                _ => {
-                    egui::ScrollArea::vertical().show(ui, |ui| match self.tab {
-                        Tab::Download => self.ui_download(ui),
-                        Tab::Periodic => self.ui_periodic(ui),
-                        Tab::Queue => self.ui_queue(ui),
-                        Tab::Engine => self.ui_engine(ui),
-                        Tab::Browser => self.ui_browser(ui),
-                        _ => {}
-                    });
+                    ui.add_space(6.0);
                 }
-            }
-        });
+                match self.tab {
+                    Tab::Channel => self.ui_channel(ui),
+                    Tab::History => self.ui_history(ui),
+                    Tab::Settings => self.ui_settings(ui),
+                    _ => {
+                        egui::ScrollArea::vertical().show(ui, |ui| match self.tab {
+                            Tab::Download => self.ui_download(ui),
+                            Tab::Periodic => self.ui_periodic(ui),
+                            Tab::Queue => self.ui_queue(ui),
+                            Tab::Engine => self.ui_engine(ui),
+                            Tab::Browser => self.ui_browser(ui),
+                            _ => {}
+                        });
+                    }
+                }
+            });
 
         // First-run lawful-use notice modal.
         if !self.state.settings.lawful_notice_acknowledged {
@@ -3864,17 +4117,108 @@ impl eframe::App for App {
 }
 
 fn apply_theme(ctx: &egui::Context, theme: ThemeChoice) {
-    let mut visuals = match theme {
-        ThemeChoice::Dark => egui::Visuals::dark(),
-        ThemeChoice::Light => egui::Visuals::light(),
+    // Design tokens, defined for both themes so the dark/light toggle
+    // keeps working with the same layout. Accent is YouTube-style red;
+    // semantic colors (ok/warn/error) stay distinguishable from it.
+    let dark = theme == ThemeChoice::Dark;
+    let mut visuals = if dark {
+        egui::Visuals::dark()
+    } else {
+        egui::Visuals::light()
     };
-    visuals.selection.bg_fill = egui::Color32::from_rgba_unmultiplied(230, 33, 23, 90);
+    let (bg, panel, card, border, text, weak, input) = if dark {
+        (
+            egui::Color32::from_rgb(15, 15, 15),
+            egui::Color32::from_rgb(24, 24, 24),
+            egui::Color32::from_rgb(33, 33, 33),
+            egui::Color32::from_rgb(52, 52, 52),
+            egui::Color32::from_rgb(241, 241, 241),
+            egui::Color32::from_rgb(170, 170, 170),
+            egui::Color32::from_rgb(18, 18, 18),
+        )
+    } else {
+        (
+            egui::Color32::from_rgb(249, 249, 249),
+            egui::Color32::WHITE,
+            egui::Color32::WHITE,
+            egui::Color32::from_rgb(224, 224, 224),
+            egui::Color32::from_rgb(15, 15, 15),
+            egui::Color32::from_rgb(96, 96, 96),
+            egui::Color32::WHITE,
+        )
+    };
+    visuals.window_fill = panel;
+    visuals.panel_fill = panel;
+    visuals.faint_bg_color = card;
+    visuals.extreme_bg_color = input;
+    visuals.code_bg_color = card;
+    visuals.override_text_color = Some(text);
+    visuals.weak_text_color = Some(weak);
+    visuals.window_stroke = egui::Stroke::new(1.0_f32, border);
+    visuals.window_corner_radius = egui::CornerRadius::same(10);
+    visuals.menu_corner_radius = egui::CornerRadius::same(8);
+    let _ = bg;
+    for w in [
+        &mut visuals.widgets.noninteractive,
+        &mut visuals.widgets.inactive,
+        &mut visuals.widgets.hovered,
+        &mut visuals.widgets.active,
+        &mut visuals.widgets.open,
+    ] {
+        w.corner_radius = egui::CornerRadius::same(7);
+        w.fg_stroke = egui::Stroke::new(1.0_f32, text);
+    }
+    visuals.widgets.noninteractive.bg_fill = card;
+    visuals.widgets.noninteractive.weak_bg_fill = card;
+    visuals.widgets.noninteractive.bg_stroke = egui::Stroke::new(1.0_f32, border);
+    visuals.widgets.inactive.bg_fill = if dark {
+        egui::Color32::from_rgb(44, 44, 44)
+    } else {
+        egui::Color32::from_rgb(240, 240, 240)
+    };
+    visuals.widgets.inactive.weak_bg_fill = visuals.widgets.inactive.bg_fill;
+    visuals.widgets.inactive.bg_stroke = egui::Stroke::new(1.0_f32, border);
+    visuals.widgets.hovered.bg_fill = if dark {
+        egui::Color32::from_rgb(58, 58, 58)
+    } else {
+        egui::Color32::from_rgb(230, 230, 230)
+    };
+    visuals.widgets.hovered.weak_bg_fill = visuals.widgets.hovered.bg_fill;
+    visuals.widgets.hovered.bg_stroke = egui::Stroke::new(1.0_f32, border);
+    visuals.widgets.active.bg_fill = accent();
+    visuals.widgets.active.weak_bg_fill =
+        egui::Color32::from_rgba_unmultiplied(230, 33, 23, if dark { 70 } else { 36 });
+    // NOTE: egui derives strong-text color from widgets.active.fg_stroke,
+    // so it must stay the theme text color (not white) or headings vanish
+    // in the light theme. Accent buttons set white text explicitly.
+    visuals.widgets.active.fg_stroke = egui::Stroke::new(1.0_f32, text);
+    visuals.widgets.open.bg_fill = visuals.widgets.hovered.bg_fill;
+    visuals.selection.bg_fill =
+        egui::Color32::from_rgba_unmultiplied(230, 33, 23, if dark { 90 } else { 56 });
     visuals.selection.stroke = egui::Stroke::new(1.0_f32, accent());
     visuals.hyperlink_color = accent();
-    visuals.widgets.active.bg_fill = accent();
-    visuals.widgets.active.weak_bg_fill = egui::Color32::from_rgba_unmultiplied(230, 33, 23, 60);
-    visuals.widgets.hovered.weak_bg_fill = egui::Color32::from_rgba_unmultiplied(230, 33, 23, 36);
     ctx.set_visuals(visuals);
+    ctx.style_mut(|style| {
+        style.spacing.item_spacing = egui::vec2(8.0, 6.0);
+        style.spacing.button_padding = egui::vec2(10.0, 5.0);
+        style.spacing.interact_size.y = 26.0;
+        use egui::{FontFamily, FontId, TextStyle};
+        style
+            .text_styles
+            .insert(TextStyle::Body, FontId::new(14.0, FontFamily::Proportional));
+        style.text_styles.insert(
+            TextStyle::Button,
+            FontId::new(14.0, FontFamily::Proportional),
+        );
+        style.text_styles.insert(
+            TextStyle::Small,
+            FontId::new(12.0, FontFamily::Proportional),
+        );
+        style.text_styles.insert(
+            TextStyle::Heading,
+            FontId::new(20.0, FontFamily::Proportional),
+        );
+    });
 }
 
 /// Windows system-font fallback candidates (registered name, file name),

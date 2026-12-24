@@ -1,6 +1,6 @@
 [package]
 name = "yvd-native-host"
-version = "1.1.2"
+version = "1.2.0"
 edition = "2021"
 description = "YouTube Video Downloader Native Messaging host"
 license = "GPL-3.0-or-later"

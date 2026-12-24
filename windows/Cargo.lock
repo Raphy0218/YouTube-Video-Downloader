@@ -4161,7 +4161,7 @@ dependencies = [
 
 [[package]]
 name = "yvd-app"
-version = "1.1.2"
+version = "1.2.0"
 dependencies = [
  "chrono",
  "eframe",
@@ -4177,7 +4177,7 @@ dependencies = [
 
 [[package]]
 name = "yvd-cli"
-version = "1.1.2"
+version = "1.2.0"
 dependencies = [
  "chrono",
  "serde_json",
@@ -4187,7 +4187,7 @@ dependencies = [
 
 [[package]]
 name = "yvd-core"
-version = "1.1.2"
+version = "1.2.0"
 dependencies = [
  "chrono",
  "reqwest",
@@ -4198,7 +4198,7 @@ dependencies = [
 
 [[package]]
 name = "yvd-native-host"
-version = "1.1.2"
+version = "1.2.0"
 dependencies = [
  "chrono",
  "serde_json",
