@@ -1,9 +1,9 @@
-# YouTube Video Downloader — Firefox拡張機能 Github v1.2.0
+# YouTube Video Downloader — Firefox拡張機能 Github v1.2.1
 
 Designer: Raphy0218, Muse AI
 Creator: Muse AI
 
-> **Github v1.2.0変更点**: Windowsアプリ側のGUI整備に合わせた版上げ（拡張機能自体の変更なし）。
+> **Github v1.2.1変更点**: Windowsアプリ側の多言語表示修正に合わせた版上げ（拡張機能自体の変更なし）。
 >
 > **Github v1.1.2変更点**: Windowsアプリ側の軽量化に合わせた版上げ（拡張機能自体の変更なし）。
 >
@@ -17,7 +17,7 @@ YouTubeの動画・チャンネル・再生リスト・フィードから、Wind
 ## インストール（一時的なアドオンとして読み込む）
 1. 先にWindowsアプリを起動し、「ブラウザ連携」画面で「Native Messaging Hostを登録」を押す
 2. Firefoxで `about:debugging#/runtime/this-firefox` を開く
-3. 「一時的なアドオンを読み込む」で、このフォルダ（`Firefox\Github v1.2.0`）の `manifest.json` を選ぶ
+3. 「一時的なアドオンを読み込む」で、このフォルダ（`Firefox\Github v1.2.1`）の `manifest.json` を選ぶ
 4. YouTubeを開くと、動画ページのアクション行・フィードの各動画・チャンネルページ・再生リストページに
    ダウンロードボタンが表示されます
 

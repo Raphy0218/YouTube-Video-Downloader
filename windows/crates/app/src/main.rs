@@ -16,21 +16,43 @@ use std::time::{Duration, Instant};
 use eframe::egui;
 use yvd_core::*;
 
+mod text_display;
+use text_display::display_text;
+
+/// Display-layer translation: egui has no bidi reordering or Arabic
+/// joining, so every string handed to the UI goes through
+/// [`display_text`] (visual order). LTR strings pass through unchanged.
+/// Strings that are composed into a larger translated string (format
+/// summaries, error kinds) must use the raw core functions instead, or
+/// they would be reordered twice.
+fn tr(key: &str) -> String {
+    display_text(&yvd_core::tr(key))
+}
+fn trf(key: &str, args: &[(&str, String)]) -> String {
+    display_text(&yvd_core::trf(key, args))
+}
+
 // ---------------------------------------------------------------------------
 // Labels (app-side so the UI does not depend on core label() coverage)
 // ---------------------------------------------------------------------------
 
 fn container_label(c: Container) -> String {
+    display_text(&container_label_raw(c))
+}
+fn container_label_raw(c: Container) -> String {
     match c {
         Container::Mp4 => "MP4".to_string(),
         Container::Mkv => "MKV".to_string(),
         Container::Webm => "WebM".to_string(),
-        Container::Original => tr("opt.container_original"),
+        Container::Original => yvd_core::tr("opt.container_original"),
     }
 }
 fn vcodec_label(v: VideoCodec) -> String {
+    display_text(&vcodec_label_raw(v))
+}
+fn vcodec_label_raw(v: VideoCodec) -> String {
     match v {
-        VideoCodec::Any => tr("opt.auto_unspecified"),
+        VideoCodec::Any => yvd_core::tr("opt.auto_unspecified"),
         VideoCodec::Av1 => "AV1".to_string(),
         VideoCodec::Vp9 => "VP9".to_string(),
         VideoCodec::H264 => "H.264 (AVC)".to_string(),
@@ -38,8 +60,11 @@ fn vcodec_label(v: VideoCodec) -> String {
     }
 }
 fn acodec_label(a: AudioCodec) -> String {
+    display_text(&acodec_label_raw(a))
+}
+fn acodec_label_raw(a: AudioCodec) -> String {
     match a {
-        AudioCodec::Any => tr("opt.auto_unspecified"),
+        AudioCodec::Any => yvd_core::tr("opt.auto_unspecified"),
         AudioCodec::Opus => "Opus".to_string(),
         AudioCodec::Aac => "AAC".to_string(),
         AudioCodec::Flac => "FLAC".to_string(),
@@ -55,11 +80,14 @@ fn hdr_label(h: HdrPreference) -> String {
     }
 }
 fn audio_quality_label(q: AudioQuality) -> String {
+    display_text(&audio_quality_label_raw(q))
+}
+fn audio_quality_label_raw(q: AudioQuality) -> String {
     match q {
-        AudioQuality::Best => tr("opt.aq_best"),
-        AudioQuality::High => tr("opt.aq_high"),
-        AudioQuality::Medium => tr("opt.aq_medium"),
-        AudioQuality::Low => tr("opt.aq_low"),
+        AudioQuality::Best => yvd_core::tr("opt.aq_best"),
+        AudioQuality::High => yvd_core::tr("opt.aq_high"),
+        AudioQuality::Medium => yvd_core::tr("opt.aq_medium"),
+        AudioQuality::Low => yvd_core::tr("opt.aq_low"),
     }
 }
 fn folder_label(f: FolderStructure) -> String {
@@ -70,13 +98,13 @@ fn folder_label(f: FolderStructure) -> String {
     }
 }
 fn auth_mode_label(m: AuthMode) -> String {
-    m.label()
+    display_text(&m.label())
 }
 fn cookie_browser_label(b: CookieBrowser) -> String {
-    b.label()
+    display_text(&b.label())
 }
 fn folder_name_mode_label(m: FolderNameMode) -> String {
-    m.label()
+    display_text(&m.label())
 }
 fn existing_label(e: ExistingPolicy) -> String {
     match e {
@@ -114,37 +142,40 @@ fn source_label(s: JobSource) -> String {
 }
 fn error_kind_label(k: ErrorKind) -> String {
     match k {
-        ErrorKind::Network => tr("error_kind.network"),
-        ErrorKind::Server => tr("error_kind.server"),
-        ErrorKind::NoFormat => tr("error_kind.no_format"),
-        ErrorKind::EngineIncompatible => tr("error_kind.engine_incompatible"),
-        ErrorKind::Auth => tr("error_kind.auth"),
-        ErrorKind::SavePath => tr("error_kind.save_path"),
-        ErrorKind::DiskFull => tr("error_kind.disk_full"),
-        ErrorKind::Dependency => tr("error_kind.dependency"),
-        ErrorKind::Cancelled => tr("error_kind.cancelled"),
-        ErrorKind::Unknown => tr("error_kind.unknown"),
+        ErrorKind::Network => yvd_core::tr("error_kind.network"),
+        ErrorKind::Server => yvd_core::tr("error_kind.server"),
+        ErrorKind::NoFormat => yvd_core::tr("error_kind.no_format"),
+        ErrorKind::EngineIncompatible => yvd_core::tr("error_kind.engine_incompatible"),
+        ErrorKind::Auth => yvd_core::tr("error_kind.auth"),
+        ErrorKind::SavePath => yvd_core::tr("error_kind.save_path"),
+        ErrorKind::DiskFull => yvd_core::tr("error_kind.disk_full"),
+        ErrorKind::Dependency => yvd_core::tr("error_kind.dependency"),
+        ErrorKind::Cancelled => yvd_core::tr("error_kind.cancelled"),
+        ErrorKind::Unknown => yvd_core::tr("error_kind.unknown"),
     }
 }
+/// Logical-order summary: composed into translated strings (which are
+/// display-transformed as a whole) and stored in history, so it must
+/// NOT be display-transformed here.
 fn format_summary(f: &FormatSettings) -> String {
     match f.kind {
-        MediaKind::Audio => trf(
+        MediaKind::Audio => yvd_core::trf(
             "fmt.audio_summary",
             &[
-                ("codec", acodec_label(f.audio_codec)),
-                ("quality", audio_quality_label(f.audio_quality)),
+                ("codec", acodec_label_raw(f.audio_codec)),
+                ("quality", audio_quality_label_raw(f.audio_quality)),
             ],
         ),
         MediaKind::Video => {
             let res = f
                 .max_height
-                .map(|h| trf("fmt.res_up_to", &[("height", h.to_string())]))
-                .unwrap_or_else(|| tr("fmt.best_quality"));
-            trf(
+                .map(|h| yvd_core::trf("fmt.res_up_to", &[("height", h.to_string())]))
+                .unwrap_or_else(|| yvd_core::tr("fmt.best_quality"));
+            yvd_core::trf(
                 "fmt.video_summary",
                 &[
-                    ("container", container_label(f.container)),
-                    ("codec", vcodec_label(f.video_codec)),
+                    ("container", container_label_raw(f.container)),
+                    ("codec", vcodec_label_raw(f.video_codec)),
                     ("resolution", res),
                 ],
             )
@@ -387,6 +418,7 @@ struct App {
     last_save: Instant,
     message: String,
     applied_theme: Option<ThemeChoice>,
+    fonts_locale: Option<String>,
     i18n: Translations,
     social_textures: Option<[egui::TextureHandle; 3]>,
 
@@ -492,6 +524,7 @@ impl App {
             last_save: Instant::now(),
             message: String::new(),
             applied_theme: None,
+            fonts_locale: None,
             i18n,
             social_textures: None,
             url: String::new(),
@@ -1878,7 +1911,7 @@ impl App {
                     } else {
                         job.title.clone()
                     };
-                    ui.label(egui::RichText::new(title).strong());
+                    ui.label(egui::RichText::new(display_text(&title)).strong());
                 });
                 ui.horizontal(|ui| {
                     ui.label(egui::RichText::new(source_label(job.source)).weak().small());
@@ -1923,11 +1956,11 @@ impl App {
                     if job.status == JobStatus::Failed {
                         ui.colored_label(
                             error_color(),
-                            format!(
+                            display_text(&format!(
                                 "{}: {}",
                                 error_kind_label(kind),
                                 job.error.as_deref().unwrap_or("")
-                            ),
+                            )),
                         );
                     }
                 } else if let Some(err) = &job.error {
@@ -2156,7 +2189,11 @@ impl App {
                         ui.image((tex.id(), egui::vec2(240.0, 135.0)));
                     }
                     ui.vertical(|ui| {
-                        ui.label(egui::RichText::new(&info.title).strong().size(16.0));
+                        ui.label(
+                            egui::RichText::new(display_text(&info.title))
+                                .strong()
+                                .size(16.0),
+                        );
                         ui.label(trf(
                             "download.info_channel",
                             &[("channel", info.channel.clone())],
@@ -2453,7 +2490,11 @@ impl App {
         );
         if let Some(collection) = &self.channel_collection {
             if !collection.title.is_empty() {
-                ui.label(egui::RichText::new(&collection.title).strong().size(15.0));
+                ui.label(
+                    egui::RichText::new(display_text(&collection.title))
+                        .strong()
+                        .size(15.0),
+                );
             }
         }
         ui.horizontal(|ui| {
@@ -2524,11 +2565,11 @@ impl App {
                     let (entry, checked) = &mut self.channel_entries[idx];
                     ui.horizontal(|ui| {
                         ui.checkbox(checked, "");
-                        ui.label(format!(
+                        ui.label(display_text(&format!(
                             "{}  ({})",
                             entry.title,
                             fmt_duration(entry.duration_secs)
-                        ));
+                        )));
                         if self.state.archive.contains(&entry.video_id) {
                             ui.label(
                                 egui::RichText::new(tr("channel.downloaded_badge"))
@@ -2671,8 +2712,12 @@ impl App {
         for reg in regs {
             card(ui, |ui| {
                 ui.horizontal(|ui| {
-                    badge(ui, &reg.kind.label(), egui::Color32::from_rgb(52, 152, 219));
-                    ui.label(egui::RichText::new(&reg.name).strong());
+                    badge(
+                        ui,
+                        &display_text(&reg.kind.label()),
+                        egui::Color32::from_rgb(52, 152, 219),
+                    );
+                    ui.label(egui::RichText::new(display_text(&reg.name)).strong());
                     let mut enabled = reg.enabled;
                     if ui.checkbox(&mut enabled, tr("periodic.enabled")).changed() {
                         if let Some(r) = self.state.channels.iter_mut().find(|c| c.id == reg.id) {
@@ -2818,15 +2863,15 @@ impl App {
                     ui.horizontal(|ui| {
                         badge(ui, &e.result, egui::Color32::from_rgb(52, 152, 219));
                         ui.vertical(|ui| {
-                            ui.label(egui::RichText::new(&e.title).strong());
+                            ui.label(egui::RichText::new(display_text(&e.title)).strong());
                             ui.label(
-                                egui::RichText::new(format!(
+                                egui::RichText::new(display_text(&format!(
                                     "{} / {} / {} / {}",
                                     fmt_rfc3339_local(&e.finished_at),
                                     e.channel,
                                     e.format_summary,
                                     fmt_bytes(e.file_size)
-                                ))
+                                )))
                                 .small()
                                 .weak(),
                             );
@@ -3268,7 +3313,7 @@ impl App {
                     let display = |setting: LanguageSetting| match setting {
                         LanguageSetting::System => tr("settings.system_language"),
                         LanguageSetting::Locale(code) => locale_info(code)
-                            .map(|info| info.native_name.to_string())
+                            .map(|info| display_text(info.native_name))
                             .unwrap_or_else(|| code.to_string()),
                     };
                     let mut chosen: Option<LanguageSetting> = None;
@@ -3736,6 +3781,12 @@ impl eframe::App for App {
             let image = egui::ColorImage::from_rgba_unmultiplied([w, h], &rgba);
             self.thumb_texture =
                 Some(ctx.load_texture("thumbnail", image, egui::TextureOptions::LINEAR));
+        }
+        // Font fallback order depends on the display locale (see
+        // install_fonts); reinstall when the language changes.
+        if self.fonts_locale.as_deref() != Some(self.i18n.locale()) {
+            self.fonts_locale = Some(self.i18n.locale().to_string());
+            install_fonts(ctx, self.i18n.locale());
         }
         // Theme
         if self.applied_theme != Some(self.state.settings.theme) {
@@ -4221,40 +4272,77 @@ fn apply_theme(ctx: &egui::Context, theme: ThemeChoice) {
     });
 }
 
-/// Windows system-font fallback candidates (registered name, file name),
-/// covering the 48 supported locales. TTCs use their first face.
-/// Note: egui has no RTL reordering or complex text shaping, so Arabic /
-/// Hebrew / Indic scripts may render with imperfect joining/order even
-/// with these fonts loaded; the glyphs themselves will not be tofu.
-const SYSTEM_FALLBACK_FONTS: &[(&str, &str)] = &[
-    ("segoe-ui", "segoeui.ttf"), // Latin, Cyrillic, Greek, Hebrew, Arabic, ...
-    ("tahoma", "tahoma.ttf"),    // Arabic, Thai, ...
-    ("arial", "arial.ttf"),      // Latin, Cyrillic, Greek, Hebrew, Arabic
-    ("ms-yahei", "msyh.ttc"),    // Chinese (Simplified)
-    ("ms-jhenghei", "msjh.ttc"), // Chinese (Traditional)
+/// Windows system fonts (registered name, file name) covering the 48
+/// supported locales. TTCs use their first face. No bundled font:
+/// everything is referenced from the OS fonts folder.
+///
+/// Order matters more than coverage: egui picks the FIRST font that has
+/// a glyph. Japanese fonts carry full-width Cyrillic/Greek/Hangul-ish
+/// glyphs, so putting Yu Gothic first made Russian/Ukrainian/Greek UI
+/// text render with huge letter spacing, and Chinese text fell through
+/// to a mix of Japanese kanji and YaHei. The chain therefore starts
+/// with Segoe UI (Latin/Cyrillic/Greek/Hebrew/Arabic at normal widths),
+/// then the current locale's script font, then the rest as fallback
+/// for mixed content such as video titles.
+const SYSTEM_FONTS: &[(&str, &str)] = &[
+    ("segoe-ui", "segoeui.ttf"),     // Latin, Cyrillic, Greek, Hebrew, Arabic
+    ("YuGothic", "YuGothM.ttc"),     // Japanese
+    ("ms-yahei", "msyh.ttc"),        // Chinese (Simplified)
+    ("ms-jhenghei", "msjh.ttc"),     // Chinese (Traditional)
     ("malgun-gothic", "malgun.ttf"), // Korean
-    ("nirmala-ui", "Nirmala.ttc"), // Devanagari, Bengali, Tamil, Telugu,
+    ("nirmala-ui", "Nirmala.ttc"),   // Devanagari, Bengali, Tamil, Telugu,
     // Kannada, Malayalam, Gujarati, Odia and other Indic scripts
     ("leelawadee-ui", "LeelawUI.ttf"), // Thai
-    ("ebrima", "ebrima.ttf"),          // Ethiopic (Amharic), ...
+    ("ebrima", "ebrima.ttf"),          // Ethiopic (Amharic)
     ("myanmar-text", "mmrtext.ttf"),   // Burmese
+    ("tahoma", "tahoma.ttf"),          // Arabic/Hebrew/Thai backup
+    ("arial", "arial.ttf"),            // Latin/Cyrillic/Greek/Hebrew backup
+    ("Meiryo", "meiryo.ttc"),          // Japanese backup
     ("javanese-text", "javatext.ttf"), // Javanese
     ("tai-le", "taile.ttf"),           // Tai Le
     ("gadugi", "gadugi.ttf"),          // Cherokee, Canadian Aboriginal
     ("sylfaen", "sylfaen.ttf"),        // Armenian, Georgian
 ];
 
-/// Font fallback chain from the OS fonts folder (no bundled font).
-/// Japanese fonts keep priority, then the 48-locale system fallbacks.
-fn install_fonts(ctx: &egui::Context) {
+/// The script font that must come right after Segoe UI for a locale, so
+/// its characters are not claimed by another script's font first.
+fn locale_primary_font(locale: &str) -> Option<&'static str> {
+    match locale {
+        "ja_jp" => Some("YuGothic"),
+        "zh_cn" => Some("ms-yahei"),
+        "zh_tw" => Some("ms-jhenghei"),
+        "ko_kr" => Some("malgun-gothic"),
+        "hi_in" | "mr_in" | "bn_bd" | "te_in" | "ta_in" | "gu_in" | "kn_in" | "ml_in" | "or_in" => {
+            Some("nirmala-ui")
+        }
+        "th_th" => Some("leelawadee-ui"),
+        "am_et" => Some("ebrima"),
+        "my_mm" => Some("myanmar-text"),
+        // Latin, Cyrillic, Greek, Hebrew and Arabic locales are served
+        // by Segoe UI at the head of the chain.
+        _ => None,
+    }
+}
+
+/// Install the font fallback chain ordered for `locale`. Called on the
+/// first frame and whenever the display language changes.
+fn install_fonts(ctx: &egui::Context, locale: &str) {
+    let mut order: Vec<&str> = vec!["segoe-ui"];
+    if let Some(primary) = locale_primary_font(locale) {
+        order.push(primary);
+    }
+    for (name, _) in SYSTEM_FONTS {
+        if !order.contains(name) {
+            order.push(name);
+        }
+    }
     let mut candidates: Vec<(&str, PathBuf)> = Vec::new();
     if let Ok(windir) = std::env::var("WINDIR") {
         let fonts = Path::new(&windir).join("Fonts");
-        candidates.push(("YuGothic", fonts.join("YuGothM.ttc")));
-        candidates.push(("YuGothicR", fonts.join("YuGothR.ttc")));
-        candidates.push(("Meiryo", fonts.join("meiryo.ttc")));
-        for (name, file) in SYSTEM_FALLBACK_FONTS {
-            candidates.push((name, fonts.join(file)));
+        for name in &order {
+            if let Some((_, file)) = SYSTEM_FONTS.iter().find(|(n, _)| n == name) {
+                candidates.push((name, fonts.join(file)));
+            }
         }
     }
     // Linux dev fallback (harmless on Windows).
@@ -4336,7 +4424,7 @@ fn main() {
         "YouTube Video Downloader",
         options,
         Box::new(move |cc| {
-            install_fonts(&cc.egui_ctx);
+            install_fonts(&cc.egui_ctx, "ja_jp");
             Ok(Box::new(App::new(paths)) as Box<dyn eframe::App>)
         }),
     );

@@ -62,11 +62,11 @@ exe隣のファイルを編集すると表示に反映されます。
 
 ## ダウンロード
 
-ビルド済みの配布zipは [Releases](https://github.com/Raphy0218/YouTube-Video-Downloader/releases/tag/github-v1.2.0) から取得できます。
+ビルド済みの配布zipは [Releases](https://github.com/Raphy0218/YouTube-Video-Downloader/releases/tag/github-v1.2.1) から取得できます。
 
-- **Windows**: `YouTube-Video-Downloader-Windows-Github-v1.2.0.zip`（アプリ本体・CLI・Native Messaging Host・同梱エンジン）
-- **Chrome**: `YouTube-Video-Downloader-Chrome-Github-v1.2.0.zip`
-- **Firefox**: `YouTube-Video-Downloader-Firefox-Github-v1.2.0.zip`
+- **Windows**: `YouTube-Video-Downloader-Windows-Github-v1.2.1.zip`（アプリ本体・CLI・Native Messaging Host・同梱エンジン）
+- **Chrome**: `YouTube-Video-Downloader-Chrome-Github-v1.2.1.zip`
+- **Firefox**: `YouTube-Video-Downloader-Firefox-Github-v1.2.1.zip`
 
 zipを展開して、Windowsアプリを起動してください（インストール不要）。
 ブラウザ連携を使う場合は、展開したChrome / Firefox拡張フォルダを
@@ -221,6 +221,23 @@ GitHub / Hugging Face / Ko-fi の公式ブランドアイコン（各社の商�
 - Ko-fi（ドネート）: https://ko-fi.com/raphymain
 
 ---
+
+## Github v1.2.1 変更点
+
+> **Github v1.2.1変更点（多言語表示の修正）**: 機能はそのままに、表示言語を
+> 切り替えたときの文字崩れを修正しました。フォントの優先順を言語ごとに
+> 組み直し（Segoe UI → その言語の文字体系用フォント → その他）、
+> ロシア語・ウクライナ語・ギリシャ語の異常な字間、簡体中文・繁體中文の
+> 字形の重なりを解消しました。アラビア語・ウルドゥー語・ペルシャ語・
+> パシュトー語・ヘブライ語は表示層で右から左への並べ替えとアラビア文字の
+> 字形接続（語頭・語中・語末形）に対応し、単語順と接続が正しく表示されます。
+> 全48言語で設定画面とダウンロード画面のスクリーンショットを撮って目視確認
+> 済みです。Chrome / Firefox拡張は版上げのみで、機能変更はありません。
+>
+> 制限: eguiに複雑な文字整形（OpenType shaping）がないため、インド系文字の
+> 合字・母音記号の位置、タイ文字の結合記号の位置は完全ではなく、字形は
+> 出ますが整形は簡易表示です。パシュトー語の一部文字はUnicodeに接続形が
+> なく単独形で表示されます。RTL言語でもレイアウト自体は左寄せのままです。
 
 ## Github v1.2.0 変更点
 
