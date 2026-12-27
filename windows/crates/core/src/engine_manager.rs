@@ -3,7 +3,7 @@
 
 use crate::engine::{Engine, YtDlpEngine};
 use crate::i18n::{tr, trf};
-use crate::store::AppPaths;
+use crate::store::{atomic_write, AppPaths};
 use crate::types::EngineChannel;
 use sha2::{Digest, Sha256};
 use std::io::Read;
@@ -199,7 +199,7 @@ impl EngineManager {
             None => {
                 let detected = YtDlpEngine::new(path.clone()).version().ok();
                 if let Some(v) = &detected {
-                    let _ = std::fs::write(&version_file, v);
+                    let _ = atomic_write(&version_file, v.as_bytes());
                 }
                 detected
             }
@@ -279,7 +279,7 @@ impl EngineManager {
         })?;
         make_executable(&current);
         if let Ok(version) = YtDlpEngine::new(current.clone()).version() {
-            let _ = std::fs::write(slot_dir.join("version.txt"), version);
+            let _ = atomic_write(&slot_dir.join("version.txt"), version.as_bytes());
         }
         Ok(Some(current))
     }
@@ -414,7 +414,7 @@ impl EngineManager {
             )
         })?;
         let downloaded = download_dir.join(format!("engine-{}-{}", std::process::id(), asset_name));
-        std::fs::write(&downloaded, &bytes)
+        atomic_write(&downloaded, &bytes)
             .map_err(|e| trf("core.engine_save_failed", &[("error", e.to_string())]))?;
 
         let slot = match channel {
@@ -543,7 +543,7 @@ impl EngineManager {
         // Final health check on the installed path; roll back on failure.
         match checker(&target) {
             Ok(final_version) => {
-                let _ = std::fs::write(slot_dir.join("version.txt"), &final_version);
+                let _ = atomic_write(&slot_dir.join("version.txt"), final_version.as_bytes());
                 if slot != EngineSlot::Current {
                     if let Some(backup_path) = &backup {
                         let _ = std::fs::remove_file(backup_path);
@@ -630,7 +630,7 @@ impl EngineManager {
             })
             .unwrap_or_default();
         if !version.is_empty() {
-            let _ = std::fs::write(current_dir.join("version.txt"), &version);
+            let _ = atomic_write(&current_dir.join("version.txt"), version.as_bytes());
             Ok(version)
         } else {
             Ok(tr("common.unknown"))

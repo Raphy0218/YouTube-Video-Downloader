@@ -1,4 +1,143 @@
-# テスト結果（Windows版 Github v1.2.1）
+# テスト結果（Windows版 Github v1.3.0）
+
+実施日: 2026-12-27（合成データ・一時フォルダ使用。
+ユーザーの `%APPDATA%\YouTubeVideoDownloader` 実データは変更していません。
+旧版は無変更、実行中のアプリは止めていません）
+
+## Github v1.3.0 変更点（チャンネル直打ち入力）
+- チャンネル指定の入力欄で `@ハンドル`、ハンドル（@なし）、
+  `UC`で始まるチャンネルID（24文字）の直打ちに対応。対象は
+  ダウンロード画面（対象がチャンネル/定期取得のとき。`@ハンドル`と
+  チャンネルIDは貼り付け時も自動でチャンネル判定、開始時も対象を
+  チャンネルへ切り替え）、チャンネル画面、定期取得登録、CLIの
+  `channel` / `register-channel` / `info`。
+- 正規化: `@XXX` / `XXX` → `https://www.youtube.com/@XXX`、
+  `UC...` → `https://www.youtube.com/channel/UC...`。前後空白トリム、
+  スキームなしYouTubeホストも可。日本語ハンドル等のUnicodeハンドルと
+  パーセントエンコード入力に対応し、保存・表示はデコード済み、
+  エンジンへ渡すURL生成時のみエンコード。
+- 定期取得登録は正規化済みURLで保存。`@ハンドル`・ハンドル（@なし）・
+  URLは同一キーで重複防止。チャンネルID形式との一致は、取得結果の
+  channel_idが登録に記録された範囲で判定（取得時に自動記録）。
+- 曖昧さ回避: 動画ID単体（11文字）と再生リストID形式は、ダウンロード
+  画面ではチャンネルとして自動判定しない（チャンネル専用欄では
+  ハンドルとして解釈）。判定できない入力は理由付きエラー表示。
+- 入力欄ヒントに受け付ける形式を明記。新規言語キー4件を48言語へ追加
+  （656キー/ロケール、日本語・英語以外は英語文。Settings/Language
+  英語固定は維持）。バージョン1.3.0（Cargo 4クレート、アプリ表示、
+  APP_VERSION、Chrome/Firefox manifest）。保存形式互換、
+  v1.2.2のcrash-safe保存とv1.2.3の日本語フォント修正も維持。
+
+## 検証済み（v1.3.0）
+- 開発VMと対象PCで `cargo test`: core **59件** + app **11件**合格
+  （新規5件: 3形式＋URL形式＋空白＋スキームなし、日本語ハンドル
+  生/エンコード済み、不正入力拒否、動画ID/再生リストIDとの曖昧さ回避、
+  登録重複判定と正規化保存）。clippy `--workspace --all-targets`
+  警告ゼロ（開発VM）。
+- 対象PCリリースビルド成功（D:使用、fat LTO / crt-static）。
+  exe 3種（GUI / CLI / Native Messaging Host）。
+- 実取得スモーク（対象PC、CLI、一時データフォルダ、ログインなし、
+  一覧取得のみ・各3件）:
+  - `@GoogleDevelopers` → 「Google for Developers - Videos」3件、exit 0
+  - `GoogleDevelopers`（@なし）→ 同上3件、exit 0
+  - `UCiDRVWSA3-PtECNtpxy6V7g` → 「LucyChan AMV - Videos」3件、exit 0
+  - `register-channel @GoogleDevelopers` の後に
+    `register-channel GoogleDevelopers` を実行し、既存登録として
+    扱われ重複登録されなかったこと（保存URLは正規化済み）を確認。
+- GUIスクリーンショット（チャンネル画面、合成データ）で入力ヒント
+  「@handle / handle / UC...（チャンネルID）/ チャンネルURL /
+  再生リストURL」とバージョン表示 v1.3.0 を目視確認。
+
+## 未検証・制限（v1.3.0）
+- 実アカウントCookieでのログイン取得、配信中ライブ実取得、
+  拡張の実YouTube注入（拡張は版上げのみ）は従来どおり未検証。
+- `@ハンドル`形式で登録した直後（未取得）にチャンネルID形式で
+  登録すると、同一チャンネルでも別登録になる場合がある
+  （取得でchannel_idが記録されれば以降は重複判定される）。
+- 日本語ハンドルの実チャンネル取得は未実施（正規化と
+  エンコード生成は単体テストで確認）。
+
+---
+
+## Github v1.2.3 変更点（日本語表示のフォント統一・機能不変）
+- 原因: v1.2.1の多言語修正でフォント優先順が「Segoe UI →
+  表示言語の文字体系用フォント」になっていたため、日本語表示でも
+  英数字・記号だけSegoe UIで描画され、游ゴシックの日本語と
+  ベースライン・大きさがずれていた
+- 修正: 日本語表示時（System languageで日本語の場合も含む）は
+  游ゴシックを最優先にし、英数字・記号も同じフォントで揃える。
+  他言語表示は従来どおりSegoe UI先頭のまま
+  （ロシア語・ウクライナ語・ギリシャ語の字間、簡体中文の重なり、
+  ヘブライ語・アラビア語等のRTL並べ替え・接続形は維持）
+- バージョン1.2.3（Cargo 4クレート、アプリ表示、APP_VERSION、
+  Chrome/Firefox manifest）。保存形式・48言語キー・テーマ不変。
+  v1.2.2のcrash-safe保存も維持
+
+## 検証済み（v1.2.3）
+- 開発VMで `cargo test --workspace`: core **54件** + app **11件**合格
+  （新規: 日本語UIで游ゴシック最優先、他言語でSegoe UI先頭維持、
+  全フォント網羅のフォント順テスト3件）
+- clippy `--workspace --all-targets` 警告ゼロ（開発VM）
+- 対象PCで `cargo test -p yvd-core -p yvd-app` core 54件 + app 11件合格、
+  リリースビルド成功（D:使用、fat LTO / crt-static）。
+  exe 3種（GUI / CLI / Native Host）
+- 合成データでスクリーンショット目視確認:
+  日本語のキュー画面・定期取得画面・ダウンロード画面・設定画面で
+  「日本語とEnglish 123」「動画 / オリジナル（変換なし）/ AV1 /
+  最高画質 / 優先度 0 / https://...」「間隔: 24時間 / 前回確認:
+  2026-12-25 18:57」等の混在文のベースライン・大きさが揃っていること。
+  ロシア語・簡体中文・ヘブライ語の設定画面も再撮影し退行なし
+- CLI実DLスモーク（対象PC、一時データフォルダ、ログインなし）:
+  Big Buck Bunny 144p WebM（AV1 256x144、14,606,193 bytes）成功、
+  ffprobe確認。なお同条件のMP4指定は1回目HTTP 403で失敗し、
+  元形式指定で成功（サーバー側の一時的な応答とみられる）
+
+---
+
+## Github v1.2.2 変更点（データ保存のフリーズ耐性・機能不変）
+- 点検結果: 従来も一時ファイル＋fsync＋renameで保存していたが、
+  (1) fsyncのエラーを無視、renameがwrite-throughでない、
+  (2) last-goodバックアップがなく、壊れたファイルは退避されるだけで
+  自動復旧されず空扱いになる、(3) 空・ゼロ埋めファイルは退避もされず
+  次回保存で空上書きされる、という経路があった
+- 修正:
+  - 全保存（settings/queue/history/channels/archive/processed）を
+    一時ファイル→flush/fsync（エラーは失敗扱い）→
+    MoveFileExW（REPLACE_EXISTING＋WRITE_THROUGH）置き換えに
+  - 保存前に直前の正常ファイルを `<ファイル名>.bak` へ保持
+    （初回保存時も `.bak` を作成）
+  - 読み込み時、メインが欠落・空・ゼロ埋め・途中切れなら壊れた
+    ファイルを `<ファイル名>.corrupt-<時刻>` へ退避し、`.bak` から
+    自動復旧してメインファイルも復元
+  - メインが壊れている状態での空配列保存を拒否（意図的な全削除は
+    メインが正常な間は従来どおり可能）
+  - エンジン version.txt・ダウンロード済みエンジン・設定エクスポートも
+    同じ原子書き込みに統一
+  - バージョン1.2.2（Cargo 4クレート、アプリ表示、APP_VERSION、
+    Chrome/Firefox manifest）。保存形式・48言語・テーマ不変
+
+## 検証済み（v1.2.2）
+- 開発VMで `cargo test --workspace`: core **54件** + app **8件**合格
+  （新規: ゼロ埋めキュー→.bak復旧、途中切れ定期登録→復旧＋空上書き
+  拒否＋意図的全削除可、メイン欠落→.bak復旧、破損ファイル退避）
+- clippy `--workspace --all-targets` 警告ゼロ（開発VM）
+- Windows固有コード（MoveFileExW）は windows-gnu ターゲットで型検査合格
+- 対象PCで `cargo test -p yvd-core` **54件**合格、リリースビルド成功
+  （D:使用、fat LTO / crt-static）。exe 3種（GUI / CLI / Native Host）
+- CLI実DLスモーク（対象PC、一時データフォルダ、ログインなし）:
+  Big Buck Bunny 144p MP4（AV1 256x144 + AAC、13,677,923 bytes）成功、
+  ffprobe確認。保存時に queue/history/archive の `.bak` 生成を確認
+- 対象PCでフリーズ再現: queue.json をゼロ埋め（4096 bytes）にして
+  CLIで読み込むと `.bak` から復旧し、壊れたファイルは
+  `queue.json.corrupt-<時刻>-0` に退避されることを確認
+
+## 未検証・制限（v1.2.2）
+- 実際のPCフリーズそのものは再現していません（ゼロ埋め・途中切れ・
+  欠落ファイルからの復旧を合成データで検証）
+- 実アカウントCookieでのログイン取得、配信中ライブ実取得、
+  拡張の実YouTube注入（拡張は版上げのみ）は従来どおり未検証
+
+---
 
 実施日: 2026-12-24（対象PC実機、テスト用一時フォルダ `YVD_DATA_DIR` 使用。
 ユーザーの `%APPDATA%\YouTubeVideoDownloader`・実行中アプリ（Github v1.2.0）・

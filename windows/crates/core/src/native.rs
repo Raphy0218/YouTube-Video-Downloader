@@ -412,6 +412,7 @@ pub fn handle_native_request(req: &NativeRequest, state: &mut AppState) -> Nativ
             let now = chrono::Utc::now();
             let existing = state.channels.iter_mut().find(|c| {
                 normalize_registration_url_key(&c.url) == key
+                    || crate::url::same_channel_registration(&c.url, c.channel_id.as_deref(), &url)
                     || (req.channel_id.is_some()
                         && c.channel_id.is_some()
                         && c.channel_id == req.channel_id)
@@ -535,14 +536,21 @@ pub fn expand_collection_jobs(
         registration_id.and_then(|id| state.channels.iter().find(|c| c.id == id).cloned());
     // Fill in a playlist registration's display name once known.
     if let Some(id) = registration_id {
-        if !collection.title.trim().is_empty() {
-            if let Some(reg) = state.channels.iter_mut().find(|c| c.id == id) {
-                if reg.name.trim().is_empty() || reg.name == reg.url {
-                    reg.name = collection.title.clone();
-                }
-                if reg.playlist_id.is_none() && collection.kind == RegistrationKind::Playlist {
-                    reg.playlist_id = Some(collection.id.clone());
-                }
+        if let Some(reg) = state.channels.iter_mut().find(|c| c.id == id) {
+            if !collection.title.trim().is_empty()
+                && (reg.name.trim().is_empty() || reg.name == reg.url)
+            {
+                reg.name = collection.title.clone();
+            }
+            if reg.playlist_id.is_none() && collection.kind == RegistrationKind::Playlist {
+                reg.playlist_id = Some(collection.id.clone());
+            }
+            // Remember the fetched channel id so a later UC...-form
+            // registration dedupes against this handle-form one.
+            if collection.kind == RegistrationKind::Channel
+                && crate::url::is_bare_channel_id(&collection.id)
+            {
+                reg.channel_id = Some(collection.id.clone());
             }
         }
     }

@@ -650,5 +650,9 @@
   "settings.live_from_start": "I-download ang mga kasalukuyang live stream mula sa simula",
   "settings.live_note": "Magpapatuloy ang pag-download ng kasalukuyang live stream hanggang matapos ang stream. Malalaking file ang resulta ng mahahabang stream.",
   "legal.bullet2": "- Gumagamit ang pag-log in ng cookies ng sarili mong account nang lokal lamang at hindi kailanman ipinapadala ang mga ito sa iba.",
-  "legal.bullet3": "- Ang content na para sa mga miyembro lamang o pribado ay limitado sa kung ano ang maaaring tingnan ng sarili mong account."
+  "legal.bullet3": "- Ang content na para sa mga miyembro lamang o pribado ay limitado sa kung ano ang maaaring tingnan ng sarili mong account.",
+  "core.channel_input_invalid": "Could not read this as a channel. Enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "core.channel_input_playlist_like": "This looks like a playlist ID. For a channel, enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "channel.input_hint": "@handle / handle / UC... (channel ID) / channel URL / playlist URL",
+  "periodic.channel_input_hint": "@handle / handle / UC... (channel ID) / channel URL"
 }

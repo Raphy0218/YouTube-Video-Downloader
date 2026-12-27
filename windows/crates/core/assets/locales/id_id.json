@@ -650,5 +650,9 @@
   "settings.live_from_start": "Unduh siaran langsung yang sedang berlangsung dari awal",
   "settings.live_note": "Unduhan siaran langsung yang sedang berlangsung berlanjut hingga siaran berakhir. Siaran yang panjang menghasilkan berkas besar.",
   "legal.bullet2": "- Login hanya menggunakan cookie akun Anda sendiri secara lokal dan tidak pernah mengirimkannya ke tempat lain.",
-  "legal.bullet3": "- Konten khusus anggota atau pribadi terbatas pada apa yang dapat dilihat oleh akun Anda sendiri."
+  "legal.bullet3": "- Konten khusus anggota atau pribadi terbatas pada apa yang dapat dilihat oleh akun Anda sendiri.",
+  "core.channel_input_invalid": "Could not read this as a channel. Enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "core.channel_input_playlist_like": "This looks like a playlist ID. For a channel, enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "channel.input_hint": "@handle / handle / UC... (channel ID) / channel URL / playlist URL",
+  "periodic.channel_input_hint": "@handle / handle / UC... (channel ID) / channel URL"
 }

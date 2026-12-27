@@ -650,5 +650,9 @@
   "settings.live_from_start": "ดาวน์โหลดการถ่ายทอดสดที่กำลังดำเนินอยู่ตั้งแต่ต้น",
   "settings.live_note": "การดาวน์โหลดการถ่ายทอดสดที่กำลังดำเนินอยู่จะดำเนินต่อไปจนกว่าการถ่ายทอดจะสิ้นสุด การถ่ายทอดที่ยาวนานจะทำให้ไฟล์มีขนาดใหญ่",
   "legal.bullet2": "- การเข้าสู่ระบบใช้คุกกี้ของบัญชีของคุณเองในเครื่องเท่านั้น และไม่เคยส่งไปยังที่อื่น",
-  "legal.bullet3": "- เนื้อหาสำหรับสมาชิกเท่านั้นหรือเนื้อหาส่วนตัวจำกัดเฉพาะสิ่งที่บัญชีของคุณเองสามารถดูได้"
+  "legal.bullet3": "- เนื้อหาสำหรับสมาชิกเท่านั้นหรือเนื้อหาส่วนตัวจำกัดเฉพาะสิ่งที่บัญชีของคุณเองสามารถดูได้",
+  "core.channel_input_invalid": "Could not read this as a channel. Enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "core.channel_input_playlist_like": "This looks like a playlist ID. For a channel, enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "channel.input_hint": "@handle / handle / UC... (channel ID) / channel URL / playlist URL",
+  "periodic.channel_input_hint": "@handle / handle / UC... (channel ID) / channel URL"
 }

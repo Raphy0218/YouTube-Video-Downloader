@@ -650,5 +650,9 @@
   "settings.live_from_start": "നടന്നുകൊണ്ടിരിക്കുന്ന തത്സമയ സ്ട്രീമുകൾ തുടക്കം മുതൽ ഡൗൺലോഡ് ചെയ്യുക",
   "settings.live_note": "നടന്നുകൊണ്ടിരിക്കുന്ന തത്സമയ ഡൗൺലോഡ് സ്ട്രീം അവസാനിക്കുന്നതുവരെ തുടരും. ദൈർഘ്യമേറിയ സ്ട്രീമുകൾ വലിയ ഫയലുകൾ ഉണ്ടാക്കും.",
   "legal.bullet2": "- ലോഗിൻ നിങ്ങളുടെ സ്വന്തം അക്കൗണ്ടിന്റെ കുക്കികൾ പ്രാദേശികമായി മാത്രം ഉപയോഗിക്കുന്നു, ഒരിക്കലും മറ്റെവിടെയും അയയ്ക്കുന്നില്ല.",
-  "legal.bullet3": "- അംഗങ്ങൾക്ക് മാത്രമുള്ളതോ സ്വകാര്യമായതോ ആയ ഉള്ളടക്കം നിങ്ങളുടെ സ്വന്തം അക്കൗണ്ടിന് കാണാൻ കഴിയുന്നതിൽ പരിമിതപ്പെടുത്തിയിരിക്കുന്നു."
+  "legal.bullet3": "- അംഗങ്ങൾക്ക് മാത്രമുള്ളതോ സ്വകാര്യമായതോ ആയ ഉള്ളടക്കം നിങ്ങളുടെ സ്വന്തം അക്കൗണ്ടിന് കാണാൻ കഴിയുന്നതിൽ പരിമിതപ്പെടുത്തിയിരിക്കുന്നു.",
+  "core.channel_input_invalid": "Could not read this as a channel. Enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "core.channel_input_playlist_like": "This looks like a playlist ID. For a channel, enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "channel.input_hint": "@handle / handle / UC... (channel ID) / channel URL / playlist URL",
+  "periodic.channel_input_hint": "@handle / handle / UC... (channel ID) / channel URL"
 }

@@ -650,5 +650,9 @@
   "settings.live_from_start": "चल रही लाइव स्ट्रीम को शुरू से डाउनलोड करें",
   "settings.live_note": "चल रही लाइव स्ट्रीम का डाउनलोड स्ट्रीम खत्म होने तक जारी रहता है। लंबी स्ट्रीम से बड़ी फ़ाइलें बनती हैं।",
   "legal.bullet2": "- लॉगिन आपके अपने खाते की कुकीज़ का उपयोग केवल स्थानीय रूप से करता है और उन्हें कभी कहीं और नहीं भेजता।",
-  "legal.bullet3": "- केवल सदस्यों के लिए या निजी सामग्री उसी तक सीमित है जो आपका अपना खाता देख सकता है।"
+  "legal.bullet3": "- केवल सदस्यों के लिए या निजी सामग्री उसी तक सीमित है जो आपका अपना खाता देख सकता है।",
+  "core.channel_input_invalid": "Could not read this as a channel. Enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "core.channel_input_playlist_like": "This looks like a playlist ID. For a channel, enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "channel.input_hint": "@handle / handle / UC... (channel ID) / channel URL / playlist URL",
+  "periodic.channel_input_hint": "@handle / handle / UC... (channel ID) / channel URL"
 }

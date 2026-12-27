@@ -650,5 +650,9 @@
   "settings.live_from_start": "Sauke watsa kai tsaye da ake yi daga farko",
   "settings.live_note": "Saukewar watsa kai tsaye da ake yi za ta ci gaba har sai watsawar ta ƙare. Dogayen watsa suna haifar da manyan fayiloli.",
   "legal.bullet2": "- Shiga yana amfani da kukis na asusunka a gida kawai kuma ba ya aika su zuwa wani wuri.",
-  "legal.bullet3": "- Abun ciki na mambobi kawai ko na sirri ya iyakance ga abin da asusunka zai iya gani."
+  "legal.bullet3": "- Abun ciki na mambobi kawai ko na sirri ya iyakance ga abin da asusunka zai iya gani.",
+  "core.channel_input_invalid": "Could not read this as a channel. Enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "core.channel_input_playlist_like": "This looks like a playlist ID. For a channel, enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "channel.input_hint": "@handle / handle / UC... (channel ID) / channel URL / playlist URL",
+  "periodic.channel_input_hint": "@handle / handle / UC... (channel ID) / channel URL"
 }

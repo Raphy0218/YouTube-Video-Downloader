@@ -650,5 +650,9 @@
   "settings.live_from_start": "ଚାଲୁଥିବା ଲାଇଭ୍ ଷ୍ଟ୍ରିମ୍କୁ ଆରମ୍ଭରୁ ଡାଉନଲୋଡ୍ କରନ୍ତୁ",
   "settings.live_note": "ଚାଲୁଥିବା ଲାଇଭ୍ ଡାଉନଲୋଡ୍ ଷ୍ଟ୍ରିମ୍ ଶେଷ ହେବା ପର୍ଯ୍ୟନ୍ତ ଚାଲୁରହେ। ଲମ୍ବା ଷ୍ଟ୍ରିମ୍ରେ ବଡ଼ ଫାଇଲ୍ ତିଆରି ହୁଏ।",
   "legal.bullet2": "- ଲଗଇନ୍ ଆପଣଙ୍କ ନିଜ ଆକାଉଣ୍ଟର କୁକିଜ୍ କେବଳ ସ୍ଥାନୀୟ ଭାବରେ ବ୍ୟବହାର କରେ ଏବଂ ସେଗୁଡ଼ିକୁ କେବେ ଅନ୍ୟତ୍ର ପଠାଏ ନାହିଁ।",
-  "legal.bullet3": "- କେବଳ ସଦସ୍ୟମାନଙ୍କ ପାଇଁ କିମ୍ବା ବ୍ୟକ୍ତିଗତ ବିଷୟବସ୍ତୁ ଆପଣଙ୍କ ନିଜ ଆକାଉଣ୍ଟ ଯାହା ଦେଖିପାରେ ସେଥିରେ ସୀମିତ।"
+  "legal.bullet3": "- କେବଳ ସଦସ୍ୟମାନଙ୍କ ପାଇଁ କିମ୍ବା ବ୍ୟକ୍ତିଗତ ବିଷୟବସ୍ତୁ ଆପଣଙ୍କ ନିଜ ଆକାଉଣ୍ଟ ଯାହା ଦେଖିପାରେ ସେଥିରେ ସୀମିତ।",
+  "core.channel_input_invalid": "Could not read this as a channel. Enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "core.channel_input_playlist_like": "This looks like a playlist ID. For a channel, enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "channel.input_hint": "@handle / handle / UC... (channel ID) / channel URL / playlist URL",
+  "periodic.channel_input_hint": "@handle / handle / UC... (channel ID) / channel URL"
 }

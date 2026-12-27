@@ -650,5 +650,9 @@
   "settings.live_from_start": "Ngundhuh siaran langsung sing lagi lumaku wiwit wiwitan",
   "settings.live_note": "Undhuhan siaran langsung sing lagi lumaku terus nganti siarane rampung. Siaran sing dawa ngasilake berkas gedhe.",
   "legal.bullet2": "- Mlebu mung nggunakake cookie akun sampeyan dhewe kanthi lokal lan ora tau ngirim menyang papan liya.",
-  "legal.bullet3": "- Konten khusus anggota utawa pribadi diwatesi mung kanggo sing bisa dideleng akun sampeyan dhewe."
+  "legal.bullet3": "- Konten khusus anggota utawa pribadi diwatesi mung kanggo sing bisa dideleng akun sampeyan dhewe.",
+  "core.channel_input_invalid": "Could not read this as a channel. Enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "core.channel_input_playlist_like": "This looks like a playlist ID. For a channel, enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "channel.input_hint": "@handle / handle / UC... (channel ID) / channel URL / playlist URL",
+  "periodic.channel_input_hint": "@handle / handle / UC... (channel ID) / channel URL"
 }

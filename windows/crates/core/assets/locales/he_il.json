@@ -650,5 +650,9 @@
   "settings.live_from_start": "הורד שידורים חיים מתמשכים מההתחלה",
   "settings.live_note": "הורדת שידור חי מתמשך נמשכת עד לסיום השידור. שידורים ארוכים יוצרים קבצים גדולים.",
   "legal.bullet2": "- ההתחברות משתמשת בקובצי ה-cookie של החשבון שלך באופן מקומי בלבד ולעולם אינה שולחת אותם למקום אחר.",
-  "legal.bullet3": "- תוכן לחברים בלבד או תוכן פרטי מוגבל למה שהחשבון שלך יכול לצפות בו."
+  "legal.bullet3": "- תוכן לחברים בלבד או תוכן פרטי מוגבל למה שהחשבון שלך יכול לצפות בו.",
+  "core.channel_input_invalid": "Could not read this as a channel. Enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "core.channel_input_playlist_like": "This looks like a playlist ID. For a channel, enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "channel.input_hint": "@handle / handle / UC... (channel ID) / channel URL / playlist URL",
+  "periodic.channel_input_hint": "@handle / handle / UC... (channel ID) / channel URL"
 }

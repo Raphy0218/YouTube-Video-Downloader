@@ -650,5 +650,9 @@
   "settings.live_from_start": "진행 중인 라이브 스트림을 처음부터 다운로드",
   "settings.live_note": "진행 중인 라이브 다운로드는 스트림이 끝날 때까지 계속됩니다. 긴 스트림은 큰 파일을 만듭니다.",
   "legal.bullet2": "- 로그인은 본인 계정의 쿠키를 로컬에서만 사용하며 외부로 전송하지 않습니다.",
-  "legal.bullet3": "- 멤버 전용·비공개 콘텐츠 등은 본인 계정으로 볼 수 있는 범위만 대상입니다."
+  "legal.bullet3": "- 멤버 전용·비공개 콘텐츠 등은 본인 계정으로 볼 수 있는 범위만 대상입니다.",
+  "core.channel_input_invalid": "Could not read this as a channel. Enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "core.channel_input_playlist_like": "This looks like a playlist ID. For a channel, enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "channel.input_hint": "@handle / handle / UC... (channel ID) / channel URL / playlist URL",
+  "periodic.channel_input_hint": "@handle / handle / UC... (channel ID) / channel URL"
 }

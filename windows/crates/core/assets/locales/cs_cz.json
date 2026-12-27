@@ -650,5 +650,9 @@
   "settings.live_from_start": "Stahovat probíhající živá vysílání od začátku",
   "settings.live_note": "Stahování probíhajících živých vysílání pokračuje, dokud vysílání neskončí. Dlouhá vysílání vytvářejí velké soubory.",
   "legal.bullet2": "- Přihlášení používá soubory cookie vašeho vlastního účtu pouze lokálně a nikdy je neodesílá jinam.",
-  "legal.bullet3": "- Obsah pouze pro členy nebo soukromý obsah je omezen na to, co může zobrazit váš vlastní účet."
+  "legal.bullet3": "- Obsah pouze pro členy nebo soukromý obsah je omezen na to, co může zobrazit váš vlastní účet.",
+  "core.channel_input_invalid": "Could not read this as a channel. Enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "core.channel_input_playlist_like": "This looks like a playlist ID. For a channel, enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "channel.input_hint": "@handle / handle / UC... (channel ID) / channel URL / playlist URL",
+  "periodic.channel_input_hint": "@handle / handle / UC... (channel ID) / channel URL"
 }

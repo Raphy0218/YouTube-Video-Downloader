@@ -41,6 +41,7 @@ Native Messagingで連携して、ブラウザからワンクリックで
 - 簡易 / 詳細モード切り替え（常時表示、設定は保存されます）
 - 自動設定スイッチ（現在の設定を基準に最適形式を自動選択）
 - 動画単体 / チャンネル単位 / チャンネル定期取得 / 再生リスト / 再生リスト定期取得
+- チャンネル指定はURLのほか、`@ハンドル`・ハンドル（@なし）・`UC`で始まるチャンネルIDの直打ちにも対応（ダウンロード画面・チャンネル画面・定期取得・CLI）
 - ログイン（自分のアカウント）: cookies.txt指定、またはブラウザからCookie読み取り
 - フォルダ分け: チャンネル一括・定期はチャンネルごとのフォルダ（フォルダ名はチャンネル名/ハンドル名を選択可）、再生リストは再生リスト名のフォルダ
 - ショート動画・ライブ配信（配信中／アーカイブ／プレミア公開）にも対応
@@ -62,11 +63,11 @@ exe隣のファイルを編集すると表示に反映されます。
 
 ## ダウンロード
 
-ビルド済みの配布zipは [Releases](https://github.com/Raphy0218/YouTube-Video-Downloader/releases/tag/github-v1.2.1) から取得できます。
+ビルド済みの配布zipは [Releases](https://github.com/Raphy0218/YouTube-Video-Downloader/releases/tag/github-v1.3.0) から取得できます。
 
-- **Windows**: `YouTube-Video-Downloader-Windows-Github-v1.2.1.zip`（アプリ本体・CLI・Native Messaging Host・同梱エンジン）
-- **Chrome**: `YouTube-Video-Downloader-Chrome-Github-v1.2.1.zip`
-- **Firefox**: `YouTube-Video-Downloader-Firefox-Github-v1.2.1.zip`
+- **Windows**: `YouTube-Video-Downloader-Windows-Github-v1.3.0.zip`（アプリ本体・CLI・Native Messaging Host・同梱エンジン）
+- **Chrome**: `YouTube-Video-Downloader-Chrome-Github-v1.3.0.zip`
+- **Firefox**: `YouTube-Video-Downloader-Firefox-Github-v1.3.0.zip`
 
 zipを展開して、Windowsアプリを起動してください（インストール不要）。
 ブラウザ連携を使う場合は、展開したChrome / Firefox拡張フォルダを
@@ -221,6 +222,41 @@ GitHub / Hugging Face / Ko-fi の公式ブランドアイコン（各社の商�
 - Ko-fi（ドネート）: https://ko-fi.com/raphymain
 
 ---
+
+## Github v1.3.0 変更点
+
+> **Github v1.3.0変更点（チャンネル直打ち入力）**: チャンネル指定の入力欄に
+> `@ハンドル`、ハンドル（@なし）、`UC`で始まるチャンネルID（24文字）を
+> 直接入力しても取得できるようになりました。対象はダウンロード画面
+> （対象がチャンネル/定期取得のとき。`@ハンドル`とチャンネルIDは貼り付け
+> 時も自動でチャンネルとして判定）、チャンネル画面、定期取得登録、
+> CLIの `channel` / `register-channel` / `info` です。入力は正規化された
+> チャンネルURLで保存され、`@ハンドル`とハンドル（@なし）とURLは同一
+> チャンネルとして重複登録を防ぎます（チャンネルID形式との一致は、取得で
+> チャンネルIDが分かった範囲で判定）。日本語ハンドル等のUnicodeハンドルと
+> パーセントエンコードされた入力にも対応します。動画ID単体（11文字）や
+> 再生リストIDはチャンネルとして誤認しません（チャンネル専用の入力欄では
+> ハンドルとして解釈します）。単体動画・再生リストの入力は従来どおりです。
+> Chrome / Firefox拡張は版上げのみで、機能変更はありません。
+
+## Github v1.2.3 変更点
+
+> **Github v1.2.3変更点（日本語表示のフォント統一）**: 機能はそのままに、
+> 日本語表示で英数字・記号だけ別フォント（Segoe UI）になって
+> ベースラインや大きさがずれていた問題を修正しました。日本語表示時は
+> 游ゴシックを最優先にし、英数字・記号も同じフォントで揃えます。
+> 他言語表示は従来どおりで、ロシア語・中国語・RTL言語の修正
+> （v1.2.1）は維持されます。
+
+## Github v1.2.2 変更点
+
+> **Github v1.2.2変更点（データ保存のフリーズ耐性）**: 機能はそのままに、
+> 設定・キュー・履歴・定期取得登録などの保存を、PCフリーズ→再起動でも
+> 消えない方式に強化しました。保存は一時ファイル→ディスクへ書き切り
+> （fsync）→write-through置き換えで行い、直前の正常な状態を
+> `<ファイル名>.bak` に保持します。ファイルがゼロ埋め・途中切れ等で
+> 壊れていた場合は、壊れたファイルを退避して `.bak` から自動復旧します。
+> 空データでの上書きも防止します（意図的な全削除は従来どおり可能）。
 
 ## Github v1.2.1 変更点
 

@@ -650,5 +650,9 @@
   "settings.live_from_start": "Devam eden canlı yayınları baştan indir",
   "settings.live_note": "Devam eden canlı yayın indirmesi, yayın bitene kadar sürer. Uzun yayınlar büyük dosyalar oluşturur.",
   "legal.bullet2": "- Oturum açma, kendi hesabınızın çerezlerini yalnızca yerel olarak kullanır ve asla başka bir yere göndermez.",
-  "legal.bullet3": "- Yalnızca üyelere özel veya gizli içerik, kendi hesabınızın görüntüleyebildikleriyle sınırlıdır."
+  "legal.bullet3": "- Yalnızca üyelere özel veya gizli içerik, kendi hesabınızın görüntüleyebildikleriyle sınırlıdır.",
+  "core.channel_input_invalid": "Could not read this as a channel. Enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "core.channel_input_playlist_like": "This looks like a playlist ID. For a channel, enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "channel.input_hint": "@handle / handle / UC... (channel ID) / channel URL / playlist URL",
+  "periodic.channel_input_hint": "@handle / handle / UC... (channel ID) / channel URL"
 }

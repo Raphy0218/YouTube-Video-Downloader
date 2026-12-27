@@ -188,9 +188,19 @@ pub fn atomic_write(path: &Path, bytes: &[u8]) -> Result<(), String> {
                 ],
             )
         })?;
-        let _ = file.sync_all();
+        // Flush to the physical disk before the rename: after a freeze or
+        // power loss the renamed file must never be zero-filled or torn.
+        file.sync_all().map_err(|e| {
+            trf(
+                "core.file_write_failed",
+                &[
+                    ("path", tmp.display().to_string()),
+                    ("error", e.to_string()),
+                ],
+            )
+        })?;
     }
-    match std::fs::rename(&tmp, path) {
+    match replace_file_write_through(&tmp, path) {
         Ok(()) => Ok(()),
         Err(e) => {
             let _ = std::fs::remove_file(&tmp);
@@ -211,43 +221,193 @@ pub fn atomic_write_json<T: Serialize>(path: &Path, value: &T) -> Result<(), Str
     atomic_write(path, text.as_bytes())
 }
 
-/// Load JSON, returning `default` when the file is missing. A corrupt file is
-/// renamed to `<name>.bak` (once; numeric suffix if that exists) and the
-/// default is returned, so the app always starts.
-pub fn load_json_or_default<T: DeserializeOwned + Default>(path: &Path) -> T {
-    let text = match std::fs::read_to_string(path) {
-        Ok(t) => t,
-        Err(_) => return T::default(),
-    };
-    if text.trim().is_empty() {
-        return T::default();
+/// Replace `path` with `tmp` (same directory), flushing the rename itself
+/// to disk on Windows (MoveFileExW + MOVEFILE_WRITE_THROUGH) so a freeze
+/// cannot resurrect a torn/zero-filled destination.
+fn replace_file_write_through(tmp: &Path, path: &Path) -> Result<(), std::io::Error> {
+    #[cfg(windows)]
+    {
+        use std::os::windows::ffi::OsStrExt;
+        #[link(name = "kernel32")]
+        extern "system" {
+            fn MoveFileExW(existing: *const u16, new_name: *const u16, flags: u32) -> i32;
+        }
+        const MOVEFILE_REPLACE_EXISTING: u32 = 0x1;
+        const MOVEFILE_WRITE_THROUGH: u32 = 0x8;
+        let from: Vec<u16> = tmp.as_os_str().encode_wide().chain([0]).collect();
+        let to: Vec<u16> = path.as_os_str().encode_wide().chain([0]).collect();
+        let ok = unsafe {
+            MoveFileExW(
+                from.as_ptr(),
+                to.as_ptr(),
+                MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH,
+            )
+        };
+        if ok != 0 {
+            Ok(())
+        } else {
+            Err(std::io::Error::last_os_error())
+        }
     }
-    // Tolerate a UTF-8 BOM (e.g. settings edited in Notepad/PowerShell).
-    let text = text.strip_prefix('\u{feff}').unwrap_or(&text);
-    match serde_json::from_str::<T>(text) {
-        Ok(value) => value,
+    #[cfg(not(windows))]
+    {
+        std::fs::rename(tmp, path)?;
+        if let Some(parent) = path.parent() {
+            if let Ok(dir) = std::fs::File::open(parent) {
+                let _ = dir.sync_all();
+            }
+        }
+        Ok(())
+    }
+}
+
+/// Last-good backup path for a store file: `queue.json` -> `queue.json.bak`.
+pub fn backup_path(path: &Path) -> PathBuf {
+    let mut name = path
+        .file_name()
+        .map(|n| n.to_string_lossy().into_owned())
+        .unwrap_or_else(|| "data".to_string());
+    name.push_str(".bak");
+    path.with_file_name(name)
+}
+
+fn parse_json_bytes<T: DeserializeOwned>(bytes: &[u8]) -> Option<T> {
+    let text = std::str::from_utf8(bytes).ok()?;
+    let text = text.strip_prefix('\u{feff}').unwrap_or(text);
+    if text.trim().is_empty() || text.contains('\0') {
+        return None;
+    }
+    serde_json::from_str::<T>(text).ok()
+}
+
+fn is_empty_json_array(bytes: &[u8]) -> bool {
+    std::str::from_utf8(bytes)
+        .map(|t| t.trim() == "[]")
+        .unwrap_or(false)
+}
+
+fn is_nonempty_json_array(bytes: &[u8]) -> bool {
+    match serde_json::from_slice::<serde_json::Value>(bytes) {
+        Ok(serde_json::Value::Array(items)) => !items.is_empty(),
+        _ => false,
+    }
+}
+
+/// Crash-safe JSON save for accumulated user data (settings / queue /
+/// history / channel registrations / archive / processed):
+///
+/// 1. If the current file is valid JSON, copy it to `<name>.bak` first
+///    (last-good backup, itself written atomically + fsynced).
+/// 2. Write the new value via temp file + fsync + write-through replace.
+/// 3. Refuse to overwrite with an empty array when the current file is
+///    missing/corrupt but a non-empty `.bak` exists: that state means a
+///    load failed, not that the user intentionally cleared the list
+///    (intentional clears happen while the current file is still valid).
+pub fn save_json_crash_safe<T: Serialize>(path: &Path, value: &T) -> Result<(), String> {
+    let text = serde_json::to_string_pretty(value)
+        .map_err(|e| trf("core.json_convert_failed", &[("error", e.to_string())]))?;
+    let new_bytes = text.as_bytes();
+    let bak = backup_path(path);
+    match std::fs::read(path) {
+        Ok(current) => {
+            if parse_json_bytes::<serde_json::Value>(&current).is_some() {
+                if current != new_bytes || !bak.exists() {
+                    atomic_write(&bak, &current)?;
+                }
+            } else if is_empty_json_array(new_bytes) {
+                if let Ok(bak_bytes) = std::fs::read(&bak) {
+                    if is_nonempty_json_array(&bak_bytes) {
+                        return Err(trf(
+                            "core.file_save_failed",
+                            &[
+                                ("path", path.display().to_string()),
+                                ("error", "refusing empty overwrite; backup kept".to_string()),
+                            ],
+                        ));
+                    }
+                }
+            }
+        }
         Err(_) => {
-            backup_corrupt(path);
-            T::default()
+            if is_empty_json_array(new_bytes) {
+                if let Ok(bak_bytes) = std::fs::read(&bak) {
+                    if is_nonempty_json_array(&bak_bytes) {
+                        return Err(trf(
+                            "core.file_save_failed",
+                            &[
+                                ("path", path.display().to_string()),
+                                ("error", "refusing empty overwrite; backup kept".to_string()),
+                            ],
+                        ));
+                    }
+                }
+            }
+        }
+    }
+    atomic_write(path, new_bytes)?;
+    if !bak.exists() {
+        // First-ever save: seed the backup so even a freeze right after
+        // this save is recoverable.
+        atomic_write(&bak, new_bytes)?;
+    }
+    Ok(())
+}
+
+/// Load JSON with crash recovery:
+///
+/// - Valid main file: return it.
+/// - Missing main file: restore from `<name>.bak` if that parses.
+/// - Corrupt / empty / zero-filled main file: quarantine it as
+///   `<name>.corrupt-<unix>-<n>` (never silently overwritten), then
+///   restore from `<name>.bak` if that parses.
+/// - Otherwise return `default` so the app always starts.
+pub fn load_json_or_default<T: DeserializeOwned + Default>(path: &Path) -> T {
+    match std::fs::read(path) {
+        Ok(bytes) => {
+            if let Some(value) = parse_json_bytes::<T>(&bytes) {
+                return value;
+            }
+            quarantine_corrupt(path);
+            recover_from_backup::<T>(path).unwrap_or_default()
+        }
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
+            recover_from_backup::<T>(path).unwrap_or_default()
+        }
+        Err(_) => {
+            if path.exists() {
+                quarantine_corrupt(path);
+            }
+            recover_from_backup::<T>(path).unwrap_or_default()
         }
     }
 }
 
-fn backup_corrupt(path: &Path) {
-    let bak = path.with_extension("json.bak");
-    let target = if !bak.exists() {
-        bak
-    } else {
-        let mut i = 1;
-        loop {
-            let candidate = path.with_extension(format!("json.bak.{}", i));
-            if !candidate.exists() || i > 99 {
-                break candidate;
-            }
-            i += 1;
+fn recover_from_backup<T: DeserializeOwned>(path: &Path) -> Option<T> {
+    let bak = backup_path(path);
+    let bytes = std::fs::read(&bak).ok()?;
+    let value = parse_json_bytes::<T>(&bytes)?;
+    // Restore the main file from the last-good backup so the next save
+    // starts from recovered data, not from an empty default.
+    let _ = atomic_write(path, &bytes);
+    Some(value)
+}
+
+fn quarantine_corrupt(path: &Path) {
+    let stamp = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(0);
+    let file_name = path
+        .file_name()
+        .map(|n| n.to_string_lossy().into_owned())
+        .unwrap_or_else(|| "data".to_string());
+    for i in 0..100 {
+        let target = path.with_file_name(format!("{}.corrupt-{}-{}", file_name, stamp, i));
+        if !target.exists() {
+            let _ = std::fs::rename(path, target);
+            return;
         }
-    };
-    let _ = std::fs::rename(path, target);
+    }
 }
 
 #[derive(Debug, Clone)]
@@ -271,7 +431,7 @@ impl Store {
         settings
     }
     pub fn save_settings(&self, settings: &Settings) -> Result<(), String> {
-        atomic_write_json(&self.paths.settings_file, settings)
+        save_json_crash_safe(&self.paths.settings_file, settings)
     }
 
     /// Load the queue; jobs left in Running state (app closed mid-download)
@@ -288,21 +448,21 @@ impl Store {
         queue
     }
     pub fn save_queue(&self, queue: &[Job]) -> Result<(), String> {
-        atomic_write_json(&self.paths.queue_file, &queue)
+        save_json_crash_safe(&self.paths.queue_file, &queue)
     }
 
     pub fn load_history(&self) -> Vec<HistoryEntry> {
         load_json_or_default(&self.paths.history_file)
     }
     pub fn save_history(&self, history: &[HistoryEntry]) -> Result<(), String> {
-        atomic_write_json(&self.paths.history_file, &history)
+        save_json_crash_safe(&self.paths.history_file, &history)
     }
 
     pub fn load_channels(&self) -> Vec<ChannelRegistration> {
         load_json_or_default(&self.paths.channels_file)
     }
     pub fn save_channels(&self, channels: &[ChannelRegistration]) -> Result<(), String> {
-        atomic_write_json(&self.paths.channels_file, &channels)
+        save_json_crash_safe(&self.paths.channels_file, &channels)
     }
 
     pub fn load_archive(&self) -> HashSet<String> {
@@ -312,7 +472,7 @@ impl Store {
     pub fn save_archive(&self, archive: &HashSet<String>) -> Result<(), String> {
         let mut ids: Vec<&String> = archive.iter().collect();
         ids.sort();
-        atomic_write_json(&self.paths.archive_file, &ids)
+        save_json_crash_safe(&self.paths.archive_file, &ids)
     }
 
     pub fn load_processed(&self) -> Vec<String> {
@@ -323,7 +483,7 @@ impl Store {
     pub fn save_processed(&self, processed: &[String]) -> Result<(), String> {
         let mut ids = processed.to_vec();
         cap_processed(&mut ids);
-        atomic_write_json(&self.paths.processed_file, &ids)
+        save_json_crash_safe(&self.paths.processed_file, &ids)
     }
 }
 

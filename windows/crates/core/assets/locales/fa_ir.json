@@ -650,5 +650,9 @@
   "settings.live_from_start": "دانلود پخش‌های زندهٔ در حال انجام از ابتدا",
   "settings.live_note": "دانلود پخش زندهٔ در حال انجام تا پایان پخش ادامه می‌یابد. پخش‌های طولانی فایل‌های بزرگی ایجاد می‌کنند.",
   "legal.bullet2": "- ورود فقط از کوکی‌های حساب خودتان به‌صورت محلی استفاده می‌کند و هرگز آن‌ها را به جای دیگری ارسال نمی‌کند.",
-  "legal.bullet3": "- محتوای ویژه اعضا یا خصوصی به آنچه حساب خودتان می‌تواند مشاهده کند محدود است."
+  "legal.bullet3": "- محتوای ویژه اعضا یا خصوصی به آنچه حساب خودتان می‌تواند مشاهده کند محدود است.",
+  "core.channel_input_invalid": "Could not read this as a channel. Enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "core.channel_input_playlist_like": "This looks like a playlist ID. For a channel, enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "channel.input_hint": "@handle / handle / UC... (channel ID) / channel URL / playlist URL",
+  "periodic.channel_input_hint": "@handle / handle / UC... (channel ID) / channel URL"
 }

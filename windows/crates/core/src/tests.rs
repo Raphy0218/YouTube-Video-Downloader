@@ -471,13 +471,90 @@ fn store_roundtrip_and_running_to_paused() {
 }
 
 #[test]
-fn store_corrupt_file_becomes_bak() {
+fn store_corrupt_file_quarantined() {
     let paths = temp_paths("corrupt");
     std::fs::write(&paths.settings_file, "{not json").unwrap();
     let store = Store::new(paths.clone());
     let settings = store.load_settings();
     assert_eq!(settings.filename_template, "{title} [{id}]");
-    assert!(paths.settings_file.with_extension("json.bak").exists());
+    // Corrupt bytes are quarantined, never silently overwritten.
+    let quarantined = std::fs::read_dir(&paths.data_dir)
+        .unwrap()
+        .flatten()
+        .any(|e| e.file_name().to_string_lossy().contains(".corrupt-"));
+    assert!(quarantined);
+    let _ = std::fs::remove_dir_all(&paths.data_dir);
+}
+
+#[test]
+fn store_zero_filled_queue_recovers_from_bak() {
+    // Freeze scenario: queue saved twice (so .bak holds the previous good
+    // state), then the main file is zero-filled as after a hard freeze.
+    let paths = temp_paths("zero-fill");
+    let store = Store::new(paths.clone());
+    let settings = Settings::default();
+    let job = Job::new_video(
+        "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        FormatSettings::default(),
+        &settings,
+        JobSource::Manual,
+    );
+    store.save_queue(&[job]).unwrap();
+    let mut queue = store.load_queue();
+    queue[0].title = "kept".to_string();
+    store.save_queue(&queue).unwrap();
+    assert!(crate::store::backup_path(&paths.queue_file).exists());
+    // Simulate freeze damage: zero-filled main file.
+    std::fs::write(&paths.queue_file, vec![0u8; 4096]).unwrap();
+    let recovered = store.load_queue();
+    assert_eq!(recovered.len(), 1);
+    assert_eq!(recovered[0].video_id.as_deref(), Some("dQw4w9WgXcQ"));
+    // Main file restored from backup and parses again.
+    assert_eq!(store.load_queue().len(), 1);
+    // Corrupt bytes quarantined for inspection.
+    let quarantined = std::fs::read_dir(&paths.data_dir)
+        .unwrap()
+        .flatten()
+        .any(|e| e.file_name().to_string_lossy().contains(".corrupt-"));
+    assert!(quarantined);
+    let _ = std::fs::remove_dir_all(&paths.data_dir);
+}
+
+#[test]
+fn store_truncated_channels_recovers_and_empty_overwrite_refused() {
+    let paths = temp_paths("truncated");
+    let store = Store::new(paths.clone());
+    let settings = Settings::default();
+    let reg = ChannelRegistration::new("https://www.youtube.com/@example".to_string(), &settings);
+    store.save_channels(&[reg]).unwrap();
+    let channels = store.load_channels();
+    store.save_channels(&channels).unwrap();
+    // Truncated (torn) main file.
+    let bytes = std::fs::read(&paths.channels_file).unwrap();
+    std::fs::write(&paths.channels_file, &bytes[..bytes.len() / 2]).unwrap();
+    // An empty save in this state must be refused, backup kept.
+    assert!(store.save_channels(&[]).is_err());
+    assert_eq!(store.load_channels().len(), 1);
+    // Intentional clear while the main file is valid still works.
+    store.save_channels(&[]).unwrap();
+    assert_eq!(store.load_channels().len(), 0);
+    let _ = std::fs::remove_dir_all(&paths.data_dir);
+}
+
+#[test]
+fn store_missing_main_recovers_from_bak() {
+    let paths = temp_paths("missing-main");
+    let store = Store::new(paths.clone());
+    let mut history = vec![HistoryEntry {
+        job_id: "h1".to_string(),
+        ..HistoryEntry::default()
+    }];
+    store.save_history(&history).unwrap();
+    history[0].title = "t".to_string();
+    store.save_history(&history).unwrap();
+    std::fs::remove_file(&paths.history_file).unwrap();
+    assert_eq!(store.load_history().len(), 1);
+    assert!(paths.history_file.exists());
     let _ = std::fs::remove_dir_all(&paths.data_dir);
 }
 
@@ -1419,4 +1496,176 @@ fn retry_without_auth_only_for_no_format_with_login() {
     assert!(!should_retry_without_auth(ErrorKind::Auth, true));
     assert!(!should_retry_without_auth(ErrorKind::Network, true));
     assert!(!should_retry_without_auth(ErrorKind::Cancelled, true));
+}
+
+// ---------- Bare channel input (v1.3.0) ----------
+
+#[test]
+fn channel_input_shorthand_forms() {
+    let id = "UCiDRVWSA3-PtECNtpxy6V7g";
+    assert_eq!(
+        normalize_channel_input("@somehandle").unwrap(),
+        "https://www.youtube.com/@somehandle"
+    );
+    assert_eq!(
+        normalize_channel_input("somehandle").unwrap(),
+        "https://www.youtube.com/@somehandle"
+    );
+    assert_eq!(
+        normalize_channel_input(id).unwrap(),
+        format!("https://www.youtube.com/channel/{}", id)
+    );
+    // Whitespace trimmed.
+    assert_eq!(
+        normalize_channel_input("  @somehandle  ").unwrap(),
+        "https://www.youtube.com/@somehandle"
+    );
+    assert_eq!(
+        normalize_channel_input(&format!("\t{} ", id)).unwrap(),
+        format!("https://www.youtube.com/channel/{}", id)
+    );
+    // Full URLs canonicalized (query dropped, tab kept).
+    assert_eq!(
+        normalize_channel_input("https://www.youtube.com/@somehandle?si=x").unwrap(),
+        "https://www.youtube.com/@somehandle"
+    );
+    assert_eq!(
+        normalize_channel_input("https://www.youtube.com/@somehandle/videos").unwrap(),
+        "https://www.youtube.com/@somehandle/videos"
+    );
+    assert_eq!(
+        normalize_channel_input(&format!("https://www.youtube.com/channel/{}", id)).unwrap(),
+        format!("https://www.youtube.com/channel/{}", id)
+    );
+    // Scheme-less youtube host.
+    assert_eq!(
+        normalize_channel_input("www.youtube.com/@somehandle").unwrap(),
+        "https://www.youtube.com/@somehandle"
+    );
+    // Dots/underscores/hyphens in handles.
+    assert_eq!(
+        normalize_channel_input("@some.handle_1-x").unwrap(),
+        "https://www.youtube.com/@some.handle_1-x"
+    );
+}
+
+#[test]
+fn channel_input_unicode_handle() {
+    // Japanese handle, raw and percent-encoded, stored decoded.
+    assert_eq!(
+        normalize_channel_input("@日本語チャンネル").unwrap(),
+        "https://www.youtube.com/@日本語チャンネル"
+    );
+    assert_eq!(
+        normalize_channel_input(
+            "%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%83%81%E3%83%A3%E3%83%B3%E3%83%8D%E3%83%AB"
+        )
+        .unwrap(),
+        "https://www.youtube.com/@日本語チャンネル"
+    );
+    assert_eq!(
+        normalize_channel_input(
+            "https://www.youtube.com/@%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%83%81%E3%83%A3%E3%83%B3%E3%83%8D%E3%83%AB"
+        )
+        .unwrap(),
+        "https://www.youtube.com/@日本語チャンネル"
+    );
+    // Engine-bound URL is percent-encoded.
+    assert_eq!(
+        encode_channel_url_for_engine("https://www.youtube.com/@日本語チャンネル/videos"),
+        "https://www.youtube.com/@%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%83%81%E3%83%A3%E3%83%B3%E3%83%8D%E3%83%AB/videos"
+    );
+    assert_eq!(
+        normalize_channel_videos_url("@日本語チャンネル"),
+        "https://www.youtube.com/@日本語チャンネル/videos"
+    );
+}
+
+#[test]
+fn channel_input_rejects_bad() {
+    for bad in [
+        "",
+        "   ",
+        "@",
+        "@ab",
+        "ab",
+        "has space",
+        "@has space",
+        "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        "https://www.youtube.com/playlist?list=PL1234567890abcdef",
+        "https://example.com/@somehandle",
+        "PL1234567890abcdefghij", // playlist id like
+        "UU1234567890abcdefghij",
+        ".dotstart",
+        "dotend.",
+        "slash/handle",
+        "query?handle",
+    ] {
+        assert!(
+            normalize_channel_input(bad).is_err(),
+            "should reject: {:?}",
+            bad
+        );
+    }
+}
+
+#[test]
+fn channel_shorthand_ambiguity() {
+    // @handle and UC id are unambiguous channels anywhere.
+    assert!(normalize_channel_shorthand("@somehandle").is_some());
+    assert!(normalize_channel_shorthand("UCiDRVWSA3-PtECNtpxy6V7g").is_some());
+    // Bare handle that cannot be a video id is a channel.
+    assert!(normalize_channel_shorthand("somehandle").is_some());
+    // 11-char bare token could be a video id: not auto-claimed, but a
+    // channel-only field still accepts it as a handle.
+    assert!(normalize_channel_shorthand("dQw4w9WgXcQ").is_none());
+    assert_eq!(
+        normalize_channel_input("dQw4w9WgXcQ").unwrap(),
+        "https://www.youtube.com/@dQw4w9WgXcQ"
+    );
+    // Playlist-id-like bare token is not claimed as a channel.
+    assert!(normalize_channel_shorthand("PL1234567890abcdefghij").is_none());
+    // URLs are handled by the URL classifier, not shorthand.
+    assert!(normalize_channel_shorthand("https://www.youtube.com/@somehandle").is_none());
+}
+
+#[test]
+fn channel_registration_dedupe_forms() {
+    // @handle / bare handle / URL all share one key (case-insensitive).
+    let k = normalize_registration_url_key("https://www.youtube.com/@SomeHandle");
+    assert_eq!(k, normalize_registration_url_key("@somehandle"));
+    assert_eq!(k, normalize_registration_url_key("SOMEHANDLE"));
+    assert_eq!(
+        k,
+        normalize_registration_url_key("https://www.youtube.com/@somehandle/videos")
+    );
+    // UC id form shares a key across URL/bare.
+    let id = "UCiDRVWSA3-PtECNtpxy6V7g";
+    assert_eq!(
+        normalize_registration_url_key(id),
+        normalize_registration_url_key(&format!("https://www.youtube.com/channel/{}", id))
+    );
+    // Once the fetched channel_id is known, handle form and id form match.
+    assert!(same_channel_registration(
+        "https://www.youtube.com/@somehandle",
+        Some(id),
+        &format!("https://www.youtube.com/channel/{}", id)
+    ));
+    assert!(!same_channel_registration(
+        "https://www.youtube.com/@somehandle",
+        None,
+        &format!("https://www.youtube.com/channel/{}", id)
+    ));
+    assert!(!same_channel_registration(
+        "https://www.youtube.com/@otherhandle",
+        Some("UCaaaaaaaaaaaaaaaaaaaaaa"),
+        &format!("https://www.youtube.com/channel/{}", id)
+    ));
+    // Registration stores the canonical URL and id.
+    let reg = ChannelRegistration::new("@somehandle", &Settings::default());
+    assert_eq!(reg.url, "https://www.youtube.com/@somehandle");
+    assert_eq!(reg.name, "@somehandle");
+    let reg = ChannelRegistration::new(id, &Settings::default());
+    assert_eq!(reg.url, format!("https://www.youtube.com/channel/{}", id));
+    assert_eq!(reg.channel_id.as_deref(), Some(id));
 }

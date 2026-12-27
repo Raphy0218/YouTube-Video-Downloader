@@ -4,7 +4,7 @@ use crate::i18n::{tr, LanguageSetting, Translations};
 use serde::{Deserialize, Serialize};
 use std::sync::atomic::{AtomicU64, Ordering};
 
-pub const APP_VERSION: &str = "1.1.2";
+pub const APP_VERSION: &str = "1.3.0";
 pub const HOST_NAME: &str = "com.rafy.youtube_video_downloader";
 pub const CHROME_EXTENSION_ID: &str = "hkjaellboaemdohlfoiefimopbmgemnf";
 pub const FIREFOX_EXTENSION_ID: &str = "youtube-video-downloader@rafy.local";
@@ -873,6 +873,9 @@ impl Default for ChannelRegistration {
 impl ChannelRegistration {
     pub fn new(url: impl Into<String>, settings: &Settings) -> Self {
         let url = url.into();
+        // Bare channel shorthand (@handle / handle / UC... id) is stored
+        // as the canonical channel URL; playlist URLs pass through.
+        let url = crate::url::normalize_channel_input(&url).unwrap_or(url);
         let playlist_id = crate::url::extract_playlist_id(&url);
         let kind = if playlist_id.is_some()
             && matches!(

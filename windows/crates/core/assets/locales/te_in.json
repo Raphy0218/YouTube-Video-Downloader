@@ -650,5 +650,9 @@
   "settings.live_from_start": "జరుగుతున్న లైవ్ స్ట్రీమ్‌లను ప్రారంభం నుండి డౌన్‌లోడ్ చేయండి",
   "settings.live_note": "జరుగుతున్న లైవ్ డౌన్‌లోడ్ స్ట్రీమ్ ముగిసే వరకు కొనసాగుతుంది. దీర్ఘ స్ట్రీమ్‌లు పెద్ద ఫైల్‌లను సృష్టిస్తాయి.",
   "legal.bullet2": "- లాగిన్ మీ స్వంత ఖాతా కుక్కీలను స్థానికంగా మాత్రమే ఉపయోగిస్తుంది మరియు వాటిని ఎప్పుడూ వేరే చోటికి పంపదు.",
-  "legal.bullet3": "- సభ్యులకు మాత్రమే లేదా ప్రైవేట్ కంటెంట్ మీ స్వంత ఖాతా వీక్షించగలిగే వాటికే పరిమితం."
+  "legal.bullet3": "- సభ్యులకు మాత్రమే లేదా ప్రైవేట్ కంటెంట్ మీ స్వంత ఖాతా వీక్షించగలిగే వాటికే పరిమితం.",
+  "core.channel_input_invalid": "Could not read this as a channel. Enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "core.channel_input_playlist_like": "This looks like a playlist ID. For a channel, enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "channel.input_hint": "@handle / handle / UC... (channel ID) / channel URL / playlist URL",
+  "periodic.channel_input_hint": "@handle / handle / UC... (channel ID) / channel URL"
 }

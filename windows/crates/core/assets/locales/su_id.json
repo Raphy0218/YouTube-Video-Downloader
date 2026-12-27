@@ -650,5 +650,9 @@
   "settings.live_from_start": "Unduh siaran langsung anu keur lumangsung ti mimiti",
   "settings.live_note": "Unduhan siaran langsung anu keur lumangsung terus nepi ka siaran réngsé. Siaran anu panjang ngahasilkeun berkas gedé.",
   "legal.bullet2": "- Asup ngan ukur ngagunakeun cookie akun anjeun sorangan sacara lokal sareng henteu kantos ngirimkeunana ka tempat sanés.",
-  "legal.bullet3": "- Eusi khusus anggota atanapi pribadi diwatesan kana naon anu tiasa ditingali ku akun anjeun sorangan."
+  "legal.bullet3": "- Eusi khusus anggota atanapi pribadi diwatesan kana naon anu tiasa ditingali ku akun anjeun sorangan.",
+  "core.channel_input_invalid": "Could not read this as a channel. Enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "core.channel_input_playlist_like": "This looks like a playlist ID. For a channel, enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "channel.input_hint": "@handle / handle / UC... (channel ID) / channel URL / playlist URL",
+  "periodic.channel_input_hint": "@handle / handle / UC... (channel ID) / channel URL"
 }

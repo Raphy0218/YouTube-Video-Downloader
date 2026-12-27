@@ -690,11 +690,23 @@ impl App {
     }
 
     fn spawn_channel_preview(&mut self) {
-        let url = self.channel_url.trim().to_string();
-        if let Err(e) = validate_youtube_url(&url) {
-            self.channel_error = Some(e);
-            return;
-        }
+        let raw = self.channel_url.trim().to_string();
+        // Channel shorthand (@handle / handle / UC... id) is normalized;
+        // a playlist URL is kept as-is.
+        let url = if is_playlist_url(&raw) {
+            raw
+        } else {
+            match normalize_channel_input(&raw) {
+                Ok(n) => {
+                    self.channel_url = n.clone();
+                    n
+                }
+                Err(e) => {
+                    self.channel_error = Some(display_text(&e));
+                    return;
+                }
+            }
+        };
         let Some(engine_path) = self.engine_path() else {
             self.channel_error = Some(tr("msg.engine_not_found_short"));
             return;
@@ -2101,7 +2113,13 @@ impl App {
                         Ok(UrlKind::Channel) => self.target = TargetKind::Channel,
                         Ok(UrlKind::Playlist { .. }) => self.target = TargetKind::Playlist,
                         Ok(UrlKind::Video { .. }) => self.target = TargetKind::Video,
-                        _ => {}
+                        _ => {
+                            // Bare @handle / handle / UC... id pasted:
+                            // treat as a channel.
+                            if normalize_channel_shorthand(self.url.trim()).is_some() {
+                                self.target = TargetKind::Channel;
+                            }
+                        }
                     }
                 }
             }
@@ -2109,21 +2127,28 @@ impl App {
                 // Auto-detected URL kind badge.
                 let url = self.url.trim();
                 if !url.is_empty() {
-                    match validate_youtube_url(url) {
-                        Ok(UrlKind::Video { .. }) => {
-                            badge(ui, &tr("download.badge_video"), accent());
-                        }
-                        Ok(UrlKind::Channel) => {
-                            badge(ui, &tr("download.badge_channel"), accent());
-                        }
-                        Ok(UrlKind::Playlist { .. }) => {
-                            badge(ui, &tr("download.badge_playlist"), accent());
-                        }
-                        Ok(UrlKind::Other) => {
-                            badge(ui, &tr("download.badge_unknown"), warn_color());
-                        }
-                        Err(e) => {
-                            ui.colored_label(error_color(), e);
+                    let shorthand_channel = normalize_channel_shorthand(url).is_some()
+                        || (matches!(self.target, TargetKind::Channel | TargetKind::Periodic)
+                            && normalize_channel_input(url).is_ok());
+                    if shorthand_channel {
+                        badge(ui, &tr("download.badge_channel"), accent());
+                    } else {
+                        match validate_youtube_url(url) {
+                            Ok(UrlKind::Video { .. }) => {
+                                badge(ui, &tr("download.badge_video"), accent());
+                            }
+                            Ok(UrlKind::Channel) => {
+                                badge(ui, &tr("download.badge_channel"), accent());
+                            }
+                            Ok(UrlKind::Playlist { .. }) => {
+                                badge(ui, &tr("download.badge_playlist"), accent());
+                            }
+                            Ok(UrlKind::Other) => {
+                                badge(ui, &tr("download.badge_unknown"), warn_color());
+                            }
+                            Err(e) => {
+                                ui.colored_label(error_color(), e);
+                            }
                         }
                     }
                 }
@@ -2137,7 +2162,10 @@ impl App {
                     let url = self.url.trim().to_string();
                     match validate_youtube_url(&url) {
                         Ok(_) => self.spawn_info_fetch(url),
-                        Err(e) => self.info_error = Some(e),
+                        Err(e) => match normalize_channel_shorthand(&url) {
+                            Some(n) => self.spawn_info_fetch(n),
+                            None => self.info_error = Some(e),
+                        },
                     }
                 }
                 if self.info_loading {
@@ -2324,11 +2352,35 @@ impl App {
     }
 
     fn start_download(&mut self) {
-        let url = self.url.trim().to_string();
-        if url.is_empty() {
+        let raw_url = self.url.trim().to_string();
+        if raw_url.is_empty() {
             self.set_message(tr("msg.enter_url"));
             return;
         }
+        // Channel targets accept bare shorthand (@handle / handle /
+        // UC... id); an unambiguous shorthand also switches a video
+        // target to channel. Video/playlist inputs are unchanged.
+        let url = match self.target {
+            TargetKind::Channel | TargetKind::Periodic => match normalize_channel_input(&raw_url) {
+                Ok(n) => {
+                    self.url = n.clone();
+                    n
+                }
+                Err(e) => {
+                    self.set_message(display_text(&e));
+                    return;
+                }
+            },
+            TargetKind::Video => match normalize_channel_shorthand(&raw_url) {
+                Some(n) if raw_url.starts_with('@') || is_bare_channel_id(&raw_url) => {
+                    self.target = TargetKind::Channel;
+                    self.url = n.clone();
+                    n
+                }
+                _ => raw_url,
+            },
+            _ => raw_url,
+        };
         if let Err(e) = validate_youtube_url(&url) {
             self.set_message(e);
             return;
@@ -2423,13 +2475,24 @@ impl App {
         interval_hours: u32,
         enabled: bool,
     ) -> String {
+        // Store the canonical URL even when shorthand was entered.
+        let normalized;
+        let url = if is_playlist_url(url) {
+            url
+        } else {
+            match normalize_channel_input(url) {
+                Ok(n) => {
+                    normalized = n;
+                    &normalized
+                }
+                Err(_) => url,
+            }
+        };
         let key = normalize_registration_url_key(url);
-        if let Some(reg) = self
-            .state
-            .channels
-            .iter_mut()
-            .find(|c| normalize_registration_url_key(&c.url) == key)
-        {
+        if let Some(reg) = self.state.channels.iter_mut().find(|c| {
+            normalize_registration_url_key(&c.url) == key
+                || same_channel_registration(&c.url, c.channel_id.as_deref(), url)
+        }) {
             reg.interval_hours = interval_hours;
             reg.enabled = enabled;
             reg.format = self.state.settings.format.clone();
@@ -2484,9 +2547,7 @@ impl App {
         }
         ui.add_sized(
             [ui.available_width(), 28.0],
-            egui::TextEdit::singleline(&mut self.channel_url).hint_text(
-                "https://www.youtube.com/@channel  /  https://www.youtube.com/playlist?list=PL...",
-            ),
+            egui::TextEdit::singleline(&mut self.channel_url).hint_text(tr("channel.input_hint")),
         );
         if let Some(collection) = &self.channel_collection {
             if !collection.title.is_empty() {
@@ -2641,9 +2702,9 @@ impl App {
                     [420.0, 20.0],
                     egui::TextEdit::singleline(&mut self.periodic_url).hint_text(
                         if self.periodic_kind == RegistrationKind::Playlist {
-                            "https://www.youtube.com/playlist?list=PL..."
+                            "https://www.youtube.com/playlist?list=PL...".to_string()
                         } else {
-                            "https://www.youtube.com/@channel"
+                            tr("periodic.channel_input_hint")
                         },
                     ),
                 );
@@ -2674,13 +2735,20 @@ impl App {
             ui.checkbox(&mut self.periodic_enabled, tr("periodic.enable_check"));
         });
         if ui.button(tr("periodic.register")).clicked() {
-            let url = self.periodic_url.trim().to_string();
-            let kind_ok = match self.periodic_kind {
-                RegistrationKind::Channel => is_channel_url(&url),
-                RegistrationKind::Playlist => is_playlist_url(&url),
+            let raw_url = self.periodic_url.trim().to_string();
+            // Channel kind accepts bare shorthand; playlist is unchanged.
+            let normalized = match self.periodic_kind {
+                RegistrationKind::Channel => normalize_channel_input(&raw_url),
+                RegistrationKind::Playlist => {
+                    if is_playlist_url(&raw_url) {
+                        Ok(raw_url.clone())
+                    } else {
+                        Err(yvd_core::tr("core.native_not_playlist_url"))
+                    }
+                }
             };
-            match validate_youtube_url(&url) {
-                Ok(_) if kind_ok => {
+            match normalized {
+                Ok(url) => {
                     let name = self.periodic_name.clone();
                     let rid = self.register_periodic(
                         &url,
@@ -2698,8 +2766,7 @@ impl App {
                     self.periodic_url.clear();
                     self.periodic_name.clear();
                 }
-                Ok(_) => self.set_message(tr("core.native_not_playlist_url")),
-                Err(e) => self.set_message(e),
+                Err(e) => self.set_message(display_text(&e)),
             }
         }
 
@@ -3220,7 +3287,7 @@ impl App {
                     .save_file()
                 {
                     match serde_json::to_string_pretty(&self.state.settings) {
-                        Ok(text) => match std::fs::write(&path, text) {
+                        Ok(text) => match yvd_core::atomic_write(&path, text.as_bytes()) {
                             Ok(()) => self.set_message(trf(
                                 "msg.settings_saved",
                                 &[("path", path.display().to_string())],
@@ -4284,6 +4351,15 @@ fn apply_theme(ctx: &egui::Context, theme: ThemeChoice) {
 /// with Segoe UI (Latin/Cyrillic/Greek/Hebrew/Arabic at normal widths),
 /// then the current locale's script font, then the rest as fallback
 /// for mixed content such as video titles.
+///
+/// Exception: Japanese UI. With Segoe UI first, Latin/digits/symbols in
+/// mixed Japanese text (channel names, URLs, dates, "AV1", counts) were
+/// claimed by Segoe UI while kana/kanji came from Yu Gothic, so the two
+/// fonts' baselines and sizes visibly clashed on every mixed line. For
+/// ja_jp, Yu Gothic therefore leads the chain and also serves the
+/// Latin/digits/symbols, keeping one font per line. Its full-width
+/// Cyrillic/Greek only matters for foreign titles shown in Japanese UI,
+/// which is the lesser evil; other locales keep Segoe UI first.
 const SYSTEM_FONTS: &[(&str, &str)] = &[
     ("segoe-ui", "segoeui.ttf"),     // Latin, Cyrillic, Greek, Hebrew, Arabic
     ("YuGothic", "YuGothM.ttc"),     // Japanese
@@ -4324,18 +4400,32 @@ fn locale_primary_font(locale: &str) -> Option<&'static str> {
     }
 }
 
-/// Install the font fallback chain ordered for `locale`. Called on the
-/// first frame and whenever the display language changes.
-fn install_fonts(ctx: &egui::Context, locale: &str) {
-    let mut order: Vec<&str> = vec!["segoe-ui"];
+/// Font fallback order for `locale` (see SYSTEM_FONTS comment).
+fn font_order(locale: &str) -> Vec<&'static str> {
+    // Japanese UI: Yu Gothic first so Latin/digits/symbols share the
+    // Japanese font's baseline and size instead of Segoe UI's.
+    let mut order: Vec<&str> = if locale == "ja_jp" {
+        vec!["YuGothic", "segoe-ui"]
+    } else {
+        vec!["segoe-ui"]
+    };
     if let Some(primary) = locale_primary_font(locale) {
-        order.push(primary);
+        if !order.contains(&primary) {
+            order.push(primary);
+        }
     }
     for (name, _) in SYSTEM_FONTS {
         if !order.contains(name) {
             order.push(name);
         }
     }
+    order
+}
+
+/// Install the font fallback chain ordered for `locale`. Called on the
+/// first frame and whenever the display language changes.
+fn install_fonts(ctx: &egui::Context, locale: &str) {
+    let order = font_order(locale);
     let mut candidates: Vec<(&str, PathBuf)> = Vec::new();
     if let Ok(windir) = std::env::var("WINDIR") {
         let fonts = Path::new(&windir).join("Fonts");
@@ -4431,5 +4521,44 @@ fn main() {
     if let Err(e) = result {
         eprintln!("failed to start GUI: {e}");
         std::process::exit(1);
+    }
+}
+
+#[cfg(test)]
+mod font_order_tests {
+    use super::font_order;
+
+    #[test]
+    fn japanese_ui_uses_yu_gothic_first() {
+        // Latin/digits/symbols must share the Japanese font so mixed
+        // lines do not clash in baseline/size.
+        let order = font_order("ja_jp");
+        assert_eq!(order[0], "YuGothic");
+        assert_eq!(order[1], "segoe-ui");
+    }
+
+    #[test]
+    fn other_locales_keep_segoe_ui_first() {
+        // Cyrillic/Greek spacing and Chinese glyph fixes from v1.2.1
+        // depend on Segoe UI leading outside Japanese UI.
+        for locale in [
+            "ru_ru", "uk_ua", "el_gr", "zh_cn", "zh_tw", "ko_kr", "he_il", "ar_sa", "en_us",
+        ] {
+            assert_eq!(font_order(locale)[0], "segoe-ui", "{locale}");
+        }
+        assert_eq!(font_order("zh_cn")[1], "ms-yahei");
+        assert_eq!(font_order("ko_kr")[1], "malgun-gothic");
+    }
+
+    #[test]
+    fn order_covers_all_system_fonts_once() {
+        for locale in ["ja_jp", "ru_ru", "hi_in"] {
+            let order = font_order(locale);
+            assert_eq!(order.len(), super::SYSTEM_FONTS.len(), "{locale}");
+            let mut sorted = order.clone();
+            sorted.sort_unstable();
+            sorted.dedup();
+            assert_eq!(sorted.len(), order.len(), "{locale}");
+        }
     }
 }

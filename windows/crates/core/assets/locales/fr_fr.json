@@ -650,5 +650,9 @@
   "settings.live_from_start": "Télécharger les directs en cours depuis le début",
   "settings.live_note": "Le téléchargement des directs en cours se poursuit jusqu'à la fin de la diffusion. Les longues diffusions produisent de gros fichiers.",
   "legal.bullet2": "- La connexion utilise les cookies de votre propre compte uniquement en local et ne les envoie jamais ailleurs.",
-  "legal.bullet3": "- Le contenu réservé aux membres ou privé est limité à ce que votre propre compte peut consulter."
+  "legal.bullet3": "- Le contenu réservé aux membres ou privé est limité à ce que votre propre compte peut consulter.",
+  "core.channel_input_invalid": "Could not read this as a channel. Enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "core.channel_input_playlist_like": "This looks like a playlist ID. For a channel, enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "channel.input_hint": "@handle / handle / UC... (channel ID) / channel URL / playlist URL",
+  "periodic.channel_input_hint": "@handle / handle / UC... (channel ID) / channel URL"
 }

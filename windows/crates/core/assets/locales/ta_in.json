@@ -650,5 +650,9 @@
   "settings.live_from_start": "நடந்துகொண்டிருக்கும் நேரலை ஸ்ட்ரீம்களைத் தொடக்கத்திலிருந்து பதிவிறக்கவும்",
   "settings.live_note": "நடந்துகொண்டிருக்கும் நேரலை பதிவிறக்கம் ஸ்ட்ரீம் முடியும் வரை தொடரும். நீண்ட ஸ்ட்ரீம்கள் பெரிய கோப்புகளை உருவாக்கும்.",
   "legal.bullet2": "- உள்நுழைவு உங்கள் சொந்த கணக்கின் குக்கீகளை உள்ளூரில் மட்டுமே பயன்படுத்துகிறது, அவற்றை ஒருபோதும் வேறு எங்கும் அனுப்பாது.",
-  "legal.bullet3": "- உறுப்பினர்களுக்கு மட்டுமான அல்லது தனிப்பட்ட உள்ளடக்கம் உங்கள் சொந்த கணக்கு பார்க்கக்கூடியவற்றுக்கு மட்டுமே வரையறுக்கப்பட்டுள்ளது."
+  "legal.bullet3": "- உறுப்பினர்களுக்கு மட்டுமான அல்லது தனிப்பட்ட உள்ளடக்கம் உங்கள் சொந்த கணக்கு பார்க்கக்கூடியவற்றுக்கு மட்டுமே வரையறுக்கப்பட்டுள்ளது.",
+  "core.channel_input_invalid": "Could not read this as a channel. Enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "core.channel_input_playlist_like": "This looks like a playlist ID. For a channel, enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "channel.input_hint": "@handle / handle / UC... (channel ID) / channel URL / playlist URL",
+  "periodic.channel_input_hint": "@handle / handle / UC... (channel ID) / channel URL"
 }

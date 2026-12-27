@@ -650,5 +650,9 @@
   "settings.live_from_start": "Muat turun strim langsung yang sedang berlangsung dari awal",
   "settings.live_note": "Muat turun langsung yang sedang berlangsung berterusan sehingga strim tamat. Strim yang panjang menghasilkan fail yang besar.",
   "legal.bullet2": "- Log masuk hanya menggunakan kuki akaun anda sendiri secara setempat dan tidak pernah menghantarnya ke tempat lain.",
-  "legal.bullet3": "- Kandungan untuk ahli sahaja atau peribadi terhad kepada apa yang boleh dilihat oleh akaun anda sendiri."
+  "legal.bullet3": "- Kandungan untuk ahli sahaja atau peribadi terhad kepada apa yang boleh dilihat oleh akaun anda sendiri.",
+  "core.channel_input_invalid": "Could not read this as a channel. Enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "core.channel_input_playlist_like": "This looks like a playlist ID. For a channel, enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "channel.input_hint": "@handle / handle / UC... (channel ID) / channel URL / playlist URL",
+  "periodic.channel_input_hint": "@handle / handle / UC... (channel ID) / channel URL"
 }

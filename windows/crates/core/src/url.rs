@@ -210,6 +210,9 @@ pub fn is_channel_url(url: &str) -> bool {
 }
 
 pub fn extract_channel_id(url: &str) -> Option<String> {
+    if is_bare_channel_id(url.trim()) {
+        return Some(url.trim().to_string());
+    }
     let parsed = parse_url(url).ok()?;
     if !is_youtube_host(&parsed.host) {
         return None;
@@ -226,6 +229,11 @@ pub fn extract_channel_id(url: &str) -> Option<String> {
 
 /// A human-readable channel name guess from the URL (@handle etc.).
 pub fn channel_display_name(url: &str) -> Option<String> {
+    if let Ok(normalized) = normalize_channel_input(url) {
+        if normalized != url.trim() {
+            return channel_display_name(&normalized);
+        }
+    }
     let parsed = parse_url(url).ok()?;
     if !is_youtube_host(&parsed.host) {
         return None;
@@ -253,7 +261,14 @@ const CHANNEL_TABS: [&str; 8] = [
 /// Normalize a channel URL to its `/videos` tab when no tab is present,
 /// so channel listing returns uploaded videos rather than the home tab.
 pub fn normalize_channel_videos_url(url: &str) -> String {
-    let trimmed = url.trim().trim_end_matches('/');
+    let owned;
+    let trimmed = match normalize_channel_input(url) {
+        Ok(n) => {
+            owned = n;
+            owned.trim_end_matches('/')
+        }
+        Err(_) => url.trim().trim_end_matches('/'),
+    };
     if !is_channel_url(trimmed) {
         return trimmed.to_string();
     }
@@ -275,8 +290,23 @@ pub fn watch_url(video_id: &str) -> String {
     format!("https://www.youtube.com/watch?v={}", video_id)
 }
 
-/// Normalize a channel URL for duplicate comparison.
+/// Normalize a channel URL for duplicate comparison. Bare shorthand
+/// (`@handle`, `handle`, `UC...`) and full URLs map to the same key:
+/// `channel:<id>` for id form, `handle:<lowercased decoded handle>`
+/// for handle form.
 pub fn normalize_channel_url_key(url: &str) -> String {
+    if let Ok(normalized) = normalize_channel_input(url) {
+        if let Some(id) = extract_channel_id(&normalized) {
+            return format!("channel:{}", id);
+        }
+        if let Some(name) = channel_display_name(&normalized) {
+            if let Some(handle) = name.strip_prefix('@') {
+                return format!("handle:{}", handle.to_lowercase());
+            }
+            return format!("name:{}", name.to_lowercase());
+        }
+        return normalized.to_lowercase();
+    }
     let trimmed = url.trim().trim_end_matches('/');
     let base = trimmed.split('?').next().unwrap_or(trimmed);
     let mut key = base.trim_end_matches('/').to_ascii_lowercase();
@@ -343,10 +373,11 @@ pub fn normalize_registration_url_key(url: &str) -> String {
 
 /// Channel base URL without tab suffix (for /shorts, /streams tabs).
 pub fn channel_base_url(url: &str) -> Option<String> {
-    if !is_channel_url(url) {
+    let owned = normalize_channel_input(url).ok()?;
+    if !is_channel_url(&owned) {
         return None;
     }
-    let trimmed = url.trim().trim_end_matches('/');
+    let trimmed = owned.trim().trim_end_matches('/');
     let base = trimmed.split('?').next().unwrap_or(trimmed);
     let mut base = base.trim_end_matches('/').to_string();
     for tab in CHANNEL_TABS {
@@ -357,4 +388,229 @@ pub fn channel_base_url(url: &str) -> Option<String> {
         }
     }
     Some(base)
+}
+
+// ---------- Bare channel input (@handle / handle / UC... id) ----------
+
+/// A bare channel id: `UC` + 22 chars of [A-Za-z0-9_-] (24 total).
+pub fn is_bare_channel_id(s: &str) -> bool {
+    s.len() == 24
+        && s.starts_with("UC")
+        && s.chars()
+            .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
+}
+
+fn is_playlist_id_like(s: &str) -> bool {
+    // PL/UU/OL/RD-prefixed ids are playlists, never handles.
+    s.len() >= 12
+        && ["PL", "UU", "OL", "RD"].iter().any(|p| s.starts_with(p))
+        && s.chars()
+            .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
+}
+
+/// YouTube handle body (without `@`): 3..=30 chars, letters/digits
+/// (including Unicode letters such as Japanese) plus `.`, `_`, `-`.
+/// Must not start or end with `.`.
+pub fn is_valid_handle(handle: &str) -> bool {
+    let count = handle.chars().count();
+    (3..=30).contains(&count)
+        && !handle.starts_with('.')
+        && !handle.ends_with('.')
+        && handle
+            .chars()
+            .all(|c| c.is_alphanumeric() || c == '.' || c == '_' || c == '-')
+}
+
+fn percent_encode_segment(s: &str) -> String {
+    let mut out = String::new();
+    for b in s.bytes() {
+        if b.is_ascii_alphanumeric() || matches!(b, b'-' | b'.' | b'_' | b'~' | b'@') {
+            out.push(b as char);
+        } else {
+            out.push_str(&format!("%{:02X}", b));
+        }
+    }
+    out
+}
+
+/// Canonical channel URL for a handle (decoded form kept for display/save;
+/// percent-encoding is applied only where a URL is handed to the engine
+/// via `encode_channel_url_for_engine`).
+pub fn channel_handle_url(handle: &str) -> String {
+    format!("https://www.youtube.com/@{}", handle)
+}
+
+/// Canonical channel URL for a UC... channel id.
+pub fn channel_id_url(id: &str) -> String {
+    format!("https://www.youtube.com/channel/{}", id)
+}
+
+/// Percent-encode non-ASCII path segments so the engine receives a plain
+/// ASCII URL even when the stored/displayed URL carries a Unicode handle.
+pub fn encode_channel_url_for_engine(url: &str) -> String {
+    if url.is_ascii() {
+        return url.to_string();
+    }
+    match url.split_once("://") {
+        Some((scheme, rest)) => match rest.find('/') {
+            Some(i) => {
+                let (host, path) = rest.split_at(i);
+                let encoded: Vec<String> = path.split('/').map(percent_encode_segment).collect();
+                format!("{}://{}{}", scheme, host, encoded.join("/"))
+            }
+            None => url.to_string(),
+        },
+        None => url.to_string(),
+    }
+}
+
+/// Normalize a channel input to a canonical channel URL. Accepts a full
+/// channel URL, `@handle`, a bare `handle`, and a bare `UC...` channel id.
+/// Percent-encoded handles are decoded; the returned URL carries the
+/// decoded handle. Anything else is an error with a readable reason.
+pub fn normalize_channel_input(input: &str) -> Result<String, String> {
+    let trimmed = input.trim();
+    if trimmed.is_empty() {
+        return Err(tr("core.url_empty"));
+    }
+    // Full URL (with or without scheme for youtube hosts).
+    let url_candidate: Option<String> = if trimmed.contains("://") {
+        Some(trimmed.to_string())
+    } else {
+        let lower = trimmed.to_ascii_lowercase();
+        ["www.youtube.com/", "youtube.com/", "m.youtube.com/"]
+            .iter()
+            .find(|p| lower.starts_with(**p))
+            .map(|_| format!("https://{}", trimmed))
+    };
+    if let Some(url) = url_candidate {
+        return match validate_youtube_url(&url) {
+            Ok(UrlKind::Channel) => Ok(canonical_channel_url(&url)),
+            Ok(_) => Err(tr("core.channel_input_invalid")),
+            Err(e) => Err(e),
+        };
+    }
+    if trimmed.chars().any(|c| c.is_control() || c == ' ') {
+        return Err(tr("core.channel_input_invalid"));
+    }
+    // Bare UC... channel id.
+    if is_bare_channel_id(trimmed) {
+        return Ok(channel_id_url(trimmed));
+    }
+    // @handle or bare handle (percent-encoded input decoded first).
+    let decoded = percent_decode(trimmed);
+    let handle = decoded.strip_prefix('@').unwrap_or(&decoded);
+    if is_playlist_id_like(handle) && !decoded.starts_with('@') {
+        return Err(tr("core.channel_input_playlist_like"));
+    }
+    if is_valid_handle(handle) {
+        return Ok(channel_handle_url(handle));
+    }
+    Err(tr("core.channel_input_invalid"))
+}
+
+/// Canonical form of an already-valid channel URL: decoded handle,
+/// no query, tab suffix kept. `/c/` and `/user/` forms are kept as-is
+/// (decoded), `/channel/UC...` keeps the id.
+fn canonical_channel_url(url: &str) -> String {
+    let Ok(parsed) = parse_url(url) else {
+        return url.trim().to_string();
+    };
+    let segments = path_segments(&parsed.path);
+    match segments.first().map(|s| s.as_str()) {
+        Some(seg) if seg.starts_with('@') && seg.len() > 1 => {
+            let mut out = channel_handle_url(&seg[1..]);
+            if let Some(tab) = segments.get(1) {
+                if CHANNEL_TABS.contains(&tab.as_str()) {
+                    out.push('/');
+                    out.push_str(tab);
+                }
+            }
+            out
+        }
+        Some("channel") => match segments.get(1) {
+            Some(id) => {
+                let mut out = channel_id_url(id);
+                if let Some(tab) = segments.get(2) {
+                    if CHANNEL_TABS.contains(&tab.as_str()) {
+                        out.push('/');
+                        out.push_str(tab);
+                    }
+                }
+                out
+            }
+            None => url.trim().to_string(),
+        },
+        _ => {
+            // /c/Name, /user/Name: keep, decoded, query stripped.
+            let base = url.trim().split('?').next().unwrap_or(url.trim());
+            percent_decode(base.trim_end_matches('/'))
+        }
+    }
+}
+
+/// Unambiguous bare channel shorthand for the download URL field:
+/// `@handle` and bare `UC...` id always mean a channel. A bare handle
+/// without `@` is only taken as a channel when it cannot be a video id
+/// (11 chars) or a playlist id; in a channel-only field use
+/// `normalize_channel_input` instead, which accepts every handle.
+pub fn normalize_channel_shorthand(input: &str) -> Option<String> {
+    let trimmed = input.trim();
+    if trimmed.contains("://") {
+        return None;
+    }
+    if is_bare_channel_id(trimmed) {
+        return Some(channel_id_url(trimmed));
+    }
+    let decoded = percent_decode(trimmed);
+    if let Some(handle) = decoded.strip_prefix('@') {
+        if is_valid_handle(handle) {
+            return Some(channel_handle_url(handle));
+        }
+        return None;
+    }
+    if decoded.chars().count() == 11
+        && decoded
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
+    {
+        return None; // could be a video id
+    }
+    if is_playlist_id_like(&decoded) {
+        return None;
+    }
+    if is_valid_handle(&decoded) {
+        return Some(channel_handle_url(&decoded));
+    }
+    None
+}
+
+/// Whether an existing registration (url + known channel_id) is the same
+/// channel as a newly entered (already normalized) channel URL. Matches
+/// on normalized URL key, on channel id, and on handle, so `@handle`,
+/// `handle`, the handle URL and — once the id is known from a fetch —
+/// the `UC...` id form all dedupe to one registration.
+pub fn same_channel_registration(
+    existing_url: &str,
+    existing_channel_id: Option<&str>,
+    new_url: &str,
+) -> bool {
+    if normalize_registration_url_key(existing_url) == normalize_registration_url_key(new_url) {
+        return true;
+    }
+    let new_id = extract_channel_id(new_url);
+    if let (Some(a), Some(b)) = (existing_channel_id, new_id.as_deref()) {
+        if a == b {
+            return true;
+        }
+    }
+    if let Some(existing_id) = extract_channel_id(existing_url) {
+        if Some(existing_id.as_str()) == new_id.as_deref() && new_id.is_some() {
+            return true;
+        }
+        if Some(existing_id.as_str()) == existing_channel_id && new_id.is_some() {
+            // existing url carries the id; handled above
+        }
+    }
+    false
 }

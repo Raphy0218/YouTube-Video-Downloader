@@ -650,5 +650,9 @@
   "settings.live_from_start": "Скачивать идущие прямые трансляции с самого начала",
   "settings.live_note": "Загрузка идущей прямой трансляции продолжается до её окончания. Длинные трансляции дают большие файлы.",
   "legal.bullet2": "- Вход использует файлы cookie вашего собственного аккаунта только локально и никогда не отправляет их куда-либо ещё.",
-  "legal.bullet3": "- Контент только для участников или частный контент ограничен тем, что может просматривать ваш собственный аккаунт."
+  "legal.bullet3": "- Контент только для участников или частный контент ограничен тем, что может просматривать ваш собственный аккаунт.",
+  "core.channel_input_invalid": "Could not read this as a channel. Enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "core.channel_input_playlist_like": "This looks like a playlist ID. For a channel, enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "channel.input_hint": "@handle / handle / UC... (channel ID) / channel URL / playlist URL",
+  "periodic.channel_input_hint": "@handle / handle / UC... (channel ID) / channel URL"
 }

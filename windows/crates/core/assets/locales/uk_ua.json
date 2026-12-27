@@ -650,5 +650,9 @@
   "settings.live_from_start": "Завантажувати прямі трансляції, що тривають, із самого початку",
   "settings.live_note": "Завантаження прямої трансляції, що триває, продовжується до її завершення. Довгі трансляції дають великі файли.",
   "legal.bullet2": "- Вхід використовує файли cookie вашого власного облікового запису лише локально й ніколи не надсилає їх кудись іще.",
-  "legal.bullet3": "- Вміст лише для учасників або приватний вміст обмежено тим, що може переглядати ваш власний обліковий запис."
+  "legal.bullet3": "- Вміст лише для учасників або приватний вміст обмежено тим, що може переглядати ваш власний обліковий запис.",
+  "core.channel_input_invalid": "Could not read this as a channel. Enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "core.channel_input_playlist_like": "This looks like a playlist ID. For a channel, enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "channel.input_hint": "@handle / handle / UC... (channel ID) / channel URL / playlist URL",
+  "periodic.channel_input_hint": "@handle / handle / UC... (channel ID) / channel URL"
 }

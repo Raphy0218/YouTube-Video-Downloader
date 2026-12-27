@@ -650,5 +650,9 @@
   "settings.live_from_start": "Tải các buổi phát trực tiếp đang diễn ra từ đầu",
   "settings.live_note": "Việc tải buổi phát trực tiếp đang diễn ra sẽ tiếp tục cho đến khi buổi phát kết thúc. Buổi phát dài tạo ra tệp lớn.",
   "legal.bullet2": "- Đăng nhập chỉ sử dụng cookie của tài khoản của chính bạn ở máy cục bộ và không bao giờ gửi chúng đi nơi khác.",
-  "legal.bullet3": "- Nội dung chỉ dành cho thành viên hoặc nội dung riêng tư bị giới hạn trong những gì tài khoản của chính bạn có thể xem."
+  "legal.bullet3": "- Nội dung chỉ dành cho thành viên hoặc nội dung riêng tư bị giới hạn trong những gì tài khoản của chính bạn có thể xem.",
+  "core.channel_input_invalid": "Could not read this as a channel. Enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "core.channel_input_playlist_like": "This looks like a playlist ID. For a channel, enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "channel.input_hint": "@handle / handle / UC... (channel ID) / channel URL / playlist URL",
+  "periodic.channel_input_hint": "@handle / handle / UC... (channel ID) / channel URL"
 }

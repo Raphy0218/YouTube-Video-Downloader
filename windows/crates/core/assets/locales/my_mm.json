@@ -650,5 +650,9 @@
   "settings.live_from_start": "လုပ်ဆောင်နေဆဲ တိုက်ရိုက်ထုတ်လွှင့်မှုများကို အစမှ ဒေါင်းလုဒ်လုပ်ရန်",
   "settings.live_note": "လုပ်ဆောင်နေဆဲ တိုက်ရိုက် ဒေါင်းလုဒ်သည် ထုတ်လွှင့်မှု ပြီးဆုံးသည်အထိ ဆက်လက်လုပ်ဆောင်နေမည်။ ကြာရှည်သော ထုတ်လွှင့်မှုများသည် ဖိုင်အရွယ်အစား ကြီးမားစေသည်။",
   "legal.bullet2": "- လော့ဂ်အင်သည် သင့်ကိုယ်ပိုင်အကောင့်၏ ကွတ်ကီးများကို ဒေသတွင်း၌သာ အသုံးပြုပြီး အခြားနေရာသို့ မည်သည့်အခါမျှ မပို့ပါ။",
-  "legal.bullet3": "- အဖွဲ့ဝင်သီးသန့် သို့မဟုတ် သီးသန့်အကြောင်းအရာသည် သင့်ကိုယ်ပိုင်အကောင့် ကြည့်ရှုနိုင်သည့်အရာသာ ကန့်သတ်ထားသည်။"
+  "legal.bullet3": "- အဖွဲ့ဝင်သီးသန့် သို့မဟုတ် သီးသန့်အကြောင်းအရာသည် သင့်ကိုယ်ပိုင်အကောင့် ကြည့်ရှုနိုင်သည့်အရာသာ ကန့်သတ်ထားသည်။",
+  "core.channel_input_invalid": "Could not read this as a channel. Enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "core.channel_input_playlist_like": "This looks like a playlist ID. For a channel, enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "channel.input_hint": "@handle / handle / UC... (channel ID) / channel URL / playlist URL",
+  "periodic.channel_input_hint": "@handle / handle / UC... (channel ID) / channel URL"
 }

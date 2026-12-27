@@ -650,5 +650,9 @@
   "settings.live_from_start": "सुरू असलेले लाइव्ह स्ट्रीम सुरुवातीपासून डाउनलोड करा",
   "settings.live_note": "सुरू असलेले लाइव्ह डाउनलोड स्ट्रीम संपेपर्यंत सुरू राहते. लांब स्ट्रीममुळे मोठ्या फाइल्स तयार होतात.",
   "legal.bullet2": "- लॉगिन तुमच्या स्वतःच्या खात्याच्या कुकीज फक्त स्थानिकरित्या वापरते आणि त्या कधीही इतरत्र पाठवत नाही.",
-  "legal.bullet3": "- फक्त सदस्यांसाठीची किंवा खाजगी सामग्री तुमचे स्वतःचे खाते जे पाहू शकते त्यापुरती मर्यादित आहे."
+  "legal.bullet3": "- फक्त सदस्यांसाठीची किंवा खाजगी सामग्री तुमचे स्वतःचे खाते जे पाहू शकते त्यापुरती मर्यादित आहे.",
+  "core.channel_input_invalid": "Could not read this as a channel. Enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "core.channel_input_playlist_like": "This looks like a playlist ID. For a channel, enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "channel.input_hint": "@handle / handle / UC... (channel ID) / channel URL / playlist URL",
+  "periodic.channel_input_hint": "@handle / handle / UC... (channel ID) / channel URL"
 }

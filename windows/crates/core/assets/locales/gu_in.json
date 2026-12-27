@@ -650,5 +650,9 @@
   "settings.live_from_start": "ચાલુ લાઇવ સ્ટ્રીમ શરૂઆતથી ડાઉનલોડ કરો",
   "settings.live_note": "ચાલુ લાઇવ ડાઉનલોડ સ્ટ્રીમ પૂરો થાય ત્યાં સુધી ચાલુ રહે છે. લાંબા સ્ટ્રીમથી મોટી ફાઇલો બને છે.",
   "legal.bullet2": "- લૉગિન તમારા પોતાના એકાઉન્ટની કૂકીઝનો ઉપયોગ ફક્ત સ્થાનિક રીતે કરે છે અને તેને ક્યારેય બીજે મોકલતું નથી.",
-  "legal.bullet3": "- ફક્ત સભ્યો માટેની અથવા ખાનગી સામગ્રી તમારું પોતાનું એકાઉન્ટ જે જોઈ શકે છે તેના સુધી મર્યાદિત છે."
+  "legal.bullet3": "- ફક્ત સભ્યો માટેની અથવા ખાનગી સામગ્રી તમારું પોતાનું એકાઉન્ટ જે જોઈ શકે છે તેના સુધી મર્યાદિત છે.",
+  "core.channel_input_invalid": "Could not read this as a channel. Enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "core.channel_input_playlist_like": "This looks like a playlist ID. For a channel, enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "channel.input_hint": "@handle / handle / UC... (channel ID) / channel URL / playlist URL",
+  "periodic.channel_input_hint": "@handle / handle / UC... (channel ID) / channel URL"
 }

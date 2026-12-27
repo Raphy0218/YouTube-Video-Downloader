@@ -650,5 +650,9 @@
   "settings.live_from_start": "ನಡೆಯುತ್ತಿರುವ ಲೈವ್ ಸ್ಟ್ರೀಮ್‌ಗಳನ್ನು ಆರಂಭದಿಂದ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
   "settings.live_note": "ನಡೆಯುತ್ತಿರುವ ಲೈವ್ ಡೌನ್‌ಲೋಡ್ ಸ್ಟ್ರೀಮ್ ಮುಗಿಯುವವರೆಗೆ ಮುಂದುವರಿಯುತ್ತದೆ. ದೀರ್ಘ ಸ್ಟ್ರೀಮ್‌ಗಳಿಂದ ದೊಡ್ಡ ಫೈಲ್‌ಗಳು ಉಂಟಾಗುತ್ತವೆ.",
   "legal.bullet2": "- ಲಾಗಿನ್ ನಿಮ್ಮ ಸ್ವಂತ ಖಾತೆಯ ಕುಕೀಗಳನ್ನು ಸ್ಥಳೀಯವಾಗಿ ಮಾತ್ರ ಬಳಸುತ್ತದೆ ಮತ್ತು ಅವುಗಳನ್ನು ಎಂದಿಗೂ ಬೇರೆಡೆಗೆ ಕಳುಹಿಸುವುದಿಲ್ಲ.",
-  "legal.bullet3": "- ಸದಸ್ಯರಿಗೆ ಮಾತ್ರ ಅಥವಾ ಖಾಸಗಿ ವಿಷಯವು ನಿಮ್ಮ ಸ್ವಂತ ಖಾತೆಯು ವೀಕ್ಷಿಸಬಹುದಾದದ್ದಕ್ಕೆ ಸೀಮಿತವಾಗಿದೆ."
+  "legal.bullet3": "- ಸದಸ್ಯರಿಗೆ ಮಾತ್ರ ಅಥವಾ ಖಾಸಗಿ ವಿಷಯವು ನಿಮ್ಮ ಸ್ವಂತ ಖಾತೆಯು ವೀಕ್ಷಿಸಬಹುದಾದದ್ದಕ್ಕೆ ಸೀಮಿತವಾಗಿದೆ.",
+  "core.channel_input_invalid": "Could not read this as a channel. Enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "core.channel_input_playlist_like": "This looks like a playlist ID. For a channel, enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "channel.input_hint": "@handle / handle / UC... (channel ID) / channel URL / playlist URL",
+  "periodic.channel_input_hint": "@handle / handle / UC... (channel ID) / channel URL"
 }

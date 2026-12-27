@@ -650,5 +650,9 @@
   "settings.live_from_start": "从头下载正在进行的直播",
   "settings.live_note": "正在进行的直播下载会持续到直播结束。长时间直播会产生大文件。",
   "legal.bullet2": "- 登录仅在本地使用您自己账户的 Cookie，绝不会将其发送到其他地方。",
-  "legal.bullet3": "- 会员专享或私密内容仅限于您自己的账户可以查看的范围。"
+  "legal.bullet3": "- 会员专享或私密内容仅限于您自己的账户可以查看的范围。",
+  "core.channel_input_invalid": "Could not read this as a channel. Enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "core.channel_input_playlist_like": "This looks like a playlist ID. For a channel, enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "channel.input_hint": "@handle / handle / UC... (channel ID) / channel URL / playlist URL",
+  "periodic.channel_input_hint": "@handle / handle / UC... (channel ID) / channel URL"
 }

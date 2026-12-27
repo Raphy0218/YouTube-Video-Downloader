@@ -650,5 +650,9 @@
   "settings.live_from_start": "Baixar lives em andamento desde o início",
   "settings.live_note": "O download de lives em andamento continua até a transmissão terminar. Transmissões longas geram arquivos grandes.",
   "legal.bullet2": "- O login usa os cookies da sua própria conta apenas localmente e nunca os envia para outro lugar.",
-  "legal.bullet3": "- O conteúdo exclusivo para membros ou privado é limitado ao que a sua própria conta pode ver."
+  "legal.bullet3": "- O conteúdo exclusivo para membros ou privado é limitado ao que a sua própria conta pode ver.",
+  "core.channel_input_invalid": "Could not read this as a channel. Enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "core.channel_input_playlist_like": "This looks like a playlist ID. For a channel, enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "channel.input_hint": "@handle / handle / UC... (channel ID) / channel URL / playlist URL",
+  "periodic.channel_input_hint": "@handle / handle / UC... (channel ID) / channel URL"
 }

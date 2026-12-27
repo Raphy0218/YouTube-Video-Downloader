@@ -650,5 +650,9 @@
   "settings.live_from_start": "تنزيل البث المباشر الجاري من البداية",
   "settings.live_note": "يستمر تنزيل البث المباشر الجاري حتى ينتهي البث. تنتج عمليات البث الطويلة ملفات كبيرة.",
   "legal.bullet2": "- يستخدم تسجيل الدخول ملفات تعريف الارتباط الخاصة بحسابك محليًا فقط ولا يرسلها أبدًا إلى أي مكان آخر.",
-  "legal.bullet3": "- يقتصر المحتوى المخصص للأعضاء فقط أو الخاص على ما يمكن لحسابك مشاهدته."
+  "legal.bullet3": "- يقتصر المحتوى المخصص للأعضاء فقط أو الخاص على ما يمكن لحسابك مشاهدته.",
+  "core.channel_input_invalid": "Could not read this as a channel. Enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "core.channel_input_playlist_like": "This looks like a playlist ID. For a channel, enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "channel.input_hint": "@handle / handle / UC... (channel ID) / channel URL / playlist URL",
+  "periodic.channel_input_hint": "@handle / handle / UC... (channel ID) / channel URL"
 }

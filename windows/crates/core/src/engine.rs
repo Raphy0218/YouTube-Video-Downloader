@@ -144,7 +144,6 @@ pub struct YtDlpEngine {
     pub include_streams: bool,
 }
 
-
 /// With login cookies, YouTube sometimes returns no downloadable formats
 /// at all for a video (PO-token/SABR restriction on the logged-in web
 /// client), which surfaces as "Requested format is not available" even
@@ -187,11 +186,11 @@ impl YtDlpEngine {
 
     fn list_collection_once(&self, url: &str, limit: usize) -> Result<CollectionInfo, EngineError> {
         let playlist = is_playlist_url(url);
-        let normalized = if playlist {
+        let normalized = crate::url::encode_channel_url_for_engine(&if playlist {
             normalize_playlist_url(url)
         } else {
             normalize_channel_videos_url(url)
-        };
+        });
         let limit_str = limit.max(1).to_string();
         let stdout = self.run_capture(&[
             "--flat-playlist",
@@ -308,11 +307,7 @@ impl YtDlpEngine {
         }
     }
 
-    fn run_capture_with_auth(
-        &self,
-        args: &[&str],
-        use_auth: bool,
-    ) -> Result<String, EngineError> {
+    fn run_capture_with_auth(&self, args: &[&str], use_auth: bool) -> Result<String, EngineError> {
         let auth = if use_auth {
             self.auth_args()?
         } else {
@@ -559,12 +554,13 @@ impl Engine for YtDlpEngine {
     }
 
     fn fetch_info(&self, url: &str) -> Result<VideoInfo, EngineError> {
+        let encoded = crate::url::encode_channel_url_for_engine(url);
         let stdout = self.run_capture(&[
             "--dump-single-json",
             "--no-playlist",
             "--no-warnings",
             "--no-progress",
-            url,
+            &encoded,
         ])?;
         let value: Value = serde_json::from_str(&stdout).map_err(|e| {
             EngineError::new(

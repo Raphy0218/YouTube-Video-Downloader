@@ -650,5 +650,9 @@
   "settings.live_from_start": "Download igangværende livestreams fra starten",
   "settings.live_note": "Downloads af igangværende livestreams fortsætter, indtil streamen slutter. Lange streams giver store filer.",
   "legal.bullet2": "- Login bruger kun cookies fra din egen konto lokalt og sender dem aldrig andre steder hen.",
-  "legal.bullet3": "- Indhold kun for medlemmer eller privat indhold er begrænset til det, din egen konto kan se."
+  "legal.bullet3": "- Indhold kun for medlemmer eller privat indhold er begrænset til det, din egen konto kan se.",
+  "core.channel_input_invalid": "Could not read this as a channel. Enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "core.channel_input_playlist_like": "This looks like a playlist ID. For a channel, enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "channel.input_hint": "@handle / handle / UC... (channel ID) / channel URL / playlist URL",
+  "periodic.channel_input_hint": "@handle / handle / UC... (channel ID) / channel URL"
 }

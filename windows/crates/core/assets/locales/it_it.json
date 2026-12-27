@@ -650,5 +650,9 @@
   "settings.live_from_start": "Scarica le dirette in corso dall'inizio",
   "settings.live_note": "Il download delle dirette in corso continua fino alla fine della trasmissione. Le trasmissioni lunghe producono file di grandi dimensioni.",
   "legal.bullet2": "- L'accesso utilizza i cookie del tuo account solo localmente e non li invia mai altrove.",
-  "legal.bullet3": "- I contenuti riservati ai membri o privati sono limitati a ciò che il tuo account può visualizzare."
+  "legal.bullet3": "- I contenuti riservati ai membri o privati sono limitati a ciò che il tuo account può visualizzare.",
+  "core.channel_input_invalid": "Could not read this as a channel. Enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "core.channel_input_playlist_like": "This looks like a playlist ID. For a channel, enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "channel.input_hint": "@handle / handle / UC... (channel ID) / channel URL / playlist URL",
+  "periodic.channel_input_hint": "@handle / handle / UC... (channel ID) / channel URL"
 }

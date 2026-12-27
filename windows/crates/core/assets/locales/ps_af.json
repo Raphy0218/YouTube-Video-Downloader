@@ -650,5 +650,9 @@
   "settings.live_from_start": "روانې ژوندۍ خپرونې له پیل څخه ډاونلوډ کړئ",
   "settings.live_note": "د روانې ژوندۍ خپرونې ډاونلوډ تر هغه دوام کوي چې خپرونه پای ته ورسېږي. اوږدې خپرونې لویې دوتنې جوړوي.",
   "legal.bullet2": "- ننوتل یوازې ستاسو د خپل حساب کوکیز په سیمه ایز ډول کاروي او هیڅکله یې بل ځای ته نه لیږي.",
-  "legal.bullet3": "- یوازې د غړو یا شخصي مینځپانګه هغه څه پورې محدوده ده چې ستاسو خپل حساب یې لیدلی شي."
+  "legal.bullet3": "- یوازې د غړو یا شخصي مینځپانګه هغه څه پورې محدوده ده چې ستاسو خپل حساب یې لیدلی شي.",
+  "core.channel_input_invalid": "Could not read this as a channel. Enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "core.channel_input_playlist_like": "This looks like a playlist ID. For a channel, enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "channel.input_hint": "@handle / handle / UC... (channel ID) / channel URL / playlist URL",
+  "periodic.channel_input_hint": "@handle / handle / UC... (channel ID) / channel URL"
 }

@@ -390,7 +390,18 @@ fn cmd_status(ctx: &Context) -> Result<(), String> {
 }
 
 fn cmd_info(ctx: &Context, url: &str) -> Result<(), String> {
-    validate_youtube_url(url)?;
+    // Bare channel shorthand (@handle / UC... id) is accepted too.
+    let normalized;
+    let url = match validate_youtube_url(url) {
+        Ok(_) => url,
+        Err(e) => match normalize_channel_shorthand(url) {
+            Some(n) => {
+                normalized = n;
+                &normalized
+            }
+            None => return Err(e),
+        },
+    };
     let engine = ctx.engine()?;
     let info = engine.fetch_info(url).map_err(|e| {
         trf(
@@ -554,13 +565,17 @@ fn cmd_collection(ctx: &Context, args: &[String], kind: RegistrationKind) -> Res
             tr("cli.channel_url_required")
         }
     })?;
-    if playlist {
+    // Channel kind accepts bare shorthand (@handle / handle / UC... id).
+    let normalized_url;
+    let url: &str = if playlist {
         if !is_playlist_url(url) {
             return Err(tr("cli.playlist_url_required"));
         }
-    } else if !is_channel_url(url) {
-        return Err(tr("cli.channel_url_required"));
-    }
+        url
+    } else {
+        normalized_url = normalize_channel_input(url)?;
+        &normalized_url
+    };
     let mut limit = 30usize;
     let mut yes = false;
     let mut include_shorts: Option<bool> = None;
@@ -687,13 +702,16 @@ fn cmd_register(ctx: &Context, args: &[String], kind: RegistrationKind) -> Resul
             tr("cli.channel_url_required")
         }
     })?;
-    if playlist {
+    let normalized_url;
+    let url: &str = if playlist {
         if !is_playlist_url(url) {
             return Err(tr("cli.playlist_url_required"));
         }
-    } else if !is_channel_url(url) {
-        return Err(tr("cli.channel_url_required"));
-    }
+        url
+    } else {
+        normalized_url = normalize_channel_input(url)?;
+        &normalized_url
+    };
     let mut interval: Option<u32> = None;
     let mut i = 1;
     while i < args.len() {
@@ -713,10 +731,10 @@ fn cmd_register(ctx: &Context, args: &[String], kind: RegistrationKind) -> Resul
     }
     let mut channels = ctx.store.load_channels();
     let key = normalize_registration_url_key(url);
-    if let Some(existing) = channels
-        .iter_mut()
-        .find(|c| normalize_registration_url_key(&c.url) == key)
-    {
+    if let Some(existing) = channels.iter_mut().find(|c| {
+        normalize_registration_url_key(&c.url) == key
+            || same_channel_registration(&c.url, c.channel_id.as_deref(), url)
+    }) {
         existing.enabled = true;
         if let Some(hours) = interval {
             existing.interval_hours = hours.max(1);
@@ -729,7 +747,7 @@ fn cmd_register(ctx: &Context, args: &[String], kind: RegistrationKind) -> Resul
             )
         );
     } else {
-        let mut reg = ChannelRegistration::new(url.clone(), &ctx.settings);
+        let mut reg = ChannelRegistration::new(url.to_string(), &ctx.settings);
         if let Some(hours) = interval {
             reg.interval_hours = hours.max(1);
         }

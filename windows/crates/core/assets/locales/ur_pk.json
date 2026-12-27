@@ -650,5 +650,9 @@
   "settings.live_from_start": "جاری براہ راست نشریات کو شروع سے ڈاؤن لوڈ کریں",
   "settings.live_note": "جاری براہ راست ڈاؤن لوڈ نشریات ختم ہونے تک جاری رہتا ہے۔ لمبی نشریات سے بڑی فائلیں بنتی ہیں۔",
   "legal.bullet2": "- لاگ ان آپ کے اپنے اکاؤنٹ کی کوکیز صرف مقامی طور پر استعمال کرتا ہے اور انہیں کبھی کہیں اور نہیں بھیجتا۔",
-  "legal.bullet3": "- صرف اراکین کے لیے یا نجی مواد اسی تک محدود ہے جو آپ کا اپنا اکاؤنٹ دیکھ سکتا ہے۔"
+  "legal.bullet3": "- صرف اراکین کے لیے یا نجی مواد اسی تک محدود ہے جو آپ کا اپنا اکاؤنٹ دیکھ سکتا ہے۔",
+  "core.channel_input_invalid": "Could not read this as a channel. Enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "core.channel_input_playlist_like": "This looks like a playlist ID. For a channel, enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "channel.input_hint": "@handle / handle / UC... (channel ID) / channel URL / playlist URL",
+  "periodic.channel_input_hint": "@handle / handle / UC... (channel ID) / channel URL"
 }

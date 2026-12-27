@@ -650,5 +650,9 @@
   "settings.live_from_start": "Laufende Livestreams von Anfang an herunterladen",
   "settings.live_note": "Downloads laufender Livestreams laufen weiter, bis der Stream endet. Lange Streams ergeben große Dateien.",
   "legal.bullet2": "- Die Anmeldung verwendet die Cookies Ihres eigenen Kontos nur lokal und sendet sie niemals woanders hin.",
-  "legal.bullet3": "- Nur für Mitglieder bestimmte oder private Inhalte sind auf das beschränkt, was Ihr eigenes Konto ansehen kann."
+  "legal.bullet3": "- Nur für Mitglieder bestimmte oder private Inhalte sind auf das beschränkt, was Ihr eigenes Konto ansehen kann.",
+  "core.channel_input_invalid": "Could not read this as a channel. Enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "core.channel_input_playlist_like": "This looks like a playlist ID. For a channel, enter an @handle, a handle without @, a channel ID starting with UC, or a channel URL",
+  "channel.input_hint": "@handle / handle / UC... (channel ID) / channel URL / playlist URL",
+  "periodic.channel_input_hint": "@handle / handle / UC... (channel ID) / channel URL"
 }
